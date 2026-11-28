@@ -40,7 +40,6 @@ export class CompanyStore {
   loadContracts(force = false, page: number | null = null) {
     const isPageChanging = page !== null && page > 0 && page !== this._pagedRequest.state().page;
 
-
     if (!force && !isPageChanging && this._contracts().length > 0) {
       return EMPTY;
     }

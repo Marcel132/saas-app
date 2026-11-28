@@ -18,6 +18,7 @@ export class CompanyApplicationStore {
   readonly applicationRequest = this._applicationRequest.state;
   readonly clearApplicationRequest = this._applicationRequest.clear;
 
+  
   private readonly _applications = signal<CompanyApplicationsDto[]>([]);
   readonly applications = this._applications.asReadonly();
 
