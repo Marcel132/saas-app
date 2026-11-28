@@ -62,7 +62,7 @@ public class AuthController : ControllerBase
 
     AuthCookies.SetAuthCookie(Response, credentials.Value.RefreshToken, credentials.Value.AuthToken);
 
-    return credentials.ToActionResult(
+    return Result.Success().ToActionResult(
       HttpContext,
       "Zalogowano",
       DomainCodes.Auth.LoginSucceeded
@@ -106,7 +106,7 @@ public class AuthController : ControllerBase
 
     AuthCookies.SetAuthCookie(Response, creds.RefreshToken, creds.AuthToken);
 
-    return credentials.ToActionResult(
+    return Result.Success().ToActionResult(
       HttpContext,
       "Zarejestrowano",
       DomainCodes.User.Created
@@ -146,7 +146,7 @@ public class AuthController : ControllerBase
 
     AuthCookies.SetAuthCookie(Response, creds.RefreshToken, creds.AuthToken);
 
-    return credentials.ToActionResult(
+    return Result.Success().ToActionResult(
       HttpContext,
       "Zarejestrowano",
       DomainCodes.User.Created
@@ -198,7 +198,7 @@ public class AuthController : ControllerBase
 
     AuthCookies.SetAuthCookie(Response, resultValue.RefreshToken, resultValue.AuthToken);
 
-    return result.ToActionResult(
+    return Result.Success().ToActionResult(
       HttpContext,
       "Refresh Token updated",
       DomainCodes.Auth.RefreshSucceeded
