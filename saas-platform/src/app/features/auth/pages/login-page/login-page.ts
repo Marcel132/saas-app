@@ -13,7 +13,7 @@ import { MatIcon } from "@angular/material/icon";
     Message,
     RouterLink,
     MatIcon
-],
+  ],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
 })
@@ -65,9 +65,11 @@ export class LoginPage {
       Password: this.form.controls.password.value
     }
 
-    if(this.form.invalid)
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
       return;
-    
+    }
+
     this.authStore.login(request)
       .subscribe()
   }

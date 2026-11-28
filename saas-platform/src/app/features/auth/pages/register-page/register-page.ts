@@ -73,11 +73,9 @@ export class RegisterPage {
   });
 
   onRegisterPentester(dto: RegisterPentesterRequest): void {
-    console.log(dto)
     this.authStore.registerPentester(dto);
   }
   onRegisterCompany(dto: RegisterCompanyRequest): void {
-    console.log(dto)
     this.authStore.registerCompany(dto);
   }
 
