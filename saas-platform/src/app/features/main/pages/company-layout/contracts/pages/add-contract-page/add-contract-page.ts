@@ -90,8 +90,10 @@ export class AddContractPage {
       deadline
     }
 
-    if(this.form.invalid)
+    if(this.form.invalid){
+      this.form.markAllAsTouched();
       return;
+    }
 
     this.companyStore.addContract(request)
       .subscribe()
