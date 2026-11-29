@@ -21,11 +21,11 @@ public sealed class RefreshTokenCommandHandler : ICommandHandler<RefreshTokenCom
 
   public async Task<Result<CredentialsDto>> HandleAsync(RefreshTokenCommand req, CancellationToken ct)
   {
-    if (string.IsNullOrEmpty(req.RefreshToken))
+    if (string.IsNullOrWhiteSpace(req.RefreshToken))
       return Result<CredentialsDto>.Failure(new Error(
         DomainCodes.Auth.TokenNotFound,
-        "Brak tokenu",
-        HttpResponseState.NotFound
+        "Sesja wygasła lub jest niepoprawna",
+        HttpResponseState.Unauthorized
       ));
 
     var validationResult = await ValidateAndHandleRefreshTokenAsync(req.RefreshToken, ct);
@@ -40,8 +40,8 @@ public sealed class RefreshTokenCommandHandler : ICommandHandler<RefreshTokenCom
       await _sessionService.RevokeAllSessionsAsync(session.UserId, session.Session.Id, ct);
       return Result<CredentialsDto>.Failure(new Error(
         DomainCodes.Auth.TokenTampered,
-        "Token został sfałszowany",
-        HttpResponseState.Forbidden
+        "Sesja wygasła lub jest niepoprawna",
+        HttpResponseState.Unauthorized
       ));
     }
 
@@ -59,8 +59,8 @@ public sealed class RefreshTokenCommandHandler : ICommandHandler<RefreshTokenCom
     if(session is null)
       return Result<ValidatedSession>.Failure(new Error(
         DomainCodes.Auth.SessionNotFound,
-        "Session not found",
-        HttpResponseState.BadRequest
+        "Sesja wygasła lub jest niepoprawna",
+        HttpResponseState.Unauthorized
       ));
 
     if (session.Revoked || session.Used)
@@ -68,8 +68,8 @@ public sealed class RefreshTokenCommandHandler : ICommandHandler<RefreshTokenCom
       await _sessionService.RevokeAllSessionsAsync(session.UserId, null, ct);
       return Result<ValidatedSession>.Failure(new Error(
         DomainCodes.Auth.TokenTampered,
-        "Użyty token ma flagę: 'used' oraz 'revoked'",
-        HttpResponseState.Forbidden
+        "Sesja wygasła lub jest niepoprawna",
+        HttpResponseState.Unauthorized
       ));
     }
 
@@ -78,8 +78,8 @@ public sealed class RefreshTokenCommandHandler : ICommandHandler<RefreshTokenCom
       await _sessionService.RevokeSessionByIdAsync(session.UserId, session.Id, null, ct);
       return Result<ValidatedSession>.Failure(new Error(
         DomainCodes.Auth.TokenExpired,
-        "Token Expired",
-        HttpResponseState.Forbidden
+        "Sesja wygasła lub jest niepoprawna",
+        HttpResponseState.Unauthorized
       ));
     }
 
