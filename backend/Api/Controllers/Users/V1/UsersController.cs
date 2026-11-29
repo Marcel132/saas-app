@@ -52,7 +52,7 @@ public class UsersController : ControllerBase
   // GetAllAsync (admin) 
 
   [HasPermission(Permissions.Users.Read)]
-  [HttpGet("{userId}")]
+  [HttpGet("{userId:guid}")]
   public async Task<IActionResult> GetPentesterById([FromRoute] Guid userId, CancellationToken ct)
   {
     var query = new GetPentesterByIdQuery(

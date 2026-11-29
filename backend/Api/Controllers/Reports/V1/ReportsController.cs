@@ -34,7 +34,7 @@ public class ReportsController : ControllerBase
     return Ok(HttpResponseFactory.CreateSuccessResponse(
       HttpContext,
       HttpResponseState.Success,
-      "Reports retrieved successfully",
+      "Pobrano zgłoszenia",
       DomainCodes.General.Success,
       reports
     ));
