@@ -1,10 +1,10 @@
 namespace backend.Application.Abstractions.CQRS;
 
-public sealed class Dispacher : IDispacher
+public sealed class Dispatcher : IDispatcher
 {
   private readonly IServiceProvider _serviceProvider;
 
-  public Dispacher(IServiceProvider serviceProvider)
+  public Dispatcher(IServiceProvider serviceProvider)
   {
     _serviceProvider = serviceProvider;
   }

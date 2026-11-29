@@ -4,56 +4,29 @@ using backend.Api.Http;
 using backend.Api.Controllers.Auth.DTOs;
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Auth.Commands;
-using backend.Application.Security;
 using backend.Application.Services;
 using backend.Application.Features.Auth.Dto;
 
 namespace backend.Api.Controllers.Auth.V1;
 
-[ApiController]
 [ApiVersion("1.0")]
-[Route("api/v{version:apiVersion}/[controller]")]
-public class AuthController : ControllerBase
+public class AuthController(IDispatcher dispatcher) : BaseApiController(dispatcher)
 {
-  private readonly ICommandHandler<LoginCommand, CredentialsDto> _loginHandler;
-  private readonly ICommandHandler<RegisterPentesterCommand, CredentialsDto> _registerPentesterHandler;
-  private readonly ICommandHandler<RegisterCompanyCommand, CredentialsDto> _registerCompanyHandler;
-  private readonly ICommandHandler<LogoutCommand> _logoutHandler;
-  private readonly ICommandHandler<RefreshTokenCommand, CredentialsDto> _refreshTokenHandler;
-  public AuthController(
-  ICommandHandler<LoginCommand, CredentialsDto> loginHandler,
-  ICommandHandler<RegisterPentesterCommand, CredentialsDto> registerPentesterHandler,
-  ICommandHandler<RegisterCompanyCommand, CredentialsDto> registerCompanyHandler,
-  ICommandHandler<LogoutCommand> logoutHandler,
-  ICommandHandler<RefreshTokenCommand, CredentialsDto> refreshTokenHandler
-)
-  {
-    _loginHandler = loginHandler;
-    _registerPentesterHandler = registerPentesterHandler;
-    _registerCompanyHandler = registerCompanyHandler;
-    _logoutHandler = logoutHandler;
-    _refreshTokenHandler = refreshTokenHandler;
-  }
-
   // -------------------------------
   // path: /auth
   // -------------------------------
-
   [AllowAnonymous]
   [HttpPost("login")]
   public async Task<IActionResult> LoginUser([FromBody] LoginRequestDto req, CancellationToken ct)
   {
-    var ipAddress = UserContextExtension.GetUserIp(HttpContext);
-    var userAgent = UserContextExtension.GetUserAgent(HttpContext);
-
     var command = new LoginCommand(
       req.Email,
       req.Password,
-      ipAddress,
-      userAgent
+      UserIpAddress,
+      UserAgent
     );
 
-    var credentials = await _loginHandler.HandleAsync(command, ct);
+    var credentials = await Dispatcher.SendAsync<LoginCommand, CredentialsDto>(command, ct);
 
     if (credentials.IsFailure)
       return credentials.ToActionResult(
@@ -67,16 +40,12 @@ public class AuthController : ControllerBase
       "Zalogowano",
       DomainCodes.Auth.LoginSucceeded
     );
-
   }
 
   [AllowAnonymous]
   [HttpPost("register/pentester")]
   public async Task<IActionResult> RegisterPentester([FromBody] RegisterPentesterRequestDto req, CancellationToken ct)
   {
-    var ipAddress = UserContextExtension.GetUserIp(HttpContext);
-    var userAgent = UserContextExtension.GetUserAgent(HttpContext);
-
     var command = new RegisterPentesterCommand(
       Email: req.Email,
       Password: req.Password,
@@ -92,11 +61,11 @@ public class AuthController : ControllerBase
       GithubUrl: req.GithubUrl,
       LinkedinUrl: req.LinkedinUrl,
       ExperienceLevel: req.ExperienceLevel,
-      IpAddress: ipAddress,
-      UserAgent: userAgent
+      IpAddress: UserIpAddress,
+      UserAgent: UserAgent
     );
 
-    var credentials = await _registerPentesterHandler.HandleAsync(command, ct);
+    var credentials = await Dispatcher.SendAsync<RegisterPentesterCommand, CredentialsDto>(command, ct);
     if (credentials.IsFailure)
       return credentials.ToActionResult(
         HttpContext
@@ -117,9 +86,6 @@ public class AuthController : ControllerBase
   [HttpPost("register/company")]
   public async Task<IActionResult> RegisterCompany([FromBody] RegisterCompanyRequestDto req, CancellationToken ct)
   {
-    var ipAddress = UserContextExtension.GetUserIp(HttpContext);
-    var userAgent = UserContextExtension.GetUserAgent(HttpContext);
-
     var command = new RegisterCompanyCommand(
       Email: req.Email,
       Password: req.Password,
@@ -132,11 +98,12 @@ public class AuthController : ControllerBase
       Street: req.Street,
       Bio: req.Bio ?? string.Empty,
       WebsiteUrl: req.WebsiteUrl ?? string.Empty,
-      IpAddress: ipAddress,
-      UserAgent: userAgent
+      IpAddress: UserIpAddress,
+      UserAgent: UserAgent
     );
 
-    var credentials = await _registerCompanyHandler.HandleAsync(command, ct);
+    var credentials = await Dispatcher.SendAsync<RegisterCompanyCommand, CredentialsDto>(command, ct);
+    
     if (credentials.IsFailure)
       return credentials.ToActionResult(
         HttpContext
@@ -165,7 +132,7 @@ public class AuthController : ControllerBase
       RefreshToken: refreshToken
     );
 
-    var result = await _logoutHandler.HandleAsync(command, ct);
+    var result = await Dispatcher.SendAsync(command, ct);
 
     if (result.IsSuccess)
       AuthCookies.ClearAuthCookie(Response);
@@ -181,17 +148,15 @@ public class AuthController : ControllerBase
   [HttpPost("refresh-token")]
   public async Task<IActionResult> RefreshToken(CancellationToken ct)
   {
-    var ipAddress = UserContextExtension.GetUserIp(HttpContext);
-    var userAgent = UserContextExtension.GetUserAgent(HttpContext);
     var refreshToken = AuthCookies.GetRefreshToken(Request);
 
     var command = new RefreshTokenCommand(
-      IpAddress: ipAddress,
-      UserAgent: userAgent,
+      IpAddress: UserIpAddress,
+      UserAgent: UserAgent,
       RefreshToken: refreshToken
     );
 
-    var result = await _refreshTokenHandler.HandleAsync(command, ct);
+    var result = await Dispatcher.SendAsync<RefreshTokenCommand, CredentialsDto>(command, ct);
     if (result.IsFailure){
       AuthCookies.ClearAuthCookie(Response);
       return result.ToActionResult(

@@ -1,6 +1,6 @@
 namespace backend.Application.Abstractions.CQRS;
 
-public interface IDispacher
+public interface IDispatcher
 {
   Task<Result> SendAsync<TCommand>(TCommand command, CancellationToken ct) where TCommand : ICommand;
   Task<Result<TResult>> SendAsync<TCommand, TResult>(TCommand command, CancellationToken ct) where TCommand : ICommand<TResult>;
