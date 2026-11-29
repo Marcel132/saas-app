@@ -13,8 +13,8 @@ public class ReportRepository : IReportRepository
     _context = appDbContext;
   }
 
-  public async Task CreateReport(ContractReport report)
+  public async Task CreateReportAsync(ContractReport report, CancellationToken ct)
   {
-    await _context.ContractReports.AddAsync(report);
+    await _context.ContractReports.AddAsync(report, ct);
   }
 }

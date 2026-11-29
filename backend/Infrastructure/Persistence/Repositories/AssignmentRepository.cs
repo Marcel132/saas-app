@@ -18,8 +18,8 @@ public class AssignmentRepository : IAssignmentRepository
       .Where(ca => ca.ContractId == contractId && ca.IsActive)
       .FirstOrDefaultAsync(ct);
   }
-  public async Task AddAssignmentAsync(ContractAssignment assignment)
+  public async Task AddAssignmentAsync(ContractAssignment assignment, CancellationToken ct)
   {
-    await _context.ContractAssignments.AddAsync(assignment);
+    await _context.ContractAssignments.AddAsync(assignment, ct);
   }
 }
