@@ -31,6 +31,13 @@ public static class ServiceExtension
     return services;
   }
 
+  public static IServiceCollection AddDispacher(this IServiceCollection services)
+  {
+    services.AddScoped<IDispacher, Dispacher>();
+
+    return services;
+  }
+
   public static IServiceCollection AddInfrastructureService(this IServiceCollection services)
   {
     services.AddScoped<ILoginPolicy, LoginPolicy>();
