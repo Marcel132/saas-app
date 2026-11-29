@@ -10,48 +10,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Api.Controllers.Contracts.V1;
 
-[ApiController]
 [ApiVersion("1.0")]
-[Route("api/v{version:apiVersion}/[controller]")]
 [Authorize]
-public class ContractsController : ControllerBase
+public class ContractsController(IDispatcher dispatcher) : BaseApiController(dispatcher)
 {
-  private readonly IQueryHandler<GetPublicContractsQuery, PagedResponse<PublicContractDto>> _getPublicContractsQueryHandler;
-  private readonly IQueryHandler<GetOpenContractsQuery, PagedResponse<OpenContractDto>> _getOpenContractsQueryHandler;
-  private readonly IQueryHandler<GetCompanyContractsQuery, PagedResponse<CompanyContractDto>> _getCompanyContractsQueryHandler;
-  private readonly IQueryHandler<GetContractByIdQuery, ContractDetailsDto> _getContractByIdQueryHandler;
-  private readonly IQueryHandler<GetContractApplicationsQuery, List<ContractApplicationsDto>> _getContractApplicationsQueryHandler;
-
-  private readonly ICommandHandler<CreateContractCommand> _createContractCommandHandler;
-  private readonly ICommandHandler<CloseContractCommand> _closeContractCommandHandler;
-  private readonly ICommandHandler<UpdateContractCommand> _updateContractCommandHandler;
-  private readonly ICommandHandler<ApplyToContractCommand> _applyToContractCommand;
-
-  public ContractsController(
-    IQueryHandler<GetPublicContractsQuery, PagedResponse<PublicContractDto>> getPublicContractsQueryHandler,
-    IQueryHandler<GetOpenContractsQuery, PagedResponse<OpenContractDto>> getOpenContractsQueryHandler,
-    IQueryHandler<GetContractByIdQuery, ContractDetailsDto> getContractByIdQueryHandler,
-    IQueryHandler<GetCompanyContractsQuery, PagedResponse<CompanyContractDto>> getCompanyContractsQueryHandler,
-    IQueryHandler<GetContractApplicationsQuery, List<ContractApplicationsDto>> getContractApplicationsQueryHandler,
-
-    ICommandHandler<CreateContractCommand> createContractCommandHandler,
-    ICommandHandler<CloseContractCommand> closeContractCommandHandler,
-    ICommandHandler<UpdateContractCommand> updateContractCommandHandler,
-    ICommandHandler<ApplyToContractCommand> applyToContractCommand
-  )
-  {
-    _getPublicContractsQueryHandler = getPublicContractsQueryHandler;
-    _getOpenContractsQueryHandler = getOpenContractsQueryHandler;
-    _getContractByIdQueryHandler = getContractByIdQueryHandler;
-    _getCompanyContractsQueryHandler = getCompanyContractsQueryHandler;
-    _getContractApplicationsQueryHandler = getContractApplicationsQueryHandler;
-
-    _createContractCommandHandler = createContractCommandHandler;
-    _closeContractCommandHandler = closeContractCommandHandler;
-    _updateContractCommandHandler = updateContractCommandHandler;
-    _applyToContractCommand = applyToContractCommand;
-  }
-
   [AllowAnonymous]
   [HttpGet("public")]
   public async Task<IActionResult> GetPublicContracts([FromQuery] QueryParams queryParams, CancellationToken ct)
@@ -60,11 +22,10 @@ public class ContractsController : ControllerBase
       QueryParams: queryParams
     );
 
-    var result = await _getPublicContractsQueryHandler.HandleAsync(query, ct);
-
+    var result = await Dispatcher.QueryAsync<GetPublicContractsQuery, PagedResponse<PublicContractDto>>(query, ct);
     return result.ToActionResult(
       HttpContext,
-      "Pobrano kontrakty public",
+      "Pobrano publiczne kontrakty",
       DomainCodes.Contract.Success
     );
   }
@@ -73,12 +34,11 @@ public class ContractsController : ControllerBase
   [HttpGet("{contractId:long}")]
   public async Task<IActionResult> GetContractById([FromRoute] long contractId, CancellationToken ct)
   {
-    var userId = UserContextExtension.TryGetUserId(User);
     var query = new GetContractByIdQuery(
       ContractId: contractId,
-      UserId: userId
+      UserId: TryCurrentUserId
     );
-    var result = await _getContractByIdQueryHandler.HandleAsync(query, ct);
+    var result = await Dispatcher.QueryAsync<GetContractByIdQuery, ContractDetailsDto>(query, ct);
 
     return result.ToActionResult(
       HttpContext,
@@ -92,16 +52,15 @@ public class ContractsController : ControllerBase
   [HttpGet]
   public async Task<IActionResult> GetOpenContracts([FromQuery] QueryParams queryParams, CancellationToken ct)
   {
-
     var query = new GetOpenContractsQuery(
       UserId: CurrentUserId,
       QueryParams: queryParams
     );
-    var result = await _getOpenContractsQueryHandler.HandleAsync(query, ct);
+    var result = await Dispatcher.QueryAsync<GetOpenContractsQuery, PagedResponse<OpenContractDto>>(query, ct);
 
     return result.ToActionResult(
       HttpContext,
-      "Pobrano kontrakty open",
+      "Pobrano otwarte kontrakty",
       DomainCodes.Contract.Success
     );
   }
@@ -115,11 +74,11 @@ public class ContractsController : ControllerBase
       QueryParams: queryParams
     );
 
-    var result = await _getCompanyContractsQueryHandler.HandleAsync(query, ct);
+    var result = await Dispatcher.QueryAsync<GetCompanyContractsQuery, PagedResponse<CompanyContractDto>>(query, ct);
 
     return result.ToActionResult(
       HttpContext,
-      "Pobrano kontrakty company",
+      "Pobrano kontrakty firmy",
       DomainCodes.Contract.Success
     );
   }
@@ -132,7 +91,7 @@ public class ContractsController : ControllerBase
       AuthorId: CurrentUserId,
       Request: contractRequest
     );
-    var result = await _createContractCommandHandler.HandleAsync(command, ct);
+    var result = await Dispatcher.SendAsync(command, ct);
 
     return result.ToActionResult(
       HttpContext,
@@ -149,7 +108,7 @@ public class ContractsController : ControllerBase
       UserId: CurrentUserId, 
       ContractId: contractId
     );
-    var result = await _closeContractCommandHandler.HandleAsync(command, ct);
+    var result = await Dispatcher.SendAsync(command, ct);
 
     return result.ToActionResult(
       HttpContext,
@@ -160,14 +119,14 @@ public class ContractsController : ControllerBase
 
   [HasPermission(Permissions.Contracts.Update)]
   [HttpPatch("{contractId:long}")]
-  public async Task<IActionResult> UpdateContractAsync([FromRoute] long contractId, [FromBody] UpdateContractDto request, CancellationToken ct)
+  public async Task<IActionResult> UpdateContract([FromRoute] long contractId, [FromBody] UpdateContractDto request, CancellationToken ct)
   {
     var command = new UpdateContractCommand(
       UserId: CurrentUserId,
       ContractId: contractId,
       Request: request
     );
-    var result = await _updateContractCommandHandler.HandleAsync(command, ct);
+    var result = await Dispatcher.SendAsync(command, ct);
 
     return result.ToActionResult(
       HttpContext, 
@@ -185,7 +144,7 @@ public class ContractsController : ControllerBase
       ContractId: contractId
     );
 
-    var result = await _getContractApplicationsQueryHandler.HandleAsync(query, ct);
+    var result = await Dispatcher.QueryAsync<GetContractApplicationsQuery, List<ContractApplicationsDto>>(query, ct);
 
     return result.ToActionResult(
       HttpContext,
@@ -203,7 +162,7 @@ public class ContractsController : ControllerBase
       ContractId: contractId
     );
 
-    var result = await _applyToContractCommand.HandleAsync(command, ct);
+    var result = await Dispatcher.SendAsync(command, ct);
 
     return result.ToActionResult(
       HttpContext,
@@ -211,7 +170,4 @@ public class ContractsController : ControllerBase
       DomainCodes.Contract.Applied
     );
   }
-
-  private Guid CurrentUserId => UserContextExtension.GetUserId(User);
 }
-
