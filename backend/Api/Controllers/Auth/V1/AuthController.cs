@@ -154,15 +154,18 @@ public class AuthController : ControllerBase
   }
 
 
-  [Authorize]
+  [AllowAnonymous]
   [HttpPost("logout")]
   public async Task<IActionResult> LogoutUser(CancellationToken ct)
   {
-    var userId = UserContextExtension.GetUserId(User);
+    var refreshToken = AuthCookies.GetRefreshToken(Request);
     // TODO: Log device info on logout for security auditing
     // TODO: Deleted session and tokens from database on user ip or user agent change to prevent session hijacking
+    var command = new LogoutCommand(
+      RefreshToken: refreshToken
+    );
 
-    var result = await _logoutHandler.HandleAsync(new LogoutCommand(userId), ct);
+    var result = await _logoutHandler.HandleAsync(command, ct);
 
     if (result.IsSuccess)
       AuthCookies.ClearAuthCookie(Response);
@@ -189,10 +192,12 @@ public class AuthController : ControllerBase
     );
 
     var result = await _refreshTokenHandler.HandleAsync(command, ct);
-    if (result.IsFailure)
+    if (result.IsFailure){
+      AuthCookies.ClearAuthCookie(Response);
       return result.ToActionResult(
         HttpContext
       );
+    }
 
     var resultValue = result.Value;
 

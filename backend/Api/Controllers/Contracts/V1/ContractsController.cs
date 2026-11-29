@@ -5,7 +5,6 @@ using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Contracts.Commands;
 using backend.Application.Features.Contracts.Queries;
 using backend.Application.Security;
-using backend.Domain.Interfaces.Features;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
