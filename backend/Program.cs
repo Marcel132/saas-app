@@ -79,6 +79,7 @@ builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProv
 builder.Services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
 builder.Services.AddAuthorization();
 
+builder.Services.AddDispacher();
 builder.Services.AddApplicationService();
 builder.Services.AddInfrastructureService();
 

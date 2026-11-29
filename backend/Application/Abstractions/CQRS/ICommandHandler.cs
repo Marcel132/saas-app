@@ -7,5 +7,5 @@ public interface ICommandHandler<in TCommand> where TCommand : ICommand
 
 public interface ICommandHandler<in TCommand, TResult> where TCommand : ICommand<TResult>
 {
-  Task<Result<TResult>> HandleAsync(TCommand command, CancellationToken cancellationToken);
+  Task<Result<TResult>> HandleAsync(TCommand command, CancellationToken ct);
 }
