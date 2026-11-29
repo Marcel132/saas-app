@@ -205,7 +205,7 @@ public class AuthController : ControllerBase
 
     return Result.Success().ToActionResult(
       HttpContext,
-      "Refresh Token updated",
+      "Odświeżono refresh token",
       DomainCodes.Auth.RefreshSucceeded
     );
   }

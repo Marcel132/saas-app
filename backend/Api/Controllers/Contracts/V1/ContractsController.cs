@@ -64,7 +64,7 @@ public class ContractsController : ControllerBase
 
     return result.ToActionResult(
       HttpContext,
-      "Pobrano kontrakty {public}",
+      "Pobrano kontrakty public",
       DomainCodes.Contract.Success
     );
   }
@@ -101,7 +101,7 @@ public class ContractsController : ControllerBase
 
     return result.ToActionResult(
       HttpContext,
-      "Pobrano kontrakty {open}",
+      "Pobrano kontrakty open",
       DomainCodes.Contract.Success
     );
   }
@@ -119,7 +119,7 @@ public class ContractsController : ControllerBase
 
     return result.ToActionResult(
       HttpContext,
-      "Pobrano kontrakty {company}",
+      "Pobrano kontrakty company",
       DomainCodes.Contract.Success
     );
   }
@@ -136,13 +136,13 @@ public class ContractsController : ControllerBase
 
     return result.ToActionResult(
       HttpContext,
-      $"Utworzono Kontrakt",
+      "Utworzono kontrakt",
       DomainCodes.Contract.Created
     );
   }
 
   [HasPermission(Permissions.Contracts.Update)]
-  [HttpPatch("{contractId}/close")]
+  [HttpPatch("{contractId:long}/close")]
   public async Task<IActionResult> CloseContract([FromRoute] long contractId, CancellationToken ct)
   {
     var command = new CloseContractCommand(
@@ -153,13 +153,13 @@ public class ContractsController : ControllerBase
 
     return result.ToActionResult(
       HttpContext,
-      "Zamknieto kontrakt",
+      "Zamknięto kontrakt",
       DomainCodes.Contract.ClosedSuccessfully
     );
   }
 
   [HasPermission(Permissions.Contracts.Update)]
-  [HttpPatch("{contractId}")]
+  [HttpPatch("{contractId:long}")]
   public async Task<IActionResult> UpdateContractAsync([FromRoute] long contractId, [FromBody] UpdateContractDto request, CancellationToken ct)
   {
     var command = new UpdateContractCommand(
@@ -171,13 +171,13 @@ public class ContractsController : ControllerBase
 
     return result.ToActionResult(
       HttpContext, 
-      "Zaktualizowano Kontrakt",
+      "Zaktualizowano kontrakt",
       DomainCodes.Contract.Updated
     );
   }
 
   [HasPermission(Permissions.Contracts.ReadApplications)]
-  [HttpGet("{contractId}/applications")]
+  [HttpGet("{contractId:long}/applications")]
   public async Task<IActionResult> GetContractApplications([FromRoute] long contractId, CancellationToken ct)
   {
     var query = new GetContractApplicationsQuery(
@@ -195,7 +195,7 @@ public class ContractsController : ControllerBase
   }
 
   [HasPermission(Permissions.Contracts.Apply)]
-  [HttpPost("{contractId}/apply")]
+  [HttpPost("{contractId:long}/apply")]
   public async Task<IActionResult> ApplyToContract([FromRoute] long contractId, CancellationToken ct)
   {
     var command = new ApplyToContractCommand(

@@ -63,7 +63,7 @@ public class ApplicationsController : ControllerBase
 
     return result.ToActionResult(
       HttpContext,
-      "Pomyślnie odrzucono aplikacje",
+      "Pomyślnie odrzucono aplikację",
       DomainCodes.General.Success
     );
   }
