@@ -7,7 +7,7 @@
 // USER    User
 // VALID   Validation
 // FIRE    Firewall
-// CONTR   Contract
+// CTR   Contract
 // APP     Application
 // REPORT  Report
 
@@ -102,9 +102,9 @@ public static class DomainCodes
   {
     public const string Success = "CTR-10/001_SUCCESS";
     public const string Created = "CTR-10/002_CREATED";
-    public const string ClosedSuccessfully = "CTR-10/003_CLOSED_SUCCESSFULY";
+    public const string ClosedSuccessfully = "CTR-10/003_CLOSED_SUCCESSFULLY";
     public const string Updated = "CTR-10/004_UPDATED";
-    public const string Applied = "CTR-10/005_Applied";
+    public const string Applied = "CTR-10/005_APPLIED";
     public const string NotFound = "CTR-30/001_NOT_FOUND";
   }
 }
