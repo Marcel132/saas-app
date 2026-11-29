@@ -4,53 +4,51 @@ public static class AuthCookies
 {
   private const string AuthTokenName = "AuthToken";
   private const string RefreshTokenName = "RefreshToken";
-  private const int _jwtTokenExpires = 15; //* IN MINUTES
-  private const int _refreshTokenExpires = 7; //* IN DAYS
+  private const string AuthTokenPath = "/";
+  private const string RefreshTokenPath = "/api/v1/auth";
+  private const int JwtTokenExpiresMinutes = 15; 
+  private const int RefreshTokenExpiresDays = 7;
 
-  public static string? GetRefreshToken (HttpRequest req)
+  public static string? GetRefreshToken(HttpRequest req)
     => req.Cookies[RefreshTokenName];
 
-  private static bool IsHttps (HttpResponse res)
+  private static bool IsHttps(HttpResponse res)
     => res.HttpContext.Request.IsHttps;
-    
-  public static CookieOptions CreateAuthCookieOptions(
-    bool isHttps,
-    string? domain = null,
-    bool isPersistent = false
-    )
+
+  private static CookieOptions CreateAuthCookieOptions(bool isHttps, string path, string? domain = null, TimeSpan? lifetime = null)
   {
-    var cookieOptions = new CookieOptions
+    var options = new CookieOptions
     {
       HttpOnly = true,
+      IsEssential = true,
       Secure = isHttps,
       SameSite = SameSiteMode.Lax,
-      Path = "/",
+      Path = path,
       Domain = domain,
-      Expires = DateTimeOffset.UtcNow.AddMinutes(_jwtTokenExpires),
-      MaxAge = TimeSpan.FromMinutes(_jwtTokenExpires)
     };
 
-    if (isPersistent)
+    if (lifetime.HasValue)
     {
-      cookieOptions.Expires = DateTimeOffset.UtcNow.AddDays(_refreshTokenExpires);
-      cookieOptions.MaxAge = TimeSpan.FromDays(_refreshTokenExpires);
+      options.Expires = DateTimeOffset.UtcNow.Add(lifetime.Value);
+      options.MaxAge = lifetime.Value;
     }
 
-    return cookieOptions;
+    return options;
   }
+  
   public static void SetAuthCookie(HttpResponse response, string? refreshToken, string? authToken)
   {
     if (string.IsNullOrEmpty(refreshToken) || string.IsNullOrEmpty(authToken))
       throw new TokenNotFoundAppException();
-
 
     response.Cookies.Append(
       key: AuthTokenName,
       value: authToken,
       options: CreateAuthCookieOptions(
         isHttps: IsHttps(response),
+        path: AuthTokenPath,
         domain: null,
-        isPersistent: false
+        lifetime: TimeSpan.FromMinutes(JwtTokenExpiresMinutes)
       )
     );
 
@@ -59,16 +57,28 @@ public static class AuthCookies
       value: refreshToken,
       options: CreateAuthCookieOptions(
         isHttps: IsHttps(response),
+        path: RefreshTokenPath,
         domain: null,
-        isPersistent: true
+        lifetime: TimeSpan.FromDays(RefreshTokenExpiresDays)
       )
     );
   }
 
   public static void ClearAuthCookie(HttpResponse response)
   {
-    response.Cookies.Delete(AuthTokenName);
-    response.Cookies.Delete(RefreshTokenName);
+    response.Cookies.Delete(
+      AuthTokenName,
+      options: CreateAuthCookieOptions(
+        isHttps: IsHttps(response),
+        path: AuthTokenPath
+      )
+    );
+    response.Cookies.Delete(
+      RefreshTokenName,
+      options: CreateAuthCookieOptions(
+        isHttps: IsHttps(response),
+        path: RefreshTokenPath
+      )
+    );
   }
-
 }
