@@ -5,6 +5,7 @@ using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Users.Commands;
 using backend.Application.Features.Users.Queries;
 using backend.Application.Security;
+using backend.Application.Services;
 using backend.Domain.Entities.Enum;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -142,6 +143,13 @@ public class UsersController : ControllerBase
       UserId: CurrentUserId
     );
     var result = await _deleteUserCommandHandler.HandleAsync(command, ct);
+
+    if (result.IsFailure)
+    {
+      return result.ToActionResult(HttpContext);
+    }
+
+    AuthCookies.ClearAuthCookie(Response);
 
     return result.ToActionResult(
       HttpContext,
