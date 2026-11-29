@@ -49,12 +49,19 @@ public class RegisterPolicy : IRegisterPolicy
 
     return Result.Success();
   }
-  public Result CanRegisterCompany(bool emailAlreadyExists, RegisterCompanyCommand req)
+  public Result CanRegisterCompany(bool emailAlreadyExists, bool nipAlreadyExists, RegisterCompanyCommand req)
   {
     if (emailAlreadyExists)
       return Result.Failure(new Error(
         DomainCodes.User.AlreadyExists,
         "Błędne dane",
+        HttpResponseState.BadRequest
+      ));
+    
+    if(nipAlreadyExists)
+      return Result.Failure(new Error(
+        DomainCodes.User.AlreadyExists,
+        "Błedne dane",
         HttpResponseState.BadRequest
       ));
 
@@ -76,6 +83,13 @@ public class RegisterPolicy : IRegisterPolicy
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidFormat,
         "Zły format: Hasło zawiera Email i/lub Nazwę Firmy",
+        HttpResponseState.BadRequest
+      ));
+    
+    if(!CredentialsFormatValidator.IsValidNip(req.Nip))
+      return Result.Failure(new Error(
+        DomainCodes.Validation.InvalidFormat,
+        "Zły format: Nip nie może być w formacie xxx-xxx-xx-xx",
         HttpResponseState.BadRequest
       ));
 
