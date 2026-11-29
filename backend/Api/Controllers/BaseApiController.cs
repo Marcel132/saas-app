@@ -9,13 +9,15 @@ namespace backend.Api.Controllers;
 
 public abstract class BaseApiController : ControllerBase
 {
-  protected IDispacher Dispacher { get; }
+  protected IDispatcher Dispatcher { get; }
 
-  protected BaseApiController(IDispacher dispacher)
+  protected BaseApiController(IDispatcher dispatcher)
   {
-    Dispacher = dispacher;
+    Dispatcher = dispatcher;
   }
 
   protected Guid CurrentUserId => UserContextExtension.GetUserId(User);
   protected Guid? TryCurrentUserId => UserContextExtension.TryGetUserId(User);
+  protected string UserIpAddress => UserContextExtension.GetUserIp(HttpContext);
+  protected string UserAgent => UserContextExtension.GetUserAgent(HttpContext);
 }

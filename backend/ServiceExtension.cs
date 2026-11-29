@@ -33,7 +33,7 @@ public static class ServiceExtension
 
   public static IServiceCollection AddDispacher(this IServiceCollection services)
   {
-    services.AddScoped<IDispacher, Dispacher>();
+    services.AddScoped<IDispatcher, Dispatcher>();
 
     return services;
   }
