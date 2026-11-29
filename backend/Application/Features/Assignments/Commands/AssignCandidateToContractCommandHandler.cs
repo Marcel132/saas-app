@@ -46,12 +46,12 @@ public sealed class AssignCandidateToContractCommandHandler : ICommandHandler<As
     // TODO: Create both entities before SaveChanges() and remove the extra SaveChanges() call.
 
     var assignment = new ContractAssignment(command.ContractId, command.DeveloperId);
-    await _assignmentRepository.AddAssignmentAsync(assignment);
+    await _assignmentRepository.AddAssignmentAsync(assignment, ct);
 
     await _unitOfWork.SaveChangesAsync(ct);
 
     var report = new ContractReport(assignment.Id);
-    await _reportRepository.CreateReport(report);
+    await _reportRepository.CreateReportAsync(report, ct);
 
     await _unitOfWork.SaveChangesAsync(ct);
 
