@@ -35,21 +35,24 @@ public sealed class RegisterCompanyCommandHandler : ICommandHandler<RegisterComp
   }
   public async Task<Result<CredentialsDto>> HandleAsync(RegisterCompanyCommand req, CancellationToken ct)
   {
-    var emailExists = await _userRepo.ExistsByEmailAsync(req.Email, ct);
+    var normalizedEmail = req.Email.Trim().ToLowerInvariant();
+    var emailExists = await _userRepo.ExistsByEmailAsync(normalizedEmail, ct);
+    var normalizedNip = req.Nip.Trim().ToLowerInvariant();
+    var nipExists = await _userRepo.ExistsByNipAsync(normalizedNip, ct);
 
-    var policyResult = _policy.CanRegisterCompany(emailExists, req);
+    var policyResult = _policy.CanRegisterCompany(emailExists, nipExists, req);
     if(policyResult.IsFailure)
       return Result<CredentialsDto>.Failure(policyResult.Error);
     
     var passwordHash = _hasher.Hash(req.Password);
 
     var userRecord = new UserRecord(
-      NormalizedEmail: req.Email.Trim().ToLowerInvariant(),
+      NormalizedEmail: normalizedEmail,
       PasswordHash: passwordHash,
       Role: RoleType.Company
     );
     var profileRecord = new CompanyProfileRecord(
-      Nip: req.Nip,
+      Nip: normalizedNip,
       Name: req.Name,
       Phone: req.Phone,
       Country: req.Country,
