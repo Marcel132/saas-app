@@ -58,8 +58,10 @@ export class RequestCard {
   }
 
   createRequest(){
-    if(this.form.invalid)
+    if(this.form.invalid){
+      this.form.markAllAsTouched()
       return;
+    }
 
     this.save.emit(this.form.getRawValue())
   }

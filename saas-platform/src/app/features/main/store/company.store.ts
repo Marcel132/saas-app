@@ -148,11 +148,9 @@ export class CompanyStore {
 
   createRequest(dto: CreateRequestDto) {
     this._requestState.set('loading', "Dodawanie...")
-
     return this.reportApi.createRequest(dto)
       .pipe(
         tap(res => {
-          console.log(res)
           this._requestState.set('success', "Utworzono request")
         }),
         catchError(err => {
