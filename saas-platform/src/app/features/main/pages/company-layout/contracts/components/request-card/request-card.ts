@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, input, OnInit, output, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { CreateRequestDto } from '../../models/create-request-dto';
 
@@ -10,12 +10,16 @@ import { CreateRequestDto } from '../../models/create-request-dto';
   templateUrl: './request-card.html',
   styleUrl: './request-card.scss',
 })
-export class RequestCard {
+export class RequestCard implements OnInit {
   number = input.required<number>();
   save = output<CreateRequestDto>()
   showRequest = signal(false);
 
   form = new FormGroup({
+    contractId: new FormControl(
+      0,
+      { nonNullable: true }
+    ),
     title: new FormControl('', {
       validators: [
         Validators.required,
@@ -52,6 +56,10 @@ export class RequestCard {
       nonNullable: true
     })
   })
+
+  ngOnInit(): void {
+    this.form.controls.contractId.setValue(this.number());
+  }
 
   toggleRequest(){
     this.showRequest.update(x => !x)

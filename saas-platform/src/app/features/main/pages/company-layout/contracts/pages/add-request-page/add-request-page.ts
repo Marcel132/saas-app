@@ -49,6 +49,7 @@ export class AddRequestPage {
   }
 
   createRequest(dto: CreateRequestDto){
+    dto.contractId = this.id;
     this.companyStore.createRequest(dto)
       .subscribe()
   }

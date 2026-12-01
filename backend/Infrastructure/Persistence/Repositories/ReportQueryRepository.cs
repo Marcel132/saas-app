@@ -42,4 +42,12 @@ public class ReportQueryRepository : IReportQueryRepository
           .ToList()
       }).ToListAsync(ct);
   }
+
+  public async Task<int> GetContractsRequestsCountAsync(long contractId, CancellationToken ct)
+  {
+    return await _context.ContractRequests
+      .AsNoTracking()
+      .Where(r => r.ContractAssignment.ContractId == contractId && r.IsActive)
+      .CountAsync(ct);
+  }
 }

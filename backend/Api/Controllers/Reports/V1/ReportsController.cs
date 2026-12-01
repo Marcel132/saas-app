@@ -38,12 +38,14 @@ public class ReportsController(IDispatcher dispatcher) : BaseApiController(dispa
   {
     var command = new CreateRequestCommand(
       UserId: CurrentUserId,
+      ContractId: req.ContractId,
       Title: req.Title,
       Url: req.Url,
       Scope: req.Scope,
       Credentials: req.Credentials,
       Deadline: req.Deadline
     );
+    Console.WriteLine($"CreateRequest: {command.UserId}, {command.ContractId}, {command.Title}, {command.Url}, {command.Scope}, {command.Credentials}, {command.Deadline}");
     var result = await Dispatcher.SendAsync(command, ct);
 
     if(result.IsFailure)

@@ -1,44 +1,100 @@
 using backend.Api.Http;
 using backend.Application.Abstractions.CQRS;
+using backend.Domain.Entities;
+using backend.Domain.Interfaces;
 using backend.Domain.Interfaces.Repositories;
 
 namespace backend.Application.Features.Reports.Commands;
 
 public sealed class CreateRequestCommandHandler : ICommandHandler<CreateRequestCommand>
 {
-  private readonly IReportRepository _repo;
+  private readonly IReportRepository _reportRepository;
+  private readonly IReportQueryRepository _reportQueryRepository;
+  private readonly IContractRepository _contractRepository;
+  private readonly IUnitOfWork _unitOfWork;
 
   public CreateRequestCommandHandler(
-    IReportRepository repo
+    IReportRepository reportRepository,
+    IReportQueryRepository reportQueryRepository,
+    IContractRepository contractRepository,
+    IUnitOfWork unitOfWork
   )
   {
-    _repo = repo;
+    _reportRepository = reportRepository;
+    _reportQueryRepository = reportQueryRepository;
+    _contractRepository = contractRepository;
+    _unitOfWork = unitOfWork;
   }
 
   public async Task<Result> HandleAsync(CreateRequestCommand command, CancellationToken ct)
   {
-    if(command.UserId == Guid.Empty)
+    var validationResult = Validator(command);
+    if (validationResult.IsFailure)
+      return validationResult;
+
+    var assignment = await _contractRepository.GetActiveAssignmentByContractIdAsync(command.ContractId, command.UserId, ct);
+    if (assignment is null)
       return Result.Failure(new Error(
-        DomainCodes.Auth.InvalidCredentials,
-        "Błędne dane wejściowe",
-        HttpResponseState.Unauthorized
+        DomainCodes.General.NotFound,
+        "Nieznaleziono aktywnego przypisania do kontraktu dla podanego użytkownika",
+        HttpResponseState.NotFound
+      ));
+    var currentRequestsCount = await _reportQueryRepository.GetContractsRequestsCountAsync(command.ContractId, ct);
+
+    if (assignment.Contract.MaxRequests <= currentRequestsCount)
+      return Result.Failure(new Error(
+        DomainCodes.Validation.InvalidValue,
+        "Nie można utworzyć kolejnego requestu, ponieważ osiągnięto maksymalną liczbę requestów dla tego kontraktu",
+        HttpResponseState.BadRequest
       ));
 
-    if(string.IsNullOrWhiteSpace(command.Title) || string.IsNullOrWhiteSpace(command.Url) || string.IsNullOrWhiteSpace(command.Scope) || string.IsNullOrWhiteSpace(command.Credentials))
-      return Result.Failure(new Error(
-        DomainCodes.Validation.InvalidValue,
-        "Błędne dane wejściowe",
-        HttpResponseState.BadRequest
-      ));
-    
-    if(command.Deadline < DateOnly.FromDateTime(DateTime.UtcNow.AddDays(7)))
-      return Result.Failure(new Error(
-        DomainCodes.Validation.InvalidValue,
-        $"Niepoprawna data deadline! Data nie może być krótsza niż {DateOnly.FromDateTime(DateTime.UtcNow.AddDays(7))}",
-        HttpResponseState.BadRequest
-      ));
-    
+    var request = new ContractRequest(
+      assignmentId: assignment.Id,
+      title: command.Title,
+      url: command.Url,
+      scope: command.Scope,
+      credentials: command.Credentials,
+      deadline: command.Deadline
+    );
+
+    await _reportRepository.CreateRequestAsync(request, ct);
+    await _unitOfWork.SaveChangesAsync(ct);
+    return Result.Success();
+  }
+
+  private Result Validator(CreateRequestCommand command)
+  {
+    if (!CommonValidator.NotEmpty(command.UserId))
+      return ValidatorFailureResult();
+
+    if (!CommonValidator.NotEmpty(command.ContractId))
+      return ValidatorFailureResult();
+
+    if (!CommonValidator.NotEmpty(command.Title) || command.Title.Length > 256)
+      return ValidatorFailureResult();
+
+    if (!CommonValidator.NotEmpty(command.Url) || command.Url.Length > 256 || !Uri.IsWellFormedUriString(command.Url, UriKind.Absolute))
+      return ValidatorFailureResult();
+
+    if (!CommonValidator.NotEmpty(command.Scope) || command.Scope.Length > 256)
+      return ValidatorFailureResult();
+
+    if (!CommonValidator.NotEmpty(command.Credentials) || command.Credentials.Length > 512)
+      return ValidatorFailureResult();
+
+    if (!CommonValidator.NotEmpty(command.Deadline) || command.Deadline < DateOnly.FromDateTime(DateTime.UtcNow.AddDays(7)))
+      return ValidatorFailureResult();
+
 
     return Result.Success();
+  }
+
+  private Result ValidatorFailureResult()
+  {
+    return Result.Failure(new Error(
+      DomainCodes.Validation.InvalidValue,
+      "Niepoprawne dane wejściowe",
+      HttpResponseState.BadRequest
+    ));
   }
 }
