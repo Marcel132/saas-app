@@ -31,28 +31,28 @@ public class ReportsController(IDispatcher dispatcher) : BaseApiController(dispa
     );
   }
 
-  // [HttpPost]
-  // // TODO: Uncomment when permissions are implemented and added in database
-  // // [HasPermission(Permissions.Reports.Create)] 
-  // public async Task<IActionResult> CreateRequest(CreateRequestDto req, CancellationToken ct)
-  // {
-  //   var command = new CreateRequestCommand(
-  //     UserId: CurrentUserId,
-  //     Title: req.Title,
-  //     Url: req.Url,
-  //     Scope: req.Scope,
-  //     Credentials: req.Credentials,
-  //     Deadline: req.Deadline
-  //   );
-  //   var result = await Dispatcher.SendAsync(command, ct);
+  [HttpPost]
+  // TODO: Uncomment when permissions are implemented and added in database
+  // [HasPermission(Permissions.Reports.Create)] 
+  public async Task<IActionResult> CreateRequest(CreateRequestDto req, CancellationToken ct)
+  {
+    var command = new CreateRequestCommand(
+      UserId: CurrentUserId,
+      Title: req.Title,
+      Url: req.Url,
+      Scope: req.Scope,
+      Credentials: req.Credentials,
+      Deadline: req.Deadline
+    );
+    var result = await Dispatcher.SendAsync(command, ct);
 
-  //   if(result.IsFailure)
-  //     return result.ToActionResult(HttpContext);
+    if(result.IsFailure)
+      return result.ToActionResult(HttpContext);
 
-  //   return result.ToActionResult(
-  //     HttpContext,
-  //     "Utworzono raport",
-  //     DomainCodes.General.Success
-  //   );
-  // }
+    return result.ToActionResult(
+      HttpContext,
+      "Utworzono raport",
+      DomainCodes.General.Success
+    );
+  }
 }
