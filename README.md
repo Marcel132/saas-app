@@ -1,58 +1,35 @@
 # Pentester Marketplace
 
-A full-stack SaaS marketplace connecting companies with penetration testers.
-The application is currently in development.
-
-## Technologies
-
-### Frontend
-- Angular 21
-  - Signals
-  - RxJS
-  - Guards
-  - HTTP Interceptors
-  - Services & Components
-  - Reactive Forms
-- SCSS
-  - Responsive Web Design
-  - CSS Variables
-- HTML
-
-### Backend
-- C# / ASP.NET Core
-  - Entity Framework Core
-  - REST API
-- Authentication & Authorization
-  - JWT
-  - HTTP Cookies
-
-### Database
-- PostgreSQL
-  - Relational data model
-  - Foreign Keys
-  - Indexes
-  - Entity Framework Core Migrations
-
-### Testing
-- NUnit
+A full-stack SaaS marketplace platform connecting companies with penetration testers for security audits and vulnerability assessments.  
+*Status: Active development*
 
 ## Architecture & Design Principles
 
-- Clean Architecture
-- Layered Architecture
-- Domain-Driven Design (DDD)
-- CQRS
-- Single Responsibility Principle (SRP)
-- Dependency Injection
+- **Clean Architecture & Layered Architecture** – strict separation of concerns (`Api`, `Application`, `Domain`, `Infrastructure`)
+- **CQRS (Command Query Responsibility Segregation)** – custom `IDispatcher` separating write commands from read-optimized queries
+- **Tactical Domain-Driven Design (DDD)** – rich domain models encapsulating invariants, state machines, and domain exceptions
+- **Unit of Work & Repository Pattern** – transactional data consistency (`IUnitOfWork`) and dedicated query/command repositories
+- **Signal-Based Frontend Architecture** – unidirectional data flow with isolated API services, Signal stores, and dumb UI components
 
-## Features
+## Tech Stack
 
-- User registration and authentication
-- JWT-based authentication
-- Role and permission management
-- Company and pentester profiles
-- Contract creation and management
-- Application submission and management
-- REST API
-- Database migrations
-- Unit tests
+### Backend
+- **C# / ASP.NET Core** (Web API, API Versioning, Global Exception Handling)
+- **Entity Framework Core** (Fluent API configurations, migrations, read projections)
+- **Authentication & Security:** JWT with Refresh Token rotation in `HttpOnly` cookies, custom `[HasPermission]` policy-based authorization
+
+### Frontend
+- **Angular 21** (Standalone Components, Signals, RxJS, Reactive Forms)
+- **Routing & HTTP:** Functional Route Guards, HTTP Interceptors (automatic token refresh & error handling)
+- **Styling:** SCSS (Responsive Web Design, CSS Variables)
+
+### Database & Testing
+- **PostgreSQL** (relational schema, foreign keys, indexes)
+- **NUnit** (unit tests for domain logic and command/query handlers)
+
+## Key Features
+
+- Role-based registration and authentication (Company & Pentester accounts) with granular permission control
+- Session management using short-lived JWTs and `HttpOnly` refresh cookies
+- Contract lifecycle management (publishing security audit offers, reviewing and accepting pentester applications)
+- Pentester assignment workflow, scope/request definition, and report tracking
