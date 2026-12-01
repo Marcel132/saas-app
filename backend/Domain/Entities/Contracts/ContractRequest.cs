@@ -27,17 +27,13 @@ public class ContractRequest
     if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(scope) || string.IsNullOrWhiteSpace(credentials))
       throw new BadRequestAppException("Błędne dane!");
 
-    if (title.Length > 256)
-      throw new BadRequestAppException("Tytuł jest za długi");
+    if (title.Length > 256 || scope.Length > 256 || url.Length > 256 || credentials.Length > 512)
+      throw new BadRequestAppException("Tytuł, scope, url lub credentials są za długie");
 
     if (string.IsNullOrWhiteSpace(url) || !Uri.IsWellFormedUriString(url, UriKind.Absolute))
       throw new BadRequestAppException("Url ma zły format");
 
-    if (url.Length > 256 || scope.Length > 256)
-      throw new BadRequestAppException("Tytuł jest za długi");
-
     var minimumDeadline = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(7));
-
     if (deadline < minimumDeadline)
       throw new BadRequestAppException("Deadline musi być większy niż 7 dni");
 

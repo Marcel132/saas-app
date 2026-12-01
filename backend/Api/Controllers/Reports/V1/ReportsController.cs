@@ -1,55 +1,60 @@
 using backend.Api.Auth;
 using backend.Api.Controllers.Reports.DTOs;
 using backend.Api.Http;
+using backend.Application.Abstractions.CQRS;
+using backend.Application.Features.Reports.Commands;
+using backend.Application.Features.Reports.Queries;
 using backend.Application.Security;
-using backend.Domain.Interfaces.Features;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Api.Controllers.Reports.V1;
 
-[ApiController]
 [ApiVersion("1.0")]
-[Route("api/v{version:apiVersion}/[controller]")]
 [Authorize]
-public class ReportsController : ControllerBase
+public class ReportsController(IDispatcher dispatcher) : BaseApiController(dispatcher)
 {
-  private readonly IReportService _reportService;
-
-  public ReportsController(
-    IReportService reportService
-  )
-  {
-    _reportService = reportService;
-  }
-
   [HttpGet]
   [HasPermission(Permissions.Reports.Read)]
   public async Task<IActionResult> GetPentesterReports(CancellationToken ct)
   {
-    var userId = UserContextExtension.GetUserId(User);
+    var query = new GetPentesterReportsQuery(
+      UserId: CurrentUserId
+    );
 
-    var reports = await _reportService.GetPentesterReportsAsync(userId, ct);
+    var result = await Dispatcher.QueryAsync<GetPentesterReportsQuery, List<PentesterReportDto>>(query, ct);
 
-    return Ok(HttpResponseFactory.CreateSuccessResponse(
+    return result.ToActionResult(
       HttpContext,
-      HttpResponseState.Success,
-      "Pobrano zgłoszenia",
-      DomainCodes.General.Success,
-      reports
-    ));
+      "Pobrano przypisane raporty pentestera",
+      DomainCodes.General.Success
+    );
   }
 
   [HttpPost]
-  // [HasPermission(Permissions.Reports.Create)]
-  public async Task<IActionResult> CreateRequest(CreateRequestDto req)
+  // TODO: Uncomment when permissions are implemented and added in database
+  // [HasPermission(Permissions.Reports.Create)] 
+  public async Task<IActionResult> CreateRequest(CreateRequestDto req, CancellationToken ct)
   {
-    return Ok(HttpResponseFactory.CreateSuccessResponse<object>(
-      HttpContext, 
-      HttpResponseState.Created,
-      "Request created",
-      DomainCodes.General.Success,
-      null
-    ));
+    var command = new CreateRequestCommand(
+      UserId: CurrentUserId,
+      ContractId: req.ContractId,
+      Title: req.Title,
+      Url: req.Url,
+      Scope: req.Scope,
+      Credentials: req.Credentials,
+      Deadline: req.Deadline
+    );
+    Console.WriteLine($"CreateRequest: {command.UserId}, {command.ContractId}, {command.Title}, {command.Url}, {command.Scope}, {command.Credentials}, {command.Deadline}");
+    var result = await Dispatcher.SendAsync(command, ct);
+
+    if(result.IsFailure)
+      return result.ToActionResult(HttpContext);
+
+    return result.ToActionResult(
+      HttpContext,
+      "Utworzono raport",
+      DomainCodes.General.Success
+    );
   }
 }

@@ -18,6 +18,16 @@ public class ContractRepository : IContractRepository
     return await _context.Contracts
       .FirstOrDefaultAsync(c => c.Id == contractId, ct);
   }
+  public async Task<ContractAssignment?> GetActiveAssignmentByContractIdAsync(long contractId, Guid ownerId, CancellationToken ct)
+  {
+    return await _context.ContractAssignments
+      .Include(a => a.Contract)
+      .FirstOrDefaultAsync(a =>
+        a.ContractId == contractId &&
+        a.Contract.AuthorId == ownerId &&
+        a.IsActive
+      );
+  }
 
   public async Task AddContractAsync(Contract contract)
   {
@@ -31,8 +41,8 @@ public class ContractRepository : IContractRepository
   public async Task<bool> HasAlreadyAppliedAsync(long contractId, Guid candidateId, CancellationToken ct)
   {
     return await _context.ContractApplications
-      .AnyAsync(a => 
-        a.ContractId == contractId && 
+      .AnyAsync(a =>
+        a.ContractId == contractId &&
         a.UserId == candidateId &&
         a.Status == ContractApplicationStatus.Pending,
         ct

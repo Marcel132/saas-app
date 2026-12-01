@@ -17,4 +17,9 @@ public class ReportRepository : IReportRepository
   {
     await _context.ContractReports.AddAsync(report, ct);
   }
+
+  public async Task CreateRequestAsync(ContractRequest request, CancellationToken ct)
+  {
+    await _context.ContractRequests.AddAsync(request, ct);
+  }
 }
