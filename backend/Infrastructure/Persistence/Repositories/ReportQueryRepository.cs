@@ -17,8 +17,9 @@ public class ReportQueryRepository : IReportQueryRepository
 
   public async Task<List<PentesterReportDto>> GetPentesterReportsAsync(Guid userId, CancellationToken ct)
   {
-    var query = _context.ContractReports
+    return await _context.ContractReports
       .AsNoTracking()
+      .OrderByDescending(cr => cr.CreatedAt)
       .Where(cr =>
         cr.ContractAssignment.PentesterId == userId &&
         cr.ContractAssignment.IsActive
@@ -40,8 +41,5 @@ public class ReportQueryRepository : IReportQueryRepository
           })
           .ToList()
       }).ToListAsync(ct);
-
-    
-    return await query;
   }
 }
