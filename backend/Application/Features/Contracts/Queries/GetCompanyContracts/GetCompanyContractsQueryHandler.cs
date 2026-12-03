@@ -1,9 +1,8 @@
-using backend.Api.Controllers;
-using backend.Api.Controllers.Contracts.DTOs;
-using backend.Api.Http;
+using backend.Application.Features.Contracts.Dto;
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Validators;
 using backend.Domain.Interfaces.Repositories;
+using backend.Application.Abstractions.Pagination;
 
 namespace backend.Application.Features.Contracts.Queries;
 

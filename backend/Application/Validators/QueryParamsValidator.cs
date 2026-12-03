@@ -1,6 +1,6 @@
-using backend.Api.Controllers;
 using backend.Api.Http;
 using backend.Application.Abstractions.CQRS;
+using backend.Application.Abstractions.Pagination;
 
 namespace backend.Application.Validators;
 public static class QueryParamsValidator
