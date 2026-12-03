@@ -17,7 +17,6 @@ public class UserRepository : IUserRepository
 
   public async Task<bool> ExistsByEmailAsync(string email, CancellationToken ct)
   {
-    email = email.Trim().ToLowerInvariant();
     return await _context.Users
       .AsNoTracking()
       .AnyAsync(u => 
@@ -28,13 +27,21 @@ public class UserRepository : IUserRepository
 
   public async Task<bool> ExistsByNicknameAsync(string nickname, CancellationToken ct)
   {
-    nickname = nickname.Trim().ToLower();
-
     return await _context.Users
       .AsNoTracking()
       .AnyAsync(u =>
         u.PentesterProfile != null &&
         string.Equals(u.PentesterProfile.NickName.Trim().ToLower(), nickname),
+        ct
+      );
+  }
+  public async Task<bool> ExistsByNipAsync(string nip, CancellationToken ct)
+  {
+    return await _context.Users
+      .AsNoTracking()
+      .AnyAsync(u => 
+        u.CompanyProfile != null &&
+        string.Equals(u.CompanyProfile.Nip.Trim().ToLower(), nip),
         ct
       );
   }

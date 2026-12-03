@@ -15,7 +15,12 @@ public sealed class LogoutCommandHandler : ICommandHandler<LogoutCommand>
 
   public async Task<Result> HandleAsync(LogoutCommand command, CancellationToken ct)
   {
-    await _sessionService.RevokeAllSessionsAsync(command.UserId, null, ct);
+    if (string.IsNullOrWhiteSpace(command.RefreshToken))
+    {
+      return Result.Success();
+    }
+
+    await _sessionService.RevokeActiveSessionAsync(command.RefreshToken, null, ct);
     return Result.Success();
   }
 }

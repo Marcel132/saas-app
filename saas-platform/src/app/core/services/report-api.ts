@@ -11,15 +11,15 @@ import { CreateRequestDto } from '../../features/main/pages/company-layout/contr
 export class ReportApi {
   private readonly http = inject(HttpClient);
 
-  getReports(){
+  getReports() {
     return this.http.get<ApiResponseModel<PentesterReportDto[]>>(
       ApiEndpoints.reports.get
     )
   }
-  createRequest(dto: CreateRequestDto){
+  createRequest(dto: CreateRequestDto) {
     return this.http.post<ApiResponseModel<null>>(
       ApiEndpoints.reports.create,
-      {dto}
+      dto
     )
   }
 }

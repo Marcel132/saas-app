@@ -5,60 +5,26 @@ using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Users.Commands;
 using backend.Application.Features.Users.Queries;
 using backend.Application.Security;
+using backend.Application.Services;
 using backend.Domain.Entities.Enum;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Api.Controllers.Users.V1;
 
-[ApiController]
 [ApiVersion("1.0")]
-[Route("api/v{version:apiVersion}/[controller]")]
 [Authorize]
-public class UsersController : ControllerBase
+public class UsersController(IDispatcher dispatcher) : BaseApiController(dispatcher)
 {
-  // TODO: Create dispacher for all DI Handlers
-  private readonly IQueryHandler<GetPentesterByIdQuery, UserPublicPentesterDto> _getPentesterByIdQueryHandler;
-  private readonly IQueryHandler<GetCurrentUserQuery, object> _getCurrentUserQueryHandler;
-  private readonly IQueryHandler<GetCurrentUserContractsQuery, List<UserContractsDto>> _getCurrentUserContractsQueryHandler;
-  private readonly IQueryHandler<GetCurrentUserApplicationsQuery, List<UserApplicationsDto>> _getCurrentUserApplicationsQueryHandler;
-  private readonly IQueryHandler<GetUserSummaryQuery, UserSummaryDto> _getSummaryQueryHandler;
-
-  private readonly ICommandHandler<UpdatePentesterCommand> _updatePentesterCommandHandler;
-  private readonly ICommandHandler<UpdateCompanyCommand> _updateCompanyCommandHandler;
-  private readonly ICommandHandler<DeleteUserCommand> _deleteUserCommandHandler;
-  public UsersController(
-    IQueryHandler<GetPentesterByIdQuery, UserPublicPentesterDto> getPentesterById,
-    IQueryHandler<GetCurrentUserQuery, object> getCurrentUser,
-    IQueryHandler<GetCurrentUserContractsQuery, List<UserContractsDto>> getCurrentUserContracts,
-    IQueryHandler<GetCurrentUserApplicationsQuery, List<UserApplicationsDto>> getCurrentUserApplications,
-    IQueryHandler<GetUserSummaryQuery, UserSummaryDto> getSummary,
-    ICommandHandler<UpdatePentesterCommand> updatePentester,
-    ICommandHandler<UpdateCompanyCommand> updateCompany,
-    ICommandHandler<DeleteUserCommand> deleteUser
-  )
-  {
-    _getPentesterByIdQueryHandler = getPentesterById;
-    _getCurrentUserQueryHandler = getCurrentUser;
-    _getCurrentUserContractsQueryHandler = getCurrentUserContracts;
-    _getCurrentUserApplicationsQueryHandler = getCurrentUserApplications;
-    _getSummaryQueryHandler = getSummary;
-    _updatePentesterCommandHandler = updatePentester;
-    _updateCompanyCommandHandler = updateCompany;
-    _deleteUserCommandHandler = deleteUser;
-  }
-
-  // GetAllAsync (admin) 
-
   [HasPermission(Permissions.Users.Read)]
-  [HttpGet("{userId}")]
+  [HttpGet("{userId:guid}")]
   public async Task<IActionResult> GetPentesterById([FromRoute] Guid userId, CancellationToken ct)
   {
     var query = new GetPentesterByIdQuery(
       UserId: userId,
       CurrentUserId: CurrentUserId
     );
-    var result = await _getPentesterByIdQueryHandler.HandleAsync(query, ct);
+    var result = await Dispatcher.QueryAsync<GetPentesterByIdQuery, UserPublicPentesterDto>(query, ct);
 
     return result.ToActionResult(
       HttpContext,
@@ -74,7 +40,7 @@ public class UsersController : ControllerBase
     var query = new GetCurrentUserQuery(
       UserId: CurrentUserId
     );
-    var result = await _getCurrentUserQueryHandler.HandleAsync(query, ct);
+    var result = await Dispatcher.QueryAsync<GetCurrentUserQuery, object>(query, ct);
 
     return result.ToActionResult(
       HttpContext,
@@ -90,7 +56,7 @@ public class UsersController : ControllerBase
     var query = new GetUserSummaryQuery(
       UserId: CurrentUserId
     );
-    var result = await _getSummaryQueryHandler.HandleAsync(query, ct);
+    var result = await Dispatcher.QueryAsync<GetUserSummaryQuery, UserSummaryDto>(query, ct);
 
     return result.ToActionResult(
       HttpContext,
@@ -108,7 +74,7 @@ public class UsersController : ControllerBase
       UserId: CurrentUserId,
       Dto: request
     );
-    var result = await _updatePentesterCommandHandler.HandleAsync(command, ct);
+    var result = await Dispatcher.SendAsync(command, ct);
 
     return result.ToActionResult(
       HttpContext,
@@ -125,7 +91,7 @@ public class UsersController : ControllerBase
       UserId: CurrentUserId,
       Dto: request
     );
-    var result = await _updateCompanyCommandHandler.HandleAsync(command, ct);
+    var result = await Dispatcher.SendAsync(command, ct);
 
     return result.ToActionResult(
       HttpContext,
@@ -141,7 +107,14 @@ public class UsersController : ControllerBase
     var command = new DeleteUserCommand(
       UserId: CurrentUserId
     );
-    var result = await _deleteUserCommandHandler.HandleAsync(command, ct);
+    var result = await Dispatcher.SendAsync(command, ct);
+
+    if (result.IsFailure)
+    {
+      return result.ToActionResult(HttpContext);
+    }
+
+    AuthCookies.ClearAuthCookie(Response);
 
     return result.ToActionResult(
       HttpContext,
@@ -158,7 +131,7 @@ public class UsersController : ControllerBase
       UserId: CurrentUserId,
       Status: status
     );
-    var result = await _getCurrentUserContractsQueryHandler.HandleAsync(query, ct);
+    var result = await Dispatcher.QueryAsync<GetCurrentUserContractsQuery, List<UserContractsDto>>(query, ct);
 
     return result.ToActionResult(
       HttpContext,
@@ -175,7 +148,7 @@ public class UsersController : ControllerBase
       UserId: CurrentUserId,
       Status: status
     );
-    var result = await _getCurrentUserApplicationsQueryHandler.HandleAsync(query, ct);
+    var result = await Dispatcher.QueryAsync<GetCurrentUserApplicationsQuery, List<UserApplicationsDto>>(query, ct);
 
     return result.ToActionResult(
       HttpContext,
@@ -183,6 +156,4 @@ public class UsersController : ControllerBase
       DomainCodes.General.Success
     );
   }
-
-  private Guid CurrentUserId => UserContextExtension.GetUserId(User);
 }
