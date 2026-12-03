@@ -1,6 +1,6 @@
 namespace backend.Application.Features.Auth.Dto;
 
-public record CredentialsDto(
+public sealed record CredentialsDto(
   string AuthToken,
   string RefreshToken
 );
