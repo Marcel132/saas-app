@@ -1,0 +1,57 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace backend.Application.Features.Auth.Dto;
+
+public sealed record RegisterCompanyRequestDto
+{
+  [Required]
+  [EmailAddress]
+  [StringLength(254)]
+  public required string Email { get; init; }
+
+  [Required]
+  [StringLength(64, MinimumLength = 8)]
+  public required string Password { get; init; }
+
+  [Required]
+  [StringLength(10, MinimumLength = 10)]
+  [RegularExpression(@"^[0-9]{10}$", ErrorMessage = "NIP musi składać się z 10 cyfr")]
+  public required string Nip { get; init; }
+
+  [Required]
+  [RegularExpression(@"^[^<>]*$")]
+  [StringLength(256)]
+  public required string Name { get; init; }
+
+  [Required]
+  [Phone]
+  [StringLength(30)]
+  public required string Phone { get; init; }
+
+  [Required]
+  [RegularExpression(@"^[^<>]*$")]
+  [StringLength(100)]
+  public required string City { get; init; }
+
+  [Required]
+  [RegularExpression(@"^[^<>]*$")]
+  [StringLength(100)]
+  public required string Country { get; init; }
+
+  [Required]
+  [RegularExpression(@"^[^<>]*$")]
+  [StringLength(20)]
+  public required string PostalCode { get; init; }
+
+  [Required]
+  [RegularExpression(@"^[^<>]*$")]
+  [StringLength(100)]
+  public required string Street { get; init; }
+
+  [StringLength(1000)]
+  public string? Bio { get; init; }
+
+  [StringLength(256)]
+  [Url]
+  public string? WebsiteUrl { get; init; }
+}
