@@ -1,4 +1,4 @@
-using backend.Api.Controllers.Applications.DTOs;
+using backend.Application.Features.Applications.Dto;
 
 namespace backend.Domain.Interfaces.Repositories;
 public interface IApplicationQueryRepository

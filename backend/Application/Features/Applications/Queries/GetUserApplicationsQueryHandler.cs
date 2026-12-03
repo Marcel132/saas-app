@@ -1,4 +1,4 @@
-using backend.Api.Controllers.Applications.DTOs;
+using backend.Application.Features.Applications.Dto;
 using backend.Application.Abstractions.CQRS;
 using backend.Domain.Interfaces.Repositories;
 
