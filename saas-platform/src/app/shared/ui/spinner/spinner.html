@@ -1,0 +1,11 @@
+<!-- <div class="spinner" role="status" aria-label="Ładowanie danych"></div> -->
+
+<div class="spinner-wrapper" [class.centered]="centered()">
+  <div
+    class="spinner"
+    [style.width.px]="size()"
+    [style.height.px]="size()"
+    role="status"
+    aria-label="Ładowanie..."
+  ></div>
+</div>

@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from "@angular/core";
-import { catchError, finalize, switchMap, tap, throwError } from "rxjs";
+import { catchError, finalize, of, switchMap, tap, throwError } from "rxjs";
 
 import { AuthApi } from "../../../core/services/auth-api";
 import { LoginRequest } from "../models/login-request";
@@ -19,6 +19,8 @@ export class AuthStore {
   private readonly _requestState = createRequestState();
 
   private readonly _currentUser = signal<CurrentUser | null>(null);
+  private readonly _isInitializing = signal<boolean>(true);
+  readonly isInitializing = this._isInitializing.asReadonly();
 
   readonly requestState = this._requestState.state
   readonly clearRequestState = this._requestState.clear
@@ -69,12 +71,17 @@ export class AuthStore {
       )
   }
 
+  initSession() {
+    return this.loadCurrentUser().pipe(
+      catchError(() => of(null)),
+      finalize(() => this._isInitializing.set(false))
+    );
+  }
+
   loadCurrentUser() {
     return this.userApiService.getCurrentUser().pipe(
-      tap(response => {
-        this._currentUser.set(response.data);
-      })
-    )
+      tap(response => this._currentUser.set(response.data))
+    );
   }
 
   clearCurrentUser() {
