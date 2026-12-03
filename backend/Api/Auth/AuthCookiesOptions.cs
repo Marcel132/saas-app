@@ -1,4 +1,4 @@
-namespace backend.Api.Controllers.Auth.DTOs;
+namespace backend.Api.Auth;
 
 public class AuthCookiesOptions
 {
