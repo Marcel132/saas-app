@@ -1,5 +1,5 @@
-using backend.Api.Controllers;
-using backend.Api.Controllers.Contracts.DTOs;
+using backend.Application.Abstractions.Pagination;
+using backend.Application.Features.Contracts.Dto;
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Validators;
 using backend.Domain.Interfaces.Repositories;

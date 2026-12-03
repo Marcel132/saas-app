@@ -1,5 +1,5 @@
 using backend.Api.Auth;
-using backend.Api.Controllers.Contracts.DTOs;
+using backend.Application.Features.Contracts.Dto;
 using backend.Api.Http;
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Contracts.Commands;
@@ -7,6 +7,7 @@ using backend.Application.Features.Contracts.Queries;
 using backend.Application.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using backend.Application.Abstractions.Pagination;
 
 namespace backend.Api.Controllers.Contracts.V1;
 
@@ -144,7 +145,7 @@ public class ContractsController(IDispatcher dispatcher) : BaseApiController(dis
       ContractId: contractId
     );
 
-    var result = await Dispatcher.QueryAsync<GetContractApplicationsQuery, List<ContractApplicationsDto>>(query, ct);
+    var result = await Dispatcher.QueryAsync<GetContractApplicationsQuery, List<ContractApplicationDto>>(query, ct);
 
     return result.ToActionResult(
       HttpContext,

@@ -1,5 +1,5 @@
-using backend.Api.Controllers;
-using backend.Api.Controllers.Contracts.DTOs;
+using backend.Application.Abstractions.Pagination;
+using backend.Application.Features.Contracts.Dto;
 using backend.Domain.Entities;
 using backend.Domain.Entities.Enum;
 using backend.Domain.Interfaces.Repositories;
@@ -197,7 +197,7 @@ public class ContractQueryRepository : IContractQueryRepository
       .FirstOrDefaultAsync(ct);
   }
 
-  public async Task<List<ContractApplicationsDto>> GetContractApplicationsAsync(long contractId, CancellationToken ct)
+  public async Task<List<ContractApplicationDto>> GetContractApplicationsAsync(long contractId, CancellationToken ct)
   {
     return await _context.ContractApplications
       .AsNoTracking()
@@ -209,7 +209,7 @@ public class ContractQueryRepository : IContractQueryRepository
         (ca, u) => new { ca, u }
       )
       .Where(x => x.u.PentesterProfile != null)
-      .Select(x => new ContractApplicationsDto
+      .Select(x => new ContractApplicationDto
       {
         ApplicationId = x.ca.Id,
         ContractId = contractId,
