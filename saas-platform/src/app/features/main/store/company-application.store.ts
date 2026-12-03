@@ -18,7 +18,7 @@ export class CompanyApplicationStore {
   readonly applicationRequest = this._applicationRequest.state;
   readonly clearApplicationRequest = this._applicationRequest.clear;
 
-  
+
   private readonly _applications = signal<CompanyApplicationsDto[]>([]);
   readonly applications = this._applications.asReadonly();
 
@@ -32,6 +32,11 @@ export class CompanyApplicationStore {
               (a, b) => APPLICATIONS_STATUS_ORDER[a.status] - APPLICATIONS_STATUS_ORDER[b.status]
             )
             this._applications.set(sorted)
+            this._applicationRequest.set('success', res.message ?? "Załadowano aplikacje")
+
+            setTimeout(() => {
+              this.clearApplicationRequest()
+            }, 1000)
           }
         }),
         catchError(err => {
