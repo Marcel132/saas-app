@@ -9,5 +9,6 @@ public sealed record ReportRequestDto
   public required string Scope { get; init; }
   public required string Credentials { get; init; }
   public required string Url { get; init; }
+  public DateOnly Deadline { get; init; }
   public ContractRequestStatus Status { get; init; }
 }
