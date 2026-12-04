@@ -40,6 +40,7 @@ public class ReportQueryRepository : IReportQueryRepository
             Credentials = r.Credentials,
             Scope = r.Scope,
             Url = r.Url,
+            Deadline = r.Deadline,
             Status = r.Status
           })
           .ToList()
