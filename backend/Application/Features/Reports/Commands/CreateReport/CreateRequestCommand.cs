@@ -4,7 +4,7 @@ namespace backend.Application.Features.Reports.Commands;
 
 public sealed record CreateRequestCommand(
   Guid UserId,
-  int ContractId,
+  long ContractId,
   string Title,
   string Url,
   string Scope,

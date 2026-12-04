@@ -1,4 +1,4 @@
-using backend.Api.Controllers.Reports.DTOs;
+using backend.Application.Features.Reports.Dto;
 using backend.Domain.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -37,6 +37,9 @@ public class ReportQueryRepository : IReportQueryRepository
           {
             RequestId = r.Id,
             Title = r.Title,
+            Credentials = r.Credentials,
+            Scope = r.Scope,
+            Url = r.Url,
             Status = r.Status
           })
           .ToList()
