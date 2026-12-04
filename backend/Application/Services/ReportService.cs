@@ -1,4 +1,4 @@
-using backend.Api.Controllers.Reports.DTOs;
+using backend.Application.Features.Reports.Dto;
 using backend.Domain.Interfaces.Repositories;
 using backend.Domain.Interfaces.Features;
 
