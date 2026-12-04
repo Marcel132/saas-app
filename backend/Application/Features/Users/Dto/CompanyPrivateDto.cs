@@ -1,6 +1,6 @@
 using backend.Domain.Entities.Enum;
 
-namespace backend.Api.Controllers.Users.DTOs;
+namespace backend.Application.Features.Users.Dto;
 
 public class CompanyPrivateDto
 {

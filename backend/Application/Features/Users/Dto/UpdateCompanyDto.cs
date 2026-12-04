@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace backend.Api.Controllers.Users.DTOs;
+namespace backend.Application.Features.Users.Dto;
 
 public class UpdateCompanyDto
 {

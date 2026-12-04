@@ -1,4 +1,4 @@
-namespace backend.Api.Controllers.Users.DTOs;
+namespace backend.Application.Features.Users.Dto;
 public class UserSummaryDto
 {
   public int ActiveTasks { get; set; }

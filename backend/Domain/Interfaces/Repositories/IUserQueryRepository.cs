@@ -1,4 +1,4 @@
-using backend.Api.Controllers.Users.DTOs;
+using backend.Application.Features.Users.Dto;
 using backend.Domain.Entities.Enum;
 
 namespace backend.Domain.Interfaces.Repositories;
