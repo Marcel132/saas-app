@@ -16,8 +16,6 @@ public static class ServiceExtension
   public static IServiceCollection AddApplicationService(this IServiceCollection services)
   {
     services.AddScoped<ICredentialsService, CredentialsService>();
-    services.AddScoped<IReportService, ReportService>();
-
     
     services.AddScoped<UserAuthenticationService>();
 
