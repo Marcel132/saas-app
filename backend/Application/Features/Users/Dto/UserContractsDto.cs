@@ -2,13 +2,13 @@ using backend.Domain.Entities.Enum;
 
 namespace backend.Application.Features.Users.Dto;
 
-public class UserContractsDto
+public sealed record UserContractsDto
 {
-  public long ContractId { get; set; }
-  public string Title { get; set; } = string.Empty;
-  public string Description { get; set; } = string.Empty;
-  public decimal Price { get; set; }
-  public ContractStatus ContractStatus { get; set; }
-  public DateTime CreatedAt { get; set; }
-  public DateTime Deadline { get; set; }
+  public long ContractId { get; init; }  
+  public string Title { get; init; } = string.Empty;
+  public string Description { get; init; } = string.Empty;
+  public decimal Price { get; init; }
+  public ContractStatus ContractStatus { get; init; }
+  public DateTime CreatedAt { get; init; }
+  public DateTime Deadline { get; init; }
 }

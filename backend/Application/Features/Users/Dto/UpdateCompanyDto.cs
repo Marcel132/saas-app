@@ -2,39 +2,39 @@ using System.ComponentModel.DataAnnotations;
 
 namespace backend.Application.Features.Users.Dto;
 
-public class UpdateCompanyDto
+public sealed record UpdateCompanyDto
 {
   [StringLength(256)]
-  [RegularExpression(@"^[^%<>]*$")]
-  public string? Name { get; set; }
+  [RegularExpression(@"^[^<>]*$")]
+  public string? Name { get; init; }
 
   
-  [RegularExpression(@"^[^%<>]*$")]
+  [RegularExpression(@"^[^<>]*$")]
   [StringLength(1000)]
-  public string? Bio { get; set; }
+  public string? Bio { get; init; }
 
 
   [StringLength(30)]
   [Phone]
-  public string? Phone { get; set; }
+  public string? Phone { get; init; }
 
   [StringLength(100)]
-  [RegularExpression(@"^[^%<>]*$")]
-  public string? City { get; set; }
+  [RegularExpression(@"^[^<>]*$")]
+  public string? City { get; init; }
 
   [StringLength(100)]
-  [RegularExpression(@"^[^%<>]*$")]
-  public string? Country { get; set; }
+  [RegularExpression(@"^[^<>]*$")]
+  public string? Country { get; init; }
 
-  [StringLength(10)]
-  [RegularExpression(@"^[^%<>]*$")]
-  public string? PostalCode { get; set; }
+  [StringLength(15)]
+  [RegularExpression(@"^[^<>]*$")]
+  public string? PostalCode { get; init; }
 
   [StringLength(100)]
-  [RegularExpression(@"^[^%<>]*$")]
-  public string? Street { get; set; }
+  [RegularExpression(@"^[^<>]*$")]
+  public string? Street { get; init; }
 
   [StringLength(256)]
   [Url]
-  public string? WebsiteUrl { get; set; }
+  public string? WebsiteUrl { get; init; }
 }
