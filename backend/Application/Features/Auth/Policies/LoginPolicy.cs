@@ -1,9 +1,8 @@
-namespace backend.Domain.Policies;
-
 using backend.Api.Http;
 using backend.Application.Abstractions.CQRS;
 using backend.Domain.Entities;
-using backend.Domain.Interfaces;
+
+namespace backend.Application.Features.Auth.Policies;
 
 public class LoginPolicy : ILoginPolicy
 {

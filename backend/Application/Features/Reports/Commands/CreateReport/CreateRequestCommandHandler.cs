@@ -1,5 +1,6 @@
 using backend.Api.Http;
 using backend.Application.Abstractions.CQRS;
+using backend.Application.Validators;
 using backend.Domain.Entities;
 using backend.Domain.Interfaces;
 using backend.Domain.Interfaces.Repositories;
@@ -76,7 +77,7 @@ public sealed class CreateRequestCommandHandler : ICommandHandler<CreateRequestC
     if (!CommonValidator.NotEmpty(command.Url) || command.Url.Length > 256 || !Uri.IsWellFormedUriString(command.Url, UriKind.Absolute))
       return ValidatorFailureResult();
 
-    if (!CommonValidator.NotEmpty(command.Scope) || command.Scope.Length > 256)
+    if (!CommonValidator.IsValidUrl(command.Scope) || command.Scope.Length > 256)
       return ValidatorFailureResult();
 
     if (!CommonValidator.NotEmpty(command.Credentials) || command.Credentials.Length > 512)

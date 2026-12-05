@@ -1,4 +1,4 @@
-using backend.Api.Controllers.Users.DTOs;
+using backend.Application.Features.Users.Dto;
 using backend.Domain.Entities.Enum;
 using backend.Domain.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;

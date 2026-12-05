@@ -5,5 +5,5 @@ namespace backend.Application.Features.Contracts.Commands;
 
 public sealed record CreateContractCommand(
   Guid AuthorId,
-  ContractRequestDto Request
+  CreateContractDto Request
 ) : ICommand;

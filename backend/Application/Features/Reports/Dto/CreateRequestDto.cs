@@ -28,5 +28,5 @@ public sealed record CreateRequestDto
   public required string Credentials { get; init; }
 
   [Required]
-  public DateOnly Deadline { get; init; }
+  public DateOnly? Deadline { get; init; }
 }

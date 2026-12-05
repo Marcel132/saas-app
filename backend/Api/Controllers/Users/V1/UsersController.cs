@@ -1,5 +1,5 @@
 using backend.Api.Auth;
-using backend.Api.Controllers.Users.DTOs;
+using backend.Application.Features.Users.Dto;
 using backend.Api.Http;
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Users.Commands;

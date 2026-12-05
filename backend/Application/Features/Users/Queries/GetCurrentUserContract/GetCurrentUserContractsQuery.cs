@@ -1,4 +1,4 @@
-using backend.Api.Controllers.Users.DTOs;
+using backend.Application.Features.Users.Dto;
 using backend.Application.Abstractions.CQRS;
 using backend.Domain.Entities.Enum;
 

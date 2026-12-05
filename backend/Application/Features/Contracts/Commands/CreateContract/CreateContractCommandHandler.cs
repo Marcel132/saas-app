@@ -29,7 +29,7 @@ public sealed class CreateContractCommandHandler : ICommandHandler<CreateContrac
       Description: request.Description,
       PricePerRequest: request.PricePerRequest,
       MaxRequests: request.MaxRequests,
-      RecruitmentDeadline: request.Deadline ?? DateOnly.FromDateTime(DateTime.UtcNow.AddDays(30))
+      RecruitmentDeadline: request.RecruitmentDeadline ?? DateOnly.FromDateTime(DateTime.UtcNow.AddDays(30))
     );
 
     var contract = new Contract(data);

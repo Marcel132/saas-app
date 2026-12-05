@@ -1,4 +1,5 @@
 using backend.Domain.Entities.Records;
+using MaxValues = backend.Domain.Constants.CompanyProfileMaxLengths;
 
 namespace backend.Domain.Entities;
 
@@ -39,7 +40,7 @@ public class CompanyProfile
 
   public void Anonymize()
   {
-    Nip = string.Empty;
+    Nip = $"del_{UserId:N}"[..20];
     Name = string.Empty;
     Phone = string.Empty;
     Country = string.Empty;
@@ -62,84 +63,90 @@ public class CompanyProfile
   {
     if (name is not null)
     {
-      if (string.IsNullOrWhiteSpace(name) || name.Length > 256)
+      if (string.IsNullOrWhiteSpace(name) || name.Length > MaxValues.Name)
         throw new BadRequestAppException();
       Name = name;
     }
 
     if (phone is not null)
     {
-      if (string.IsNullOrWhiteSpace(phone) || phone.Length > 30)
+      if (string.IsNullOrWhiteSpace(phone) || phone.Length > MaxValues.Phone)
         throw new BadRequestAppException();
       Phone = phone;
     }
 
     if (country is not null)
     {
-      if (string.IsNullOrWhiteSpace(country) || country.Length > 100)
+      if (string.IsNullOrWhiteSpace(country) || country.Length > MaxValues.Country)
         throw new BadRequestAppException();
       Country = country;
     }
 
     if (city is not null)
     {
-      if (string.IsNullOrWhiteSpace(city) || city.Length > 100)
+      if (string.IsNullOrWhiteSpace(city) || city.Length > MaxValues.City)
         throw new BadRequestAppException();
       City = city;
     }
 
     if (street is not null)
     {
-      if (string.IsNullOrWhiteSpace(street) || street.Length > 100)
+      if (string.IsNullOrWhiteSpace(street) || street.Length > MaxValues.Street)
         throw new BadRequestAppException();
       Street = street;
     }
 
     if (postalCode is not null)
     {
-      if (string.IsNullOrWhiteSpace(postalCode) || postalCode.Length > 10)
+      if (string.IsNullOrWhiteSpace(postalCode) || postalCode.Length > MaxValues.PostalCode)
         throw new BadRequestAppException();
       PostalCode = postalCode;
     }
 
     if (bio is not null)
     {
-      // Bio jest opcjonalne przy rejestracji, ale jeśli firma aktywnie
-      // je ustawia/edytuje w profilu, musi być sensownej długości.
-      if (bio.Length > 1000 || bio.Length < 20)
+      if (bio.Length > MaxValues.Bio)
         throw new BadRequestAppException();
       Bio = bio;
     }
 
     if (websiteUrl is not null)
     {
-      if (websiteUrl.Length > 256 || !Uri.IsWellFormedUriString(websiteUrl, UriKind.Absolute))
+      if (websiteUrl.Length > MaxValues.WebsiteUrl || !IsValidUrl(websiteUrl))
         throw new BadRequestAppException();
       WebsiteUrl = websiteUrl;
     }
   }
 
+  private static bool IsValidUrl(string? url)
+  {
+    if (string.IsNullOrWhiteSpace(url))
+      return true;
+
+    return Uri.TryCreate(url, UriKind.Absolute, out var uri)
+      && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
+  }
   private static void ValidateData(Guid userId, CompanyProfileRecord data)
   {
     if (userId == Guid.Empty)
       throw new BadRequestAppException();
-    if (string.IsNullOrWhiteSpace(data.Nip) || data.Nip.Length > 20)
+    if (string.IsNullOrWhiteSpace(data.Nip) || data.Nip.Length > MaxValues.Nip)
       throw new BadRequestAppException();
-    if (string.IsNullOrWhiteSpace(data.Name) || data.Name.Length > 256)
+    if (string.IsNullOrWhiteSpace(data.Name) || data.Name.Length > MaxValues.Name)
       throw new BadRequestAppException();
-    if (string.IsNullOrWhiteSpace(data.Phone) || data.Phone.Length > 30)
+    if (string.IsNullOrWhiteSpace(data.Phone) || data.Phone.Length > MaxValues.Phone)
       throw new BadRequestAppException();
-    if (string.IsNullOrWhiteSpace(data.Country) || data.Country.Length > 100)
+    if (string.IsNullOrWhiteSpace(data.Country) || data.Country.Length > MaxValues.Country)
       throw new BadRequestAppException();
-    if (string.IsNullOrWhiteSpace(data.City) || data.City.Length > 100)
+    if (string.IsNullOrWhiteSpace(data.City) || data.City.Length > MaxValues.City)
       throw new BadRequestAppException();
-    if (string.IsNullOrWhiteSpace(data.Street) || data.Street.Length > 100)
+    if (string.IsNullOrWhiteSpace(data.Street) || data.Street.Length > MaxValues.Street)
       throw new BadRequestAppException();
-    if (string.IsNullOrWhiteSpace(data.PostalCode) || data.PostalCode.Length > 10)
+    if (string.IsNullOrWhiteSpace(data.PostalCode) || data.PostalCode.Length > MaxValues.PostalCode)
       throw new BadRequestAppException();
-    if (data.Bio is not null && data.Bio.Length > 1000)
+    if (data.Bio is not null && data.Bio.Length > MaxValues.Bio)
       throw new BadRequestAppException();
-    if (data.WebsiteUrl is not null && (data.WebsiteUrl.Length > 256 || !Uri.IsWellFormedUriString(data.WebsiteUrl, UriKind.Absolute)))
+    if (data.WebsiteUrl is not null && (data.WebsiteUrl.Length > MaxValues.WebsiteUrl || !IsValidUrl(data.WebsiteUrl)))
       throw new BadRequestAppException();
   }
 }

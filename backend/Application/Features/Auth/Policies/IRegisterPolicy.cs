@@ -1,7 +1,7 @@
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Auth.Commands;
 
-namespace backend.Domain.Interfaces;
+namespace backend.Application.Features.Auth.Policies;
 
 public interface IRegisterPolicy
 {

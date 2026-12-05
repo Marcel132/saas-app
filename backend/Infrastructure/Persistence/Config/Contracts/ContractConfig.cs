@@ -1,4 +1,5 @@
 using backend.Domain.Entities;
+using ContractConstraints = backend.Domain.Constants.ContractConstraints;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -21,16 +22,17 @@ public class ContractConfig : IEntityTypeConfiguration<Contract>
 
     builder.Property(x => x.Title)
       .HasColumnName("title")
-      .HasMaxLength(256)
+      .HasMaxLength(ContractConstraints.TitleMaxLength)
       .IsRequired();
 
     builder.Property(x => x.Description)
       .HasColumnName("description")
-      .HasMaxLength(1500)
+      .HasMaxLength(ContractConstraints.DescriptionMaxLength)
       .IsRequired();
 
     builder.Property(x => x.PricePerRequest)
       .HasColumnName("price_per_req")
+      .HasPrecision(18, 2)
       .IsRequired();
 
     builder.Property(x => x.MaxRequests)
@@ -60,6 +62,7 @@ public class ContractConfig : IEntityTypeConfiguration<Contract>
       .IsRequired();
 
     builder.HasIndex(x => x.Status);
+    builder.HasIndex(x => x.AuthorId);
 
     builder
       .HasOne<CompanyProfile>()

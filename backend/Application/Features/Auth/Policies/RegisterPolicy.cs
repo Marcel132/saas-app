@@ -2,9 +2,8 @@ using backend.Api.Http;
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Auth.Commands;
 using backend.Application.Validators;
-using backend.Domain.Interfaces;
 
-namespace backend.Domain.Policies;
+namespace backend.Application.Features.Auth.Policies;
 
 public class RegisterPolicy : IRegisterPolicy
 {

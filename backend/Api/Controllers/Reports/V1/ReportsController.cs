@@ -36,6 +36,7 @@ public class ReportsController(IDispatcher dispatcher) : BaseApiController(dispa
   // [HasPermission(Permissions.Reports.Create)] 
   public async Task<IActionResult> CreateRequest(CreateRequestDto req, CancellationToken ct)
   {
+
     var command = new CreateRequestCommand(
       UserId: CurrentUserId,
       ContractId: req.ContractId,
@@ -43,7 +44,7 @@ public class ReportsController(IDispatcher dispatcher) : BaseApiController(dispa
       Url: req.Url,
       Scope: req.Scope,
       Credentials: req.Credentials,
-      Deadline: req.Deadline
+      Deadline: req.Deadline!.Value
     );
     Console.WriteLine($"CreateRequest: {command.UserId}, {command.ContractId}, {command.Title}, {command.Url}, {command.Scope}, {command.Credentials}, {command.Deadline}");
     var result = await Dispatcher.SendAsync(command, ct);
@@ -53,7 +54,7 @@ public class ReportsController(IDispatcher dispatcher) : BaseApiController(dispa
 
     return result.ToActionResult(
       HttpContext,
-      "Utworzono raport",
+      "Utworzono zgłoszenie",
       DomainCodes.General.Success
     );
   }

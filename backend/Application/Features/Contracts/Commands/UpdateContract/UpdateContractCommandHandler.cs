@@ -56,8 +56,8 @@ public sealed class UpdateContractCommandHandler : ICommandHandler<UpdateContrac
     if (request.MaxRequests.HasValue)
       contract.UpdateMaxRequests(request.MaxRequests.Value);
 
-    if (request.NewDeadline.HasValue)
-      contract.ChangeDeadline(DateOnly.FromDateTime(request.NewDeadline.Value));
+    if (request.NewRecruitmentDeadline.HasValue)
+      contract.ChangeDeadline(DateOnly.FromDateTime(request.NewRecruitmentDeadline.Value));
 
     await _unitOfWork.SaveChangesAsync(ct);
 
