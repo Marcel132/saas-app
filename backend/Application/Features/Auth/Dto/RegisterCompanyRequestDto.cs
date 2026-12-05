@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using MaxValues = backend.Domain.Constants.CompanyProfileMaxLengths;
 
 namespace backend.Application.Features.Auth.Dto;
 
@@ -20,38 +21,38 @@ public sealed record RegisterCompanyRequestDto
 
   [Required]
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(256)]
+  [StringLength(MaxValues.Name)]
   public required string Name { get; init; }
 
   [Required]
   [Phone]
-  [StringLength(30)]
+  [StringLength(MaxValues.Phone)]
   public required string Phone { get; init; }
 
   [Required]
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(100)]
+  [StringLength(MaxValues.City)]
   public required string City { get; init; }
 
   [Required]
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(100)]
+  [StringLength(MaxValues.Country)]
   public required string Country { get; init; }
 
   [Required]
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(15)]
+  [StringLength(MaxValues.PostalCode)]
   public required string PostalCode { get; init; }
 
   [Required]
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(100)]
+  [StringLength(MaxValues.Street)]
   public required string Street { get; init; }
 
-  [StringLength(1000)]
+  [StringLength(MaxValues.Bio)]
   public string? Bio { get; init; }
 
-  [StringLength(256)]
+  [StringLength(MaxValues.WebsiteUrl)]
   [Url]
   public string? WebsiteUrl { get; init; }
 }

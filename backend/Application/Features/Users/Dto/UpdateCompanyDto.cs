@@ -1,40 +1,40 @@
 using System.ComponentModel.DataAnnotations;
+using MaxValues = backend.Domain.Constants.CompanyProfileMaxLengths;
 
 namespace backend.Application.Features.Users.Dto;
 
 public sealed record UpdateCompanyDto
 {
-  [StringLength(256)]
   [RegularExpression(@"^[^<>]*$")]
+  [StringLength(MaxValues.Name)]
   public string? Name { get; init; }
 
-  
-  [RegularExpression(@"^[^<>]*$")]
-  [StringLength(1000)]
-  public string? Bio { get; init; }
 
-
-  [StringLength(30)]
+  [StringLength(MaxValues.Phone)]
   [Phone]
   public string? Phone { get; init; }
 
-  [StringLength(100)]
   [RegularExpression(@"^[^<>]*$")]
+  [StringLength(MaxValues.City)]
   public string? City { get; init; }
 
-  [StringLength(100)]
   [RegularExpression(@"^[^<>]*$")]
+  [StringLength(MaxValues.Country)]
   public string? Country { get; init; }
 
-  [StringLength(15)]
   [RegularExpression(@"^[^<>]*$")]
+  [StringLength(MaxValues.PostalCode)]
   public string? PostalCode { get; init; }
 
-  [StringLength(100)]
   [RegularExpression(@"^[^<>]*$")]
+  [StringLength(MaxValues.Street)]
   public string? Street { get; init; }
 
-  [StringLength(256)]
+  [RegularExpression(@"^[^<>]*$")]
+  [StringLength(MaxValues.Bio)]
+  public string? Bio { get; init; }
+
+  [StringLength(MaxValues.WebsiteUrl)]
   [Url]
   public string? WebsiteUrl { get; init; }
 }
