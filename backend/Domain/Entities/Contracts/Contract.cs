@@ -1,5 +1,6 @@
 using backend.Domain.Entities.Records;
 using backend.Domain.Entities.Enum;
+using ContractConstraints = backend.Domain.Constants.ContractConstraints;
 
 namespace backend.Domain.Entities;
 
@@ -69,25 +70,35 @@ public class Contract
   {
     EnsureCanModifyDetails();
 
-
-    if (title is not null && title.Length > 256)
-      throw new BadRequestAppException("Błędna długość tytułu 0 < tytuł <= 256");
-    if (description is not null && description.Length > 1500)
-      throw new BadRequestAppException("Błędna długość opisu 0 < tytuł <= 1500");
-
-    if (string.IsNullOrWhiteSpace(title) && string.IsNullOrWhiteSpace(description))
+    if (title is null && description is null)
       throw new InvalidOperationAppException("Brak danych do aktualizacji");
 
-    Title = string.IsNullOrWhiteSpace(title) ? Title : title;
-    Description = string.IsNullOrWhiteSpace(description) ? Description : description;
+    if (title is not null)
+    {
+      var trimmedTitle = title.Trim();
+      if (string.IsNullOrWhiteSpace(trimmedTitle) || trimmedTitle.Length > ContractConstraints.TitleMaxLength)
+        throw new BadRequestAppException($"Błędna długość tytułu (1 - {ContractConstraints.TitleMaxLength} znaków)");
+
+      Title = trimmedTitle;
+    }
+
+    if (description is not null)
+    {
+      var trimmedDescription = description.Trim();
+      if (string.IsNullOrWhiteSpace(trimmedDescription) || trimmedDescription.Length > ContractConstraints.DescriptionMaxLength)
+        throw new BadRequestAppException($"Błędna długość opisu (1 - {ContractConstraints.DescriptionMaxLength} znaków)");
+
+      Description = trimmedDescription;
+    }
+
     UpdatedAt = DateTime.UtcNow;
   }
   public void UpdatePrice(decimal newPrice)
   {
     EnsureCanModifyDetails();
 
-    if (newPrice <= 0)
-      throw new ValueOutOfRangeAppException();
+    if (newPrice < ContractConstraints.MinPricePerReq || newPrice > ContractConstraints.MaxPricePerReq)
+      throw new ValueOutOfRangeAppException($"Cena wykracza poza zakres {ContractConstraints.MinPricePerReq} - {ContractConstraints.MaxPricePerReq}");
 
     PricePerRequest = decimal.Round(newPrice, 2);
     UpdatedAt = DateTime.UtcNow;
@@ -96,8 +107,8 @@ public class Contract
   {
     EnsureCanModifyDetails();
 
-    if (newMaxRequests <= 0)
-      throw new ValueOutOfRangeAppException("Maksymalne requesty mają wartość poniżej 0");
+    if (newMaxRequests < ContractConstraints.MinRequests || newMaxRequests > ContractConstraints.MaxRequests)
+      throw new ValueOutOfRangeAppException($"Ilość zgłoszeń wykracza poza zakres {ContractConstraints.MinRequests} - {ContractConstraints.MaxRequests}");
 
     MaxRequests = newMaxRequests;
     UpdatedAt = DateTime.UtcNow;
@@ -144,17 +155,14 @@ public class Contract
     Status = newStatus;
     UpdatedAt = DateTime.UtcNow;
   }
-  private bool CanModifyStatus(ContractStatus newStatus)
+  private bool CanModifyStatus(ContractStatus newStatus) => Status switch
   {
-    return Status switch
-    {
-      ContractStatus.Open => newStatus == ContractStatus.InProgress || newStatus == ContractStatus.Cancelled,
-      ContractStatus.InProgress => newStatus == ContractStatus.Completed,
-      ContractStatus.Completed => false,
-      ContractStatus.Cancelled => false,
-      _ => false
-    };
-  }
+    ContractStatus.Open => newStatus == ContractStatus.InProgress || newStatus == ContractStatus.Cancelled,
+    ContractStatus.InProgress => newStatus == ContractStatus.Completed,
+    ContractStatus.Completed => false,
+    ContractStatus.Cancelled => false,
+    _ => false
+  };
   private static ContractRecord ValidateData(ContractRecord r)
   {
     if (r.AuthorId == Guid.Empty)
@@ -163,11 +171,14 @@ public class Contract
     if (string.IsNullOrWhiteSpace(r.Title) || string.IsNullOrWhiteSpace(r.Description))
       throw new BadRequestAppException("Tytuł i opis nie mają wartości");
 
-    if (r.Title.Length > 256 || r.Description.Length > 1500)
+    if (r.Title.Trim().Length > ContractConstraints.TitleMaxLength || r.Description.Trim().Length > ContractConstraints.DescriptionMaxLength)
       throw new ValueOutOfRangeAppException("Zbyt długi tytuł lub opis");
 
-    if (r.PricePerRequest <= 0 || r.MaxRequests <= 0)
-      throw new ValueOutOfRangeAppException("Cena i ilość requestów poniżej 0");
+    if (r.PricePerRequest < ContractConstraints.MinPricePerReq || r.PricePerRequest > ContractConstraints.MaxPricePerReq)
+      throw new ValueOutOfRangeAppException($"Cena wykracza poza zakres {ContractConstraints.MinPricePerReq} - {ContractConstraints.MaxPricePerReq}");
+
+    if (r.MaxRequests < ContractConstraints.MinRequests || r.MaxRequests > ContractConstraints.MaxRequests)
+      throw new ValueOutOfRangeAppException($"Ilość zgłoszeń wykracza poza zakres {ContractConstraints.MinRequests} - {ContractConstraints.MaxRequests}");
 
     if (r.RecruitmentDeadline <= DateOnly.FromDateTime(DateTime.UtcNow))
       throw new BadRequestAppException("Niepoprawny deadline ogłoszenia");
@@ -175,8 +186,8 @@ public class Contract
     return r with
     {
       AuthorId = r.AuthorId,
-      Title = r.Title,
-      Description = r.Description,
+      Title = r.Title.Trim(),
+      Description = r.Description.Trim(),
       PricePerRequest = r.PricePerRequest,
       MaxRequests = r.MaxRequests,
       RecruitmentDeadline = r.RecruitmentDeadline

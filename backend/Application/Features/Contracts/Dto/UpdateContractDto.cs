@@ -1,19 +1,22 @@
 using System.ComponentModel.DataAnnotations;
+using ContractConstraints = backend.Domain.Constants.ContractConstraints;
 
 namespace backend.Application.Features.Contracts.Dto;
 
 public sealed record UpdateContractDto
 {
-  [StringLength(255)]
+  [StringLength(ContractConstraints.TitleMaxLength)]
+  [RegularExpression(@"^[^<>]*$")]
   public string? Title { get; init; }
 
-  [StringLength(1500)]
+  [StringLength(ContractConstraints.DescriptionMaxLength)]
+  [RegularExpression(@"^[^<>]*$")]
   public string? Description { get; init; }
 
-  [Range(1, 1_000_000)]
+  [Range((double)ContractConstraints.MinPricePerReq, (double)ContractConstraints.MaxPricePerReq)]
   public decimal? PricePerRequest { get; init; }
 
-  [Range(1, 10_000)]
+  [Range(ContractConstraints.MaxRequests, ContractConstraints.MaxRequests)]
   public int? MaxRequests { get; init; }
-  public DateTime? NewDeadline { get; init; }
+  public DateTime? NewRecruitmentDeadline { get; init; }
 }

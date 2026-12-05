@@ -86,7 +86,7 @@ public class ContractsController(IDispatcher dispatcher) : BaseApiController(dis
 
   [HasPermission(Permissions.Contracts.Create)]
   [HttpPost]
-  public async Task<IActionResult> CreateContract([FromBody] ContractRequestDto contractRequest, CancellationToken ct)
+  public async Task<IActionResult> CreateContract([FromBody] CreateContractDto contractRequest, CancellationToken ct)
   {
     var command = new CreateContractCommand(
       AuthorId: CurrentUserId,
