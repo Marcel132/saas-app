@@ -47,7 +47,7 @@ public class CompanyProfileConfig : IEntityTypeConfiguration<CompanyProfile>
 
     builder.Property(x => x.PostalCode)
       .HasColumnName("postal_code")
-      .HasMaxLength(10)
+      .HasMaxLength(15)
       .IsRequired();
 
     builder.Property(x => x.Bio)

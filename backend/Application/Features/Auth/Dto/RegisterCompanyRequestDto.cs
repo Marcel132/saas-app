@@ -40,7 +40,7 @@ public sealed record RegisterCompanyRequestDto
 
   [Required]
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(20)]
+  [StringLength(15)]
   public required string PostalCode { get; init; }
 
   [Required]

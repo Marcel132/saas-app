@@ -1,6 +1,7 @@
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Auth.Dto;
 using backend.Application.Features.Auth.Shared;
+using backend.Application.Features.Auth.Policies;
 using backend.Domain.Entities;
 using backend.Domain.Entities.Enum;
 using backend.Domain.Entities.Records;

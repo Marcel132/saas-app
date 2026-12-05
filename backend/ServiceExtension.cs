@@ -3,7 +3,7 @@ using backend.Domain.Entities;
 using backend.Domain.Interfaces;
 using backend.Domain.Interfaces.Repositories;
 using backend.Domain.Interfaces.Features;
-using backend.Domain.Policies;
+using backend.Application.Features.Auth.Policies;
 using backend.Infrastructure;
 using backend.Infrastructure.Persistence.Repositories;
 using backend.Infrastructure.Security;
