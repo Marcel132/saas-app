@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using MaxValues = backend.Domain.Constants.ContractRequestMaxLengths;
 
 namespace backend.Application.Features.Reports.Dto;
 
@@ -10,21 +11,21 @@ public sealed record CreateRequestDto
   
   [Required]
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(256)]
+  [StringLength(MaxValues.Title)]
   public required string Title { get; init; }
   
   [Required]
   [Url]
-  [StringLength(256)]
+  [StringLength(MaxValues.Url)]
   public required string Url { get; init; }
   
   [Required]
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(256)]
+  [StringLength(MaxValues.Scope)]
   public required string Scope { get; init; }
   
   [Required]
-  [StringLength(512)]
+  [StringLength(MaxValues.Credentials)]
   public required string Credentials { get; init; }
 
   [Required]
