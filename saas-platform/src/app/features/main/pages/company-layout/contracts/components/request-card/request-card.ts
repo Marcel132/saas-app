@@ -42,12 +42,9 @@ export class RequestCard implements OnInit {
       ],
       nonNullable: true
     }),
-    credentials: new FormControl('Email: \nPassword:  ', {
-      validators: [
-        Validators.required,
-        Validators.pattern(/^Email:\s*.+\nPassword:\s*.+$/)
-      ],
-      nonNullable: true
+    credentials: new FormControl('', {
+      validators: [Validators.required, Validators.maxLength(1000)],
+      nonNullable: true,
     }),
     deadline: new FormControl('', {
       validators: [

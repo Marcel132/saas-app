@@ -78,18 +78,20 @@
   <div class="part">
     <label for="creds">Dane uwierzytelniające</label>
     <textarea
-      id='creds'
-      formControlName='credentials'
+      id="creds"
+      rows="4"
+      formControlName="credentials"
+      placeholder="Np.&#10;Email: tester@example.com&#10;Password: Haslo123!&#10;(możesz podać też drugie konto do testów IDOR lub token API)"
     ></textarea>
 
     @let creds = form.controls.credentials;
-    @if(creds.touched && creds.invalid){
+    @if (creds.touched && creds.invalid) {
       <div class="error-message">
-        @if(creds.hasError('required')){
-          Dane są wymagane
+        @if (creds.hasError('required') || creds.hasError('pattern')) {
+          Dane uwierzytelniające są wymagane
         }
-        @if(creds.hasError("pattern")){
-          Dane muszą mieć format <br> Email: <br> Password:
+        @if (creds.hasError('maxlength')) {
+          Dane nie mogą przekraczać 1000 znaków
         }
       </div>
     }
