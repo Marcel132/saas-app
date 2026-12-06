@@ -1,4 +1,5 @@
 using backend.Domain.Entities.Enum;
+using MaxValues = backend.Domain.Constants.ContractRequestMaxLengths;
 
 namespace backend.Domain.Entities;
 
@@ -18,20 +19,23 @@ public class ContractRequest
 
   public ContractAssignment ContractAssignment { get; private set; } = null!;
 
-  // TODO: Move arguments to dto
   public ContractRequest(long assignmentId, string title, string url, string scope, string credentials, DateOnly deadline)
   {
     if (assignmentId <= 0)
       throw new ValueOutOfRangeAppException("Assignment ID must have value greater than 0");
 
-    if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(scope) || string.IsNullOrWhiteSpace(credentials))
-      throw new BadRequestAppException("Błędne dane!");
+    if(IsArgumentValid(title, MaxValues.Title))
+      throw new BadRequestAppException($"Tytuł nie może być pusty oraz dłuższy niż {MaxValues.Title}");
 
-    if (title.Length > 256 || scope.Length > 256 || url.Length > 256 || credentials.Length > 512)
-      throw new BadRequestAppException("Tytuł, scope, url lub credentials są za długie");
+    if(IsArgumentValid(scope, MaxValues.Scope))
+      throw new BadRequestAppException($"Scope nie może być pusty oraz dłuższy niż {MaxValues.Scope}");
 
-    if (string.IsNullOrWhiteSpace(url) || !Uri.IsWellFormedUriString(url, UriKind.Absolute))
-      throw new BadRequestAppException("Url ma zły format");
+    if(IsArgumentValid(credentials, MaxValues.Credentials))
+      throw new BadRequestAppException($"Creds nie może być pusty oraz dłuższy niż {MaxValues.Credentials}");
+
+    if(!IsValidUrl(url) || url.Trim().Length > MaxValues.Url)
+      throw new BadRequestAppException($"Url musi być w prawidłowym formacie oraz nie może przekraczać {MaxValues.Url} liter");
+
 
     var minimumDeadline = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(7));
     if (deadline < minimumDeadline)
@@ -39,10 +43,10 @@ public class ContractRequest
 
     Deadline = deadline;
     AssignmentId = assignmentId;
-    Title = title;
-    Url = url;
-    Scope = scope;
-    Credentials = credentials;
+    Title = title.Trim();
+    Url = url.Trim();
+    Scope = scope.Trim();
+    Credentials = credentials.Trim();
     Status = ContractRequestStatus.Created;
     IsActive = true;
   }
@@ -73,9 +77,8 @@ public class ContractRequest
   private void EnsureIsActive()
   {
     if (!IsActive)
-      throw new BadRequestAppException("Nie można operować na nieaktywnym request");
+      throw new BadRequestAppException("Nie można operować na nieaktywnym zgłoszeniu");
   }
-
   private void ChangeStatus(ContractRequestStatus newStatus)
   {
     EnsureIsActive();
@@ -84,15 +87,24 @@ public class ContractRequest
       throw new BadRequestAppException();
     Status = newStatus;
   }
-  private bool CanModifyStatus(ContractRequestStatus newStatus)
-  {
-    return Status switch
+  private bool CanModifyStatus(ContractRequestStatus newStatus) => Status switch
     {
       ContractRequestStatus.Created => newStatus == ContractRequestStatus.Testing,
       ContractRequestStatus.Testing => newStatus == ContractRequestStatus.ReportSubmitted,
       ContractRequestStatus.ReportSubmitted => newStatus == ContractRequestStatus.Completed,
       _ => false
     };
+
+  private static bool IsValidUrl(string? url)
+  {
+    if (string.IsNullOrWhiteSpace(url))
+      return false;
+
+    return Uri.TryCreate(url, UriKind.Absolute, out var uri)
+      && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
   }
 
+  private static bool IsArgumentValid(string value, int maxValue) => 
+    !string.IsNullOrWhiteSpace(value) &&
+    value.Trim().Length <= maxValue;
 }
