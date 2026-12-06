@@ -24,16 +24,17 @@ public class ContractRequest
     if (assignmentId <= 0)
       throw new ValueOutOfRangeAppException("Assignment ID must have value greater than 0");
 
-    if(IsArgumentValid(title, MaxValues.Title))
+    if (!IsArgumentValid(title, MaxValues.Title))
       throw new BadRequestAppException($"Tytuł nie może być pusty oraz dłuższy niż {MaxValues.Title}");
 
-    if(IsArgumentValid(scope, MaxValues.Scope))
+    if (!IsArgumentValid(scope, MaxValues.Scope))
       throw new BadRequestAppException($"Scope nie może być pusty oraz dłuższy niż {MaxValues.Scope}");
 
-    if(IsArgumentValid(credentials, MaxValues.Credentials))
+    if (!IsArgumentValid(credentials, MaxValues.Credentials))
       throw new BadRequestAppException($"Creds nie może być pusty oraz dłuższy niż {MaxValues.Credentials}");
 
-    if(!IsValidUrl(url) || url.Trim().Length > MaxValues.Url)
+    var trimmedUrl = url?.Trim() ?? string.Empty;
+    if (!IsValidUrl(trimmedUrl) || trimmedUrl.Length > MaxValues.Url)
       throw new BadRequestAppException($"Url musi być w prawidłowym formacie oraz nie może przekraczać {MaxValues.Url} liter");
 
 
@@ -44,7 +45,7 @@ public class ContractRequest
     Deadline = deadline;
     AssignmentId = assignmentId;
     Title = title.Trim();
-    Url = url.Trim();
+    Url = trimmedUrl;
     Scope = scope.Trim();
     Credentials = credentials.Trim();
     Status = ContractRequestStatus.Created;
@@ -54,11 +55,15 @@ public class ContractRequest
   // TODO: Add logic 
   public void StartRequest()
   {
+    EnsureDeadlineIsValid();
+
     ChangeStatus(ContractRequestStatus.Testing);
   }
 
   public void SubmitRequest()
   {
+    EnsureDeadlineIsValid();
+
     ChangeStatus(ContractRequestStatus.ReportSubmitted);
   }
 
@@ -74,26 +79,50 @@ public class ContractRequest
     IsActive = false;
   }
 
+  public void ChangeDeadline(DateOnly newDeadline)
+  {
+    EnsureIsActive();
+
+    if (Status is ContractRequestStatus.Completed or ContractRequestStatus.ReportSubmitted)
+      throw new BadRequestAppException("Nie można zmienić terminu dla już przesłanego / zakończonego zgłoszenia");
+
+    if (newDeadline <= Deadline)
+      throw new BadRequestAppException("Nowy termin musi być późniejszy niż obecny");
+
+    if (newDeadline <= DateOnly.FromDateTime(DateTime.UtcNow))
+      throw new BadRequestAppException("Nowy termin musi być datą przyszłą");
+
+    Deadline = newDeadline;
+  }
+
   private void EnsureIsActive()
   {
     if (!IsActive)
       throw new BadRequestAppException("Nie można operować na nieaktywnym zgłoszeniu");
   }
+  private void EnsureDeadlineIsValid()
+  {
+    EnsureIsActive();
+
+    if (Deadline < DateOnly.FromDateTime(DateTime.UtcNow))
+      throw new BadRequestAppException("Nie można zmienić statusu po czasie!");
+  }
+
   private void ChangeStatus(ContractRequestStatus newStatus)
   {
     EnsureIsActive();
 
     if (!CanModifyStatus(newStatus))
-      throw new BadRequestAppException();
+      throw new BadRequestAppException($"Nie można zmienić statusu z {Status} na {newStatus}");
     Status = newStatus;
   }
   private bool CanModifyStatus(ContractRequestStatus newStatus) => Status switch
-    {
-      ContractRequestStatus.Created => newStatus == ContractRequestStatus.Testing,
-      ContractRequestStatus.Testing => newStatus == ContractRequestStatus.ReportSubmitted,
-      ContractRequestStatus.ReportSubmitted => newStatus == ContractRequestStatus.Completed,
-      _ => false
-    };
+  {
+    ContractRequestStatus.Created => newStatus == ContractRequestStatus.Testing,
+    ContractRequestStatus.Testing => newStatus == ContractRequestStatus.ReportSubmitted,
+    ContractRequestStatus.ReportSubmitted => newStatus == ContractRequestStatus.Completed,
+    _ => false
+  };
 
   private static bool IsValidUrl(string? url)
   {
@@ -104,7 +133,7 @@ public class ContractRequest
       && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
   }
 
-  private static bool IsArgumentValid(string value, int maxValue) => 
+  private static bool IsArgumentValid(string? value, int maxValue) =>
     !string.IsNullOrWhiteSpace(value) &&
     value.Trim().Length <= maxValue;
 }
