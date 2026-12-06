@@ -1,6 +1,6 @@
-using backend.Api.Http;
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Auth.Dto;
+using backend.Domain.Constants;
 using backend.Domain.Interfaces.Features;
 
 namespace backend.Application.Features.Auth.Commands;

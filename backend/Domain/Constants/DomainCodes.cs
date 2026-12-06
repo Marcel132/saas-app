@@ -19,8 +19,8 @@
 // 40  Authorization / Security
 // 50  Infrastructure
 
-namespace backend.Api.Http;
 
+namespace backend.Domain.Constants;
 public static class DomainCodes
 {
   public static class General

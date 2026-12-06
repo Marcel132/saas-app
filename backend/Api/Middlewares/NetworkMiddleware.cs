@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using backend.Api.Http;
 using backend.Api.Middlewares.Helpers;
+using backend.Domain.Constants;
 
 namespace backend.Api.Middlewares;
 
