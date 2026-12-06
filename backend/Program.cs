@@ -1,13 +1,14 @@
-using System.Text.Json.Serialization;
 using backend.Api.Auth;
 using backend.Api.Http;
 using backend.Api.Middlewares;
 using backend.Application.Config;
+using backend.Domain.Constants;
 using backend.Domain.Entities.Enum;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 

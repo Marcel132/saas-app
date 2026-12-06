@@ -3,6 +3,7 @@ using backend.Api.Http;
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Applications.Commands;
 using backend.Application.Security;
+using backend.Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
