@@ -25,8 +25,8 @@ builder.Services.AddCors(options =>
   {
     policy
       .WithOrigins("http://localhost:4200")
+      .WithMethods(HttpMethodsAllowed.Methods)
       .AllowAnyHeader()
-      .AllowAnyMethod()
       .AllowCredentials();
   });
 });
@@ -80,24 +80,24 @@ builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProv
 builder.Services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
 builder.Services.AddAuthorization();
 
-builder.Services.AddDispacher();
+builder.Services.AddDispatcher();
 builder.Services.AddApplicationService();
 builder.Services.AddInfrastructureService();
 
 var app = builder.Build();
 
+app.UseMiddleware<GlobalErrorHandlingMiddleware>();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
   app.MapOpenApi();
 }
 
-app.UseMiddleware<GlobalErrorHandlingMiddleware>();
+app.UseCors("AngularPolicy");
+app.UseHttpsRedirection();
 app.UseMiddleware<NetworkMiddleware>();
 
 app.UseHttpsRedirection();
-app.UseCors("AngularPolicy");
 
 app.UseAuthentication();
 app.UseAuthorization();
