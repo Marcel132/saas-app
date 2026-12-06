@@ -96,6 +96,8 @@ public static class DomainCodes
     public const string XssDetected = "FIRE-40/007_XSS_DETECTED";
     public const string SuspiciousActivityDetected = "FIRE-40/008_SUSPICIOUS_ACTIVITY_DETECTED";
     public const string DdosDetected = "FIRE-40/009_DDOS_DETECTED";
+    
+    public const string MethodNotAllowed = "FIRE-40/010_METHOD_NOT_ALLOWED";
   }
 
   public static class Contract

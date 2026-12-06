@@ -7,9 +7,13 @@ namespace backend.Api.Middlewares;
 
 public class NetworkMiddleware
 {
+  private static readonly HashSet<string> AllowedMethods = new(
+    HttpMethodsAllowed.Methods,
+    StringComparer.OrdinalIgnoreCase
+  );
+
   private readonly ILogger _logger;
   private readonly RequestDelegate _next;
-
 
   public NetworkMiddleware(RequestDelegate next, ILogger<NetworkMiddleware> logger)
   {
@@ -21,6 +25,24 @@ public class NetworkMiddleware
   {
     var currentDateTime = DateTime.UtcNow;
     var ip = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
+  if (!AllowedMethods.Contains(context.Request.Method))
+    {
+      context.Response.StatusCode = StatusCodes.Status405MethodNotAllowed;
+      context.Response.Headers.Allow = string.Join(", ", HttpMethodsAllowed.Methods);
+
+      var response = HttpResponseFactory.CreateFailureResponse<string>(
+        context,
+        HttpResponseState.MethodNotAllowed,
+        $"Method Not Allowed. HTTP method '{context.Request.Method}' is not supported.",
+        DomainCodes.Firewall.MethodNotAllowed
+      );
+
+      context.Response.ContentType = "application/json";
+      await context.Response.WriteAsJsonAsync(response);
+      return;
+    }
+
 
     if (HasBody(context))
     {

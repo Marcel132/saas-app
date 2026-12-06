@@ -8,6 +8,7 @@ public enum HttpResponseState
   Unauthorized = 401,
   Forbidden = 403,
   NotFound = 404,
+  MethodNotAllowed = 405,
   Conflict = 409,
   ContentTooLarge = 413,
   UnsupportedMediaType = 415,
