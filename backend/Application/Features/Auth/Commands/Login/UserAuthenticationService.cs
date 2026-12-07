@@ -1,6 +1,7 @@
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Auth.Policies;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 using backend.Domain.Entities;
 using backend.Domain.Interfaces;
 using backend.Domain.Interfaces.Repositories;
@@ -38,7 +39,7 @@ public class UserAuthenticationService
       return Result<User>.Failure(new Error(
         DomainCodes.Auth.InvalidCredentials,
         "Nieprawidłowe dane",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     var policyResult = _policy.CanLogin(user);
@@ -52,7 +53,7 @@ public class UserAuthenticationService
       return Result<User>.Failure(new Error(
         DomainCodes.Auth.InvalidCredentials,
         "Nieprawidłowe dane",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
     }
 

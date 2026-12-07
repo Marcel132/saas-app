@@ -1,6 +1,7 @@
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Validators;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 using backend.Domain.Entities;
 using backend.Domain.Interfaces;
 using backend.Domain.Interfaces.Repositories;
@@ -38,7 +39,7 @@ public sealed class CreateRequestCommandHandler : ICommandHandler<CreateRequestC
       return Result.Failure(new Error(
         DomainCodes.General.NotFound,
         "Nieznaleziono aktywnego przypisania do kontraktu dla podanego użytkownika",
-        HttpResponseState.NotFound
+        ErrorType.NotFound
       ));
     var currentRequestsCount = await _reportQueryRepository.GetContractsRequestsCountAsync(command.ContractId, ct);
 
@@ -46,7 +47,7 @@ public sealed class CreateRequestCommandHandler : ICommandHandler<CreateRequestC
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidValue,
         "Nie można utworzyć kolejnego requestu, ponieważ osiągnięto maksymalną liczbę requestów dla tego kontraktu",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     var request = new ContractRequest(
@@ -95,7 +96,7 @@ public sealed class CreateRequestCommandHandler : ICommandHandler<CreateRequestC
     return Result.Failure(new Error(
       DomainCodes.Validation.InvalidValue,
       "Niepoprawne dane wejściowe",
-      HttpResponseState.BadRequest
+        ErrorType.Validation
     ));
   }
 }

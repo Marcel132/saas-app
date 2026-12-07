@@ -1,6 +1,7 @@
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Assignments.Commands;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 using backend.Domain.Interfaces;
 using backend.Domain.Interfaces.Repositories;
 
@@ -28,7 +29,7 @@ public sealed class AcceptApplicationCommandHandler : ICommandHandler<AcceptAppl
       return Result.Failure(new Error(
         DomainCodes.Validation.ValueOutOfRange,
         "Nie można przekazać takiego ID",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     var application = await _repo.GetApplicationAsync(command.ApplicationId, ct);
@@ -37,14 +38,14 @@ public sealed class AcceptApplicationCommandHandler : ICommandHandler<AcceptAppl
       return Result.Failure(new Error(
         DomainCodes.General.NotFound,
         "Nie znaleziono aplikacji",
-        HttpResponseState.NotFound
+        ErrorType.NotFound
       ));
 
     if (application.Contract.AuthorId != command.UserId)
       return Result.Failure(new Error(
         DomainCodes.Auth.Forbidden,
         "Nie jesteś uprawniony do zaakceptowania tej aplikacji",
-        HttpResponseState.Forbidden
+        ErrorType.Forbidden
       ));
 
     await using var transaction = await _unitOfWork.BeginTransactionAsync();

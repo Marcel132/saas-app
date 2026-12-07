@@ -1,6 +1,7 @@
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Auth.Dto;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 using backend.Domain.Interfaces.Features;
 
 namespace backend.Application.Features.Auth.Commands;
@@ -25,7 +26,7 @@ public sealed class RefreshTokenCommandHandler : ICommandHandler<RefreshTokenCom
       return Result<CredentialsDto>.Failure(new Error(
         DomainCodes.Auth.TokenNotFound,
         "Sesja wygasła lub jest niepoprawna",
-        HttpResponseState.Unauthorized
+        ErrorType.Unauthorized
       ));
 
     var validationResult = await ValidateAndHandleRefreshTokenAsync(req.RefreshToken, ct);
@@ -41,7 +42,7 @@ public sealed class RefreshTokenCommandHandler : ICommandHandler<RefreshTokenCom
       return Result<CredentialsDto>.Failure(new Error(
         DomainCodes.Auth.TokenTampered,
         "Sesja wygasła lub jest niepoprawna",
-        HttpResponseState.Unauthorized
+        ErrorType.Unauthorized
       ));
     }
 
@@ -60,7 +61,7 @@ public sealed class RefreshTokenCommandHandler : ICommandHandler<RefreshTokenCom
       return Result<ValidatedSession>.Failure(new Error(
         DomainCodes.Auth.SessionNotFound,
         "Sesja wygasła lub jest niepoprawna",
-        HttpResponseState.Unauthorized
+        ErrorType.Unauthorized
       ));
 
     if (session.Revoked || session.Used)
@@ -69,7 +70,7 @@ public sealed class RefreshTokenCommandHandler : ICommandHandler<RefreshTokenCom
       return Result<ValidatedSession>.Failure(new Error(
         DomainCodes.Auth.TokenTampered,
         "Sesja wygasła lub jest niepoprawna",
-        HttpResponseState.Unauthorized
+        ErrorType.Unauthorized
       ));
     }
 
@@ -79,7 +80,7 @@ public sealed class RefreshTokenCommandHandler : ICommandHandler<RefreshTokenCom
       return Result<ValidatedSession>.Failure(new Error(
         DomainCodes.Auth.TokenExpired,
         "Sesja wygasła lub jest niepoprawna",
-        HttpResponseState.Unauthorized
+        ErrorType.Unauthorized
       ));
     }
 

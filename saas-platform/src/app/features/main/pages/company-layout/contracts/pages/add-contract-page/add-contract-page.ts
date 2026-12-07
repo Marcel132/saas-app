@@ -26,7 +26,7 @@ export class AddContractPage {
     return date.toLocaleDateString('en-Ca');
   }
 
-  defaultDeadline = this.setDefaultDeadline();
+  defaultRecruitmentDeadline = this.setDefaultDeadline();
 
 
   form = new FormGroup({
@@ -59,7 +59,7 @@ export class AddContractPage {
       ],
       nonNullable: true,
     }),
-    deadline: new FormControl(this.defaultDeadline, {
+    recruitmentDeadline: new FormControl(this.defaultRecruitmentDeadline, {
       validators: [
         Validators.required
       ],
@@ -77,7 +77,7 @@ export class AddContractPage {
   }
 
   addContract() {
-    let deadline = this.form.controls.deadline.value;
+    let deadline = this.form.controls.recruitmentDeadline.value;
 
     if (!deadline) {
       const date = new Date();

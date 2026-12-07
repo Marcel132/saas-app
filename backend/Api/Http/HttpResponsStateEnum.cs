@@ -1,3 +1,4 @@
+namespace backend.Api.Http;
 
 public enum HttpResponseState
 {

@@ -1,5 +1,6 @@
 using backend.Application.Abstractions.CQRS;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 using backend.Domain.Entities;
 using backend.Domain.Interfaces;
 using backend.Domain.Interfaces.Repositories;
@@ -29,7 +30,7 @@ public sealed class AssignCandidateToContractCommandHandler : ICommandHandler<As
       return Result.Failure(new Error(
         DomainCodes.Validation.MissingRequiredField,
         "Błędne dane",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     var activeAssignment = await _assignmentRepository.GetActiveAssignmentByContractIdAsync(command.ContractId, ct);
@@ -38,7 +39,7 @@ public sealed class AssignCandidateToContractCommandHandler : ICommandHandler<As
       return Result.Failure(new Error(
         DomainCodes.General.Conflict,
         "Wyłączono możliwość przypisania do tego kontraktu",
-        HttpResponseState.Conflict
+        ErrorType.Conflict
       ));
 
     
