@@ -36,6 +36,7 @@ public class TokenService
       ValidateAudience = true,
       ValidateLifetime = true,
       ValidateIssuerSigningKey = true,
+      ClockSkew = TimeSpan.Zero,
       ValidIssuer = _jwtOptions.Issuer,
       ValidAudience = _jwtOptions.Audience,
       IssuerSigningKey = _signingKey
