@@ -6,6 +6,7 @@ using backend.Domain.Constants;
 using backend.Domain.Entities.Enum;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
@@ -76,6 +77,16 @@ builder.Services.AddAuthentication("CookieAuth")
     .AddScheme<AuthenticationSchemeOptions, CookieAuthHandler>(
         "CookieAuth", null);
 
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+  options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+
+  // TODO: In production environment (Docket / Nginx / Reverse Proxy) uncomment this and set proxy:
+  // options.KnownProxies.Clear();
+  // options.KnownNetworks.Clear();
+  // options.KnownNetworks.Add(new IPNetwork(IPAddress.Parse("172.16.0.0"), 12));
+});
+
 builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
 builder.Services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
 builder.Services.AddAuthorization();
@@ -87,17 +98,16 @@ builder.Services.AddInfrastructureService();
 var app = builder.Build();
 
 app.UseMiddleware<GlobalErrorHandlingMiddleware>();
+app.UseForwardedHeaders();
 
 if (app.Environment.IsDevelopment())
 {
   app.MapOpenApi();
 }
-
+app.UseHttpsRedirection();
 app.UseCors("AngularPolicy");
-app.UseHttpsRedirection();
-app.UseMiddleware<NetworkMiddleware>();
 
-app.UseHttpsRedirection();
+app.UseMiddleware<NetworkMiddleware>();
 
 app.UseAuthentication();
 app.UseAuthorization();
