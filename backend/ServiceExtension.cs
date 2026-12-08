@@ -13,7 +13,7 @@ using backend.Application.Features.Auth.Shared;
 
 public static class ServiceExtension
 {
-  public static IServiceCollection AddApplicationService(this IServiceCollection services)
+  public static IServiceCollection AddApplicationServices(this IServiceCollection services)
   {
     services.AddScoped<ICredentialsService, CredentialsService>();
     
@@ -36,7 +36,7 @@ public static class ServiceExtension
     return services;
   }
 
-  public static IServiceCollection AddInfrastructureService(this IServiceCollection services)
+  public static IServiceCollection AddInfrastructureServices(this IServiceCollection services)
   {
     services.AddScoped<ILoginPolicy, LoginPolicy>();
     services.AddScoped<IRegisterPolicy, RegisterPolicy>();

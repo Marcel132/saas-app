@@ -92,8 +92,8 @@ builder.Services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHand
 builder.Services.AddAuthorization();
 
 builder.Services.AddDispatcher();
-builder.Services.AddApplicationService();
-builder.Services.AddInfrastructureService();
+builder.Services.AddApplicationServices();
+builder.Services.AddInfrastructureServices();
 
 var app = builder.Build();
 
