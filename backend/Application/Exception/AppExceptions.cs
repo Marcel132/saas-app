@@ -1,145 +1,183 @@
 using backend.Domain.Constants;
 
-// TODO: Change message and error code to be more specific for each exception, currently they are very generic and not informative enough. Maybe add more properties to the exceptions if needed (e.g. for validation errors, include the name of the field that caused the error, etc.)
 public abstract class AppException : Exception
 {
-    public string DomainError { get; }
+  /// <summary>
+  /// Full code (for example: "AUTH-001_TOKEN EXPIRED")
+  /// </summary>
+  public string FullErrorCode { get; }
 
-    protected AppException( string domainError, string? message = null)
-        : base(message)
-    {
-        DomainError = domainError;
-    }
-}
-// -----------
-// SCHEMA: {nameOfException}AppException
-// -----------
+  /// <summary>
+  /// Public code (for example: "AUTH-001")
+  /// </summary>
+  public string PublicErrorCode { get; }
 
-public sealed class UnauthorizedAppException : AppException
-{
-  public UnauthorizedAppException(string? message = null) : base (
-    DomainCodes.Auth.Unauthorized,
-    message ?? $"Unauthorized access. {DomainCodes.Auth.Unauthorized.Split("_")[0]}"
-  ) {}
-}
-public sealed class InvalidCredentialsAppException : AppException
-{
-  public InvalidCredentialsAppException(string? message = null) : base (
-    DomainCodes.Auth.InvalidCredentials,
-    message ?? $"Invalid credentials. {DomainCodes.Auth.InvalidCredentials.Split("_")[0]}"
-  ) {}
-}
-public sealed class InvalidNameIdentifierAppException : AppException
-{
-  public InvalidNameIdentifierAppException(string? message = null) : base (
-    DomainCodes.User.InvalidNameIdentifier,
-    message ?? $"Invalid name identifier. {DomainCodes.User.InvalidNameIdentifier.Split("_")[0]}"
-  ) {}
-}
-public sealed class TokenExpiredAppException : AppException
-{
-  public TokenExpiredAppException(string? message = null) : base (
-    DomainCodes.Auth.TokenExpired,
-    message ?? $"Token expired. {DomainCodes.Auth.TokenExpired.Split("_")[0]}"
-  ) {}
-}
-public sealed class TokenTamperedAppException : AppException
-{
-  public TokenTamperedAppException(string? message = null) : base (
-    DomainCodes.Auth.TokenTampered,
-    message ?? $"Token tampered. {DomainCodes.Auth.TokenTampered.Split("_")[0]}"
-  ) {}
-}
-public sealed class NotFoundAppException : AppException
-{
-  public NotFoundAppException(string? message = null) : base (
-    DomainCodes.General.NotFound,
-    message ?? $"Resource not found. {DomainCodes.General.NotFound.Split("_")[0]}"
-  ) {}
-}
-public sealed class ConflictAppException : AppException
-{
-  public ConflictAppException(string? message = null) : base (
-    DomainCodes.General.Conflict,
-    message ?? $"Conflict detected. {DomainCodes.General.Conflict.Split("_")[0]}"
-  ) {}
-}
-public sealed class BadRequestAppException : AppException
-{
-  public BadRequestAppException(string? message = null) : base (
-    DomainCodes.General.BadRequest,
-    message ?? $"Bad request. {DomainCodes.General.BadRequest.Split("_")[0]}"
-  ) {}
-}
-public sealed class TokenNotFoundAppException : AppException
-{
-  public TokenNotFoundAppException(string? message = null) : base (
-    DomainCodes.Auth.TokenNotFound,
-    message ?? $"Token not found. {DomainCodes.Auth.TokenNotFound.Split("_")[0]}"
-  ) {}
-}
-public sealed class ForbiddenAppException : AppException
-{
-  public ForbiddenAppException(string? message = null) : base (
-    DomainCodes.Auth.Forbidden,
-    message ?? $"Forbidden access. {DomainCodes.Auth.Forbidden.Split("_")[0]}"
-  ) {}
-}
-public sealed class AccountBlockedAppException : AppException
-{
-  public AccountBlockedAppException(string? message = null) : base (
-    DomainCodes.Auth.AccountBlocked,
-    message ?? $"Account blocked. {DomainCodes.Auth.AccountBlocked.Split("_")[0]}"
-  ) {}
-}
-public sealed class MissingRequiredFieldAppException : AppException
-{
-  public MissingRequiredFieldAppException(string? message = null) : base (
-    DomainCodes.Validation.MissingRequiredField,
-    message ?? $"Missing required field. {DomainCodes.Validation.MissingRequiredField.Split("_")[0]}"
-  ) {}
-}
-public sealed class InternalServerAppException : AppException
-{
-  public InternalServerAppException(string? message = null) : base (
-    DomainCodes.General.InternalServerError,
-    message ?? $"Internal server error. {DomainCodes.General.InternalServerError.Split("_")[0]}"
-  ) {}
-}
-public sealed class InvalidFormatAppException : AppException
-{
-  public InvalidFormatAppException(string? message = null) : base (
-    DomainCodes.Validation.InvalidFormat,
-    message ?? $"Invalid format. {DomainCodes.Validation.InvalidFormat.Split("_")[0]}"
-  ) {}
-}
-public sealed class ValueOutOfRangeAppException : AppException
-{
-  public ValueOutOfRangeAppException(string? message = null) : base (
-    DomainCodes.Validation.ValueOutOfRange,
-    message ?? $"Value out of range. {DomainCodes.Validation.ValueOutOfRange.Split("_")[0]}"
-  ) {}
+  public string UserMessage { get; }
+
+  protected AppException(
+    string fullErrorCode,
+    string userMessage,
+    string? internalMessage = null
+  ) : base(internalMessage ?? userMessage)
+  {
+    FullErrorCode = fullErrorCode;
+    PublicErrorCode = ExtractPublicCode(fullErrorCode);
+    UserMessage = userMessage;
+  }
+
+  private static string ExtractPublicCode(string fullCode)
+  {
+    if (string.IsNullOrWhiteSpace(fullCode))
+      return "ERR-0000";
+
+    var separatorIndex = fullCode.IndexOf("_");
+    return separatorIndex > 0
+      ? fullCode[..separatorIndex]
+      : fullCode;
+  }
 }
 
-public sealed class SessionNotFoundAppException : AppException
-{
-  public SessionNotFoundAppException(string? message = null) : base (
-    DomainCodes.Auth.SessionNotFound,
-    message ?? $"Session not found. {DomainCodes.Auth.SessionNotFound.Split("_")[0]}"
-  ) {}
-}
-
-public sealed class SuspiciousActivityAppException : AppException
-{
-  public SuspiciousActivityAppException(string? message = null) : base (
-    DomainCodes.Firewall.SuspiciousActivityDetected,
-    message ?? $"Suspicious activity detected. {DomainCodes.Firewall.SuspiciousActivityDetected.Split("_")[0]}"
-  ) {}
-}
-public sealed class InvalidOperationAppException : AppException
-{
-  public InvalidOperationAppException(string? message = null) : base (
-    DomainCodes.General.BadRequest,
-    message ?? $"Invalid operation. {DomainCodes.General.BadRequest.Split("_")[0]}"
-  ) {}
-}
+public sealed class UnauthorizedAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.Auth.Unauthorized,
+  userMessage ?? "Brak autoryzacji do wykonania tej operacji",
+  internalMessage
+);
+public sealed class InvalidCredentialsAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.Auth.InvalidCredentials,
+  userMessage ?? "Nieprawidłowe dane uwierzytelniania",
+  internalMessage
+);
+public sealed class InvalidNameIdentifierAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.User.InvalidNameIdentifier,
+  userMessage ?? "Nieprawidłowy identyfikator użytkownika",
+  internalMessage
+);
+public sealed class TokenExpiredAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.Auth.TokenExpired,
+  userMessage ?? "Token stracił ważność",
+  internalMessage
+);
+public sealed class TokenTamperedAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.Auth.TokenTampered,
+  userMessage ?? "Nieprawidłowa sesja uwierzytelniania",
+  internalMessage
+);
+public sealed class NotFoundAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.General.NotFound,
+  userMessage ?? "Nie znaleziono zasobu",
+  internalMessage
+);
+public sealed class ConflictAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.General.Conflict,
+  userMessage ?? "Wykryto konflikt",
+  internalMessage
+);
+public sealed class BadRequestAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.General.BadRequest,
+  userMessage ?? "Błędny request",
+  internalMessage
+);
+public sealed class TokenNotFoundAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.Auth.TokenNotFound,
+  userMessage ?? "Nie znaleziono tokena",
+  internalMessage
+);
+public sealed class ForbiddenAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.Auth.Forbidden,
+  userMessage ?? "Nieprawidłowe uprawnienia",
+  internalMessage
+);
+public sealed class AccountBlockedAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.Auth.AccountBlocked,
+  userMessage ?? "Zablokowane konto",
+  internalMessage
+);
+public sealed class MissingRequiredFieldAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.Validation.MissingRequiredField,
+  userMessage ?? "Brakujące wymagane pola",
+  internalMessage
+);
+public sealed class InternalServerAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.General.InternalServerError,
+  userMessage ?? "Problem z serwerem",
+  internalMessage
+);
+public sealed class InvalidFormatAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.Validation.InvalidFormat,
+  userMessage ?? "Błędny format danych",
+  internalMessage
+);
+public sealed class ValueOutOfRangeAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.Validation.ValueOutOfRange,
+  userMessage ?? "Błędny zakres danych",
+  internalMessage
+);
+public sealed class SessionNotFoundAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.Auth.SessionNotFound,
+  userMessage ?? "Nie znaleziono sesji",
+  internalMessage
+);
+public sealed class SuspiciousActivityAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.Firewall.SuspiciousActivityDetected,
+  userMessage ?? "Żądanie nie mogło zostać przetworzone",
+  internalMessage
+);
+public sealed class InvalidOperationAppException(
+  string? internalMessage = null,
+  string? userMessage = null
+) : AppException(
+  DomainCodes.General.BadRequest,
+  userMessage ?? "Nieprawidłowa operacja",
+  internalMessage
+);
