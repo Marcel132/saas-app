@@ -8,5 +8,6 @@ export interface CompanyReportDto{
   title: string,
   reportStatus: ContractReportStatus,
   createdAt: string,
+  maxRequests: number,
   requests: ReportRequestDto[]
 }
