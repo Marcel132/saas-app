@@ -1,86 +1,94 @@
 <div class="wrapper">
-  @for(r of reports(); track r.contractId){
+  @for (r of reportsWithSlots(); track r.reportId) {
     <div class="card">
       <header class="section-title">
-        <h4>{{r.title}}</h4>
-        @if(r.reportStatus == 'Draft'){
-        <ui-badge
-          variant="draft"
-          [text]="r.reportStatus"
-        />
-        }
-        @if(r.reportStatus == 'Submitted'){
-          <ui-badge
-          variant='pending'
-          [text]="r.reportStatus"
-          />
-        }
-        @if(r.reportStatus == 'ChangesRequested'){
-          <ui-badge
-          variant="warning"
-          [text]="r.reportStatus"
-          />
-        }
-        @if(r.reportStatus == 'Approved'){
-          <ui-badge
-            variant="accepted"
-            [text]="r.reportStatus"
-          />
-        }
-        @if(r.reportStatus == 'Rejected'){
-          <ui-badge
-            variant="rejected"
-            [text]="r.reportStatus"
-          />
+        <h4>{{ r.title }}</h4>
+
+        @switch (r.reportStatus) {
+          @case ('Draft') {
+            <ui-badge variant="draft" [text]="r.reportStatus" />
+          }
+          @case ('Submitted') {
+            <ui-badge variant="pending" [text]="r.reportStatus" />
+          }
+          @case ('ChangesRequested') {
+            <ui-badge variant="warning" [text]="r.reportStatus" />
+          }
+          @case ('Approved') {
+            <ui-badge variant="accepted" [text]="r.reportStatus" />
+          }
+          @case ('Rejected') {
+            <ui-badge variant="rejected" [text]="r.reportStatus" />
+          }
         }
       </header>
+
       <div class="row">
         <div class="part">
-          Id: {{r.contractId}}
+          Id: {{ r.contractId }}
         </div>
         <div class="part">
-          Utworzono: {{r.createdAt | date: 'dd-MM-yyyy'}}
+          Utworzono: {{ r.createdAt | date: 'dd-MM-yyyy' }}
         </div>
-        <!-- <div class="part">
+        <div class="part">
+          Requesty: {{ r.filledCount }} / {{ r.maxRequests }}
+        </div>
+        <div class="part">
           <button
-            class='app-button toggle-details'
+            class="app-button toggle-details"
             (click)="toggleRequests(r.reportId)"
           >
-          {{isExpanded(r.reportId) ? "▼ Szczegóły" : "▶ Szczegóły"}}</button>
-        </div> -->
+            {{ isExpanded(r.reportId) ? "▼ Szczegóły" : "▶ Szczegóły" }}
+          </button>
+        </div>
       </div>
-      <!-- @if(isExpanded(r.reportId)){
-        @if(r.requests.length == 0){
-          <span class='message'>Firma nie udostępniła jeszcze danych. Gdy to zrobi będą one tutaj</span>
-        } @else {
-          @for(req of r.requests; track req.requestId){
-            <div class="section-title">
-              <h5>Request: {{req.title}}</h5>
-            </div>
-            <div class="section-title">
-              <span>Scope: {{req.scope}}</span>
-            </div>
-            <div class="section-title">
-              <span>Creds: {{req.credentials}}</span>
-            </div>
-            <div class="section-title">
-              <span>Dozwolony url: {{req.url}}</span>
-            </div>
-            <div class="section-title">
-              <span>Deadline requestu: {{req.deadline}}</span>
-            </div>
-            <div class="section-title">
-              <span>{{req.status}}</span>
-            </div>
 
-            <div class="row">
-              <button class="app-button">
-                Rozpocznij
-              </button>
+      @if (isExpanded(r.reportId)) {
+        @if (r.requestSlots.length === 0) {
+          <span class="message">Brak dostępnych slotów na requesty dla tego zlecenia.</span>
+        } @else {
+          @for (slot of r.requestSlots; track slot.slotNumber) {
+            <div class="request-slot">
+              @if (slot.isCreated) {
+                <div class="section-title">
+                  <h5>#{{ slot.slotNumber }} Request: {{ slot.data.title }}</h5>
+                  <button
+                    class="app-button"
+                    (click)="onEditRequest(r.reportId, slot.data)"
+                  >
+                    Edytuj
+                  </button>
+                </div>
+                <div class="section-title">
+                  <span>Scope: {{ slot.data.scope }}</span>
+                </div>
+                <div class="section-title">
+                  <span>Creds: {{ slot.data.credentials }}</span>
+                </div>
+                <div class="section-title">
+                  <span>Dozwolony url: {{ slot.data.url }}</span>
+                </div>
+                <div class="section-title">
+                  <span>Deadline requestu: {{ slot.data.deadline | date: 'dd-MM-yyyy' }}</span>
+                </div>
+                <div class="section-title">
+                  <span>{{ slot.data.status }}</span>
+                </div>
+              } @else {
+                <div class="section-title empty-slot">
+                  <h5>#{{ slot.slotNumber }} Wolny slot na request</h5>
+                  <button
+                    class="app-button"
+                    (click)="onCreateRequest(r.reportId, r.contractId, slot.slotNumber)"
+                  >
+                    Utwórz
+                  </button>
+                </div>
+              }
             </div>
           }
         }
-      } -->
+      }
     </div>
   }
 </div>

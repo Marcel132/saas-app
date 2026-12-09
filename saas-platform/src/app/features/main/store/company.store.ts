@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from "@angular/core";
+import { computed, inject, Injectable, signal } from "@angular/core";
 import { catchError, EMPTY, tap, throwError } from "rxjs";
 
 import { ContractApi } from "../../../core/services/contract-api";
@@ -36,6 +36,26 @@ export class CompanyStore {
   readonly pagedRequest = this._pagedRequest.state;
   readonly pagedResponse = this._pagedResponse.asReadonly();
   readonly reports = this._reports.asReadonly();
+
+  readonly reportsWithSlots = computed(() => {
+    return this.reports().map(report => {
+      const max = report.maxRequests ?? 0;
+      const existing = report.requests ?? [];
+
+      const requestSlots = Array.from({ length: max }, (_, index) => {
+        const req = existing[index];
+        return req
+          ? { slotNumber: index + 1, isCreated: true as const, data: req }
+          : { slotNumber: index + 1, isCreated: false as const, data: null };
+      });
+
+      return {
+        ...report,
+        requestSlots,
+        filledCount: existing.length
+      };
+    });
+  });
 
 
   readonly clearRequestState = this._requestState.clear;
