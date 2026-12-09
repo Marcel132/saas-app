@@ -15,7 +15,7 @@ namespace backend.Api.Controllers.Reports.V1;
 [Authorize]
 public class ReportsController(IDispatcher dispatcher) : BaseApiController(dispatcher)
 {
-  [HttpGet]
+  [HttpGet("pentester")]
   [HasPermission(Permissions.Reports.Read)]
   public async Task<IActionResult> GetPentesterReports(CancellationToken ct)
   {
@@ -31,7 +31,7 @@ public class ReportsController(IDispatcher dispatcher) : BaseApiController(dispa
       DomainCodes.General.Success
     );
   }
-  [HttpGet]
+  [HttpGet("company")]
   [HasPermission(Permissions.Reports.Read)]
   public async Task<IActionResult> GetCompanyReports(CancellationToken ct)
   {

@@ -1,4 +1,4 @@
-import { HttpInterceptorFn } from "@angular/common/http";
+import { HttpContext, HttpContextToken, HttpInterceptorFn } from "@angular/common/http";
 import { inject } from "@angular/core";
 import { AuthApi } from "../services/auth-api";
 import { catchError, finalize, Observable, shareReplay, switchMap, throwError } from "rxjs";
@@ -12,9 +12,11 @@ const EXCLUDED_ENDPOINTS = [
   ApiEndpoints.auth.registerCompany,
   ApiEndpoints.auth.registerPentester,
   ApiEndpoints.auth.refreshToken
-]
-let refreshInProgress$: Observable<unknown> | null = null;
+];
 
+const IS_RETRY = new HttpContextToken<boolean>(() => false);
+
+let refreshInProgress$: Observable<unknown> | null = null;
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authApi = inject(AuthApi);
@@ -22,13 +24,12 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
 
   if (EXCLUDED_ENDPOINTS.some(x => req.url.includes(x))) {
-    console.log(`Exluded endpoint`);
     return next(req);
   }
 
   return next(req).pipe(
     catchError(error => {
-      if (error.status !== 401) {
+      if (error.status !== 401 || req.context.get(IS_RETRY)) {
         return throwError(() => error);
       }
 
@@ -36,16 +37,25 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         refreshInProgress$ = authApi.refreshToken().pipe(
           catchError(refreshError => {
             authStore.clearCurrentUser();
-            router.navigate(['/auth/login']);
+            if (!router.url.includes('/auth/login')) {
+              router.navigate(['/auth/login']);
+            }
             return throwError(() => refreshError);
           }),
-          shareReplay(1),
-          finalize(() => (refreshInProgress$ = null))
+          finalize(() => {
+            refreshInProgress$ = null;
+          }),
+          shareReplay({ bufferSize: 1, refCount: true })
         );
       }
 
       return refreshInProgress$.pipe(
-        switchMap(() => next(req))
+        switchMap(() => {
+          const retryReq = req.clone({
+            context: new HttpContext().set(IS_RETRY, true)
+          });
+          return next(retryReq);
+        })
       );
     })
   );

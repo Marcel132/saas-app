@@ -4,6 +4,7 @@ import { ApiEndpoints } from '../constants/api-endpoints';
 import { ApiResponseModel } from '../models/api-response-model';
 import { PentesterReportDto } from '../../features/main/models/pentester-report-dto';
 import { CreateRequestDto } from '../../features/main/pages/company-layout/contracts/models/create-request-dto';
+import { CompanyReportDto } from '../../features/main/models/company-report-dto';
 
 @Injectable({
   providedIn: 'root',
@@ -11,9 +12,14 @@ import { CreateRequestDto } from '../../features/main/pages/company-layout/contr
 export class ReportApi {
   private readonly http = inject(HttpClient);
 
-  getReports() {
+  getPentesterReports() {
     return this.http.get<ApiResponseModel<PentesterReportDto[]>>(
-      ApiEndpoints.reports.get
+      ApiEndpoints.reports.getPentester
+    )
+  }
+  getCompanyReports() {
+    return this.http.get<ApiResponseModel<CompanyReportDto[]>>(
+      ApiEndpoints.reports.getCompany
     )
   }
   createRequest(dto: CreateRequestDto) {

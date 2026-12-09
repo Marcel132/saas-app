@@ -1,13 +1,12 @@
 import { environment } from "../../../environments/environment";
 
 const domain = environment.apiUrl;
-const version = 'v1';
 
-const authBase = `${domain}/${version}/auth`;
-const usersBase = `${domain}/${version}/users`;
-const contractsBase = `${domain}/${version}/contracts`;
-const applicationsBase = `${domain}/${version}/applications`
-const reportsBase = `${domain}/${version}/reports`
+const authBase = `${domain}/auth`;
+const usersBase = `${domain}/users`;
+const contractsBase = `${domain}/contracts`;
+const applicationsBase = `${domain}/applications`
+const reportsBase = `${domain}/reports`
 
 export const ApiEndpoints = {
   auth: {
@@ -45,7 +44,8 @@ export const ApiEndpoints = {
     reject: (applicationId: number) => `${applicationsBase}/${applicationId}/reject`,
   },
   reports: {
-    get: `${reportsBase}`,
+    getPentester: `${reportsBase}/pentester`,
+    getCompany: `${reportsBase}/company`,
     create: `${reportsBase}`
   }
 } as const;
