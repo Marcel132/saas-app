@@ -87,7 +87,6 @@ public class TokenService
     }
     catch
     {
-      Console.WriteLine("Działa tutaj -> ValidateAuthToken / catch return");
       return null;
     }
   }
