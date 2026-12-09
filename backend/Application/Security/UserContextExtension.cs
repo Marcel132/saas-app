@@ -41,21 +41,15 @@ public static class UserContextExtension
     return Guid.Parse(userClaim);
   }
 
-  public static string GetUserIp(this HttpContext httpContext)
+  public static string GetUserIp(this HttpContext ctx)
   {
-    return httpContext.Connection.RemoteIpAddress?.ToString()
-      ?? "Unknown IP Address";
+    return ctx.Connection.RemoteIpAddress?.ToString()
+      ?? "Unknown IP";
   }
-
-  /// <summary>
-  /// Returns the client's User-Agent header.
-  /// </summary>
-  /// <param name="httpContext">Current HTTP context.</param>
-  /// <returns>User-Agent value or "Unknown user-agent".</returns>
-  // TODO: Implement X-Forwarded-For header parsing to get real client IP address when behind a proxy or load balancer
-  public static string GetUserAgent(this HttpContext httpContext)
+  public static string GetUserAgent(this HttpContext ctx)
   {
-    return httpContext.Request.Headers["User-Agent"].ToString()
-      ?? "Unknown user-agent";
+    return ctx.Request.Headers.UserAgent.ToString() is { Length: > 0 } ua
+      ? ua
+      : "Unknown user-agent";
   }
 }

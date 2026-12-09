@@ -1,6 +1,7 @@
 using backend.Application.Features.Contracts.Dto;
 using backend.Application.Abstractions.CQRS;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 using backend.Domain.Interfaces.Repositories;
 
 namespace backend.Application.Features.Contracts.Queries;
@@ -21,7 +22,7 @@ public sealed class GetContractByIdQueryHandler : IQueryHandler<GetContractByIdQ
       return Result<ContractDetailsDto>.Failure(new Error(
         DomainCodes.Validation.InvalidValue,
         "Błędne dane wejściowe",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     var contract = await _repo.GetContractDetailsAsync(query.ContractId, query.UserId, ct);
@@ -30,7 +31,7 @@ public sealed class GetContractByIdQueryHandler : IQueryHandler<GetContractByIdQ
       return Result<ContractDetailsDto>.Failure(new Error(
         DomainCodes.General.NotFound,
         "Nie znaleziono",
-        HttpResponseState.NotFound
+        ErrorType.NotFound
       ));
 
     return contract;

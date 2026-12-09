@@ -1,5 +1,6 @@
 using backend.Application.Abstractions.CQRS;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 using backend.Domain.Interfaces;
 using backend.Domain.Interfaces.Features;
 using backend.Domain.Interfaces.Repositories;
@@ -31,7 +32,7 @@ public sealed class DeleteUserCommandHandler : ICommandHandler<DeleteUserCommand
       return Result.Failure(new Error(
         DomainCodes.User.NotFound,
         "Nie znaleziono użytkownika",
-        HttpResponseState.NotFound
+        ErrorType.NotFound
       ));
 
     await using var transaction = await _unitOfWork.BeginTransactionAsync();

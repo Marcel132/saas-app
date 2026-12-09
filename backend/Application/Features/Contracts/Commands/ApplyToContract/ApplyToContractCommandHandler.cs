@@ -1,5 +1,6 @@
 using backend.Application.Abstractions.CQRS;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 using backend.Domain.Entities;
 using backend.Domain.Entities.Enum;
 using backend.Domain.Interfaces;
@@ -30,7 +31,7 @@ public sealed class ApplyToContractCommandHandler : ICommandHandler<ApplyToContr
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidValue,
         "Niepoprawne dane wejściowe",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     var hasApplied = await _repo.HasAlreadyAppliedAsync(command.ContractId, command.CandidateId, ct);
@@ -38,7 +39,7 @@ public sealed class ApplyToContractCommandHandler : ICommandHandler<ApplyToContr
       return Result.Failure(new Error(
         DomainCodes.General.Conflict,
         "Nie może aplikować dwukrotnie na ten sam kontrakt",
-        HttpResponseState.Conflict
+        ErrorType.Conflict
       ));
 
     var contract = await _repo.GetContractByIdAsync(command.ContractId, ct);
@@ -47,21 +48,21 @@ public sealed class ApplyToContractCommandHandler : ICommandHandler<ApplyToContr
       return Result.Failure(new Error(
         DomainCodes.Contract.NotFound,
         "Nie znaleziono kontraktu",
-        HttpResponseState.NotFound
+        ErrorType.NotFound
       ));
 
     if (contract.AuthorId == command.CandidateId)
       return Result.Failure(new Error(
         DomainCodes.General.BadRequest,
         "Nie możesz aplikować na własny kontrakt",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     if(contract.Status != ContractStatus.Open)
       return Result.Failure(new Error(
         DomainCodes.General.BadRequest,
         "Nie możesz aplikować na zamknięty kontrakt",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     var application = new ContractApplication(command.ContractId, command.CandidateId);
@@ -76,7 +77,7 @@ public sealed class ApplyToContractCommandHandler : ICommandHandler<ApplyToContr
       return Result.Failure(new Error(
         DomainCodes.General.Conflict,
         "Nie może aplikować dwukrotnie na ten sam kontrakt",
-        HttpResponseState.Conflict
+        ErrorType.Conflict
       ));
     }
 

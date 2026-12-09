@@ -1,5 +1,6 @@
 using backend.Application.Abstractions.CQRS;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 using backend.Domain.Interfaces;
 using backend.Domain.Interfaces.Repositories;
 
@@ -24,7 +25,7 @@ public sealed class RejectApplicationCommandHandler : ICommandHandler<RejectAppl
       return Result.Failure(new Error(
         DomainCodes.Validation.ValueOutOfRange,
         "Nie można przekazać takiego ID",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
     
     var application = await _repo.GetApplicationAsync(command.ApplicationId, ct);
@@ -33,14 +34,14 @@ public sealed class RejectApplicationCommandHandler : ICommandHandler<RejectAppl
       return Result.Failure(new Error(
         DomainCodes.General.NotFound,
         $"Nie znaleziono aplikacji o podanym ID ({command.ApplicationId})",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     if(application.Contract.AuthorId != command.UserId)
       return Result.Failure(new Error(
         DomainCodes.Auth.Forbidden,
         "Nie jesteś uprawniony do zaakceptowania tej aplikacji",
-        HttpResponseState.Forbidden
+        ErrorType.Forbidden
       ));
     
     application.Reject();

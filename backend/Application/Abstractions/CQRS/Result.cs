@@ -1,19 +1,10 @@
+using backend.Domain.Common;
+
 namespace backend.Application.Abstractions.CQRS;
 
-public sealed class Error
+public sealed record Error( string Code, string Message, ErrorType Type)
 {
-  public string Code { get; }
-  public string Message { get; }
-  public HttpResponseState State { get; }
-
-  public Error(string code, string message, HttpResponseState state)
-  {
-    Code = code;
-    Message = message;
-    State = state;
-  }
-
-  public static readonly Error None = new(string.Empty, string.Empty, HttpResponseState.Success);
+  public static readonly Error None = new(string.Empty, string.Empty, ErrorType.None);
 }
 
 public class Result

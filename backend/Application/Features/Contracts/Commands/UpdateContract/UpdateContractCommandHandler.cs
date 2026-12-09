@@ -1,5 +1,6 @@
 using backend.Application.Abstractions.CQRS;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 using backend.Domain.Interfaces;
 using backend.Domain.Interfaces.Repositories;
 
@@ -25,7 +26,7 @@ public sealed class UpdateContractCommandHandler : ICommandHandler<UpdateContrac
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidValue,
         "Niepoprawne dane wejściowe",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     var contract = await _repo.GetContractByIdAsync(command.ContractId, ct);
@@ -34,14 +35,14 @@ public sealed class UpdateContractCommandHandler : ICommandHandler<UpdateContrac
       return Result.Failure(new Error(
         DomainCodes.Contract.NotFound,
         "Nie znaleziono kontraktu",
-        HttpResponseState.NotFound
+        ErrorType.NotFound
       ));
 
     if (contract.AuthorId != command.UserId)
       return Result.Failure(new Error(
         DomainCodes.Auth.Forbidden,
         "Nie masz uprawnień do zarządzania kontraktem",
-        HttpResponseState.Forbidden
+        ErrorType.Forbidden
       ));
 
     await using var transaction = await _unitOfWork.BeginTransactionAsync();

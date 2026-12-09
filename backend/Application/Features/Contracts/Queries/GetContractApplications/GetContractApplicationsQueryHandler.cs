@@ -1,6 +1,7 @@
 using backend.Application.Features.Contracts.Dto;
 using backend.Application.Abstractions.CQRS;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 using backend.Domain.Interfaces.Repositories;
 
 namespace backend.Application.Features.Contracts.Queries;
@@ -25,7 +26,7 @@ public sealed class GetContractApplicationsQueryHandler : IQueryHandler<GetContr
       return Result<List<ContractApplicationDto>>.Failure(new Error(
         DomainCodes.Validation.InvalidValue,
         "Niepoprawne dane wejściowe",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     var contract = await _repo.GetContractByIdAsync(query.ContractId, ct);
@@ -34,14 +35,14 @@ public sealed class GetContractApplicationsQueryHandler : IQueryHandler<GetContr
       return Result<List<ContractApplicationDto>>.Failure(new Error(
         DomainCodes.Contract.NotFound,
         "Nie znaleziono kontraktu",
-        HttpResponseState.NotFound
+        ErrorType.NotFound
       ));
 
     if (contract.AuthorId != query.UserId)
       return Result<List<ContractApplicationDto>>.Failure(new Error(
         DomainCodes.Auth.Forbidden,
         "Nie masz uprawnień do zarządzania kontraktem",
-        HttpResponseState.Forbidden
+        ErrorType.Forbidden
       ));
 
     return await _repoQuery.GetContractApplicationsAsync(query.ContractId, ct);

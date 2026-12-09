@@ -2,6 +2,7 @@ using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Auth.Commands;
 using backend.Application.Validators;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 
 namespace backend.Application.Features.Auth.Policies;
 
@@ -15,35 +16,35 @@ public class RegisterPolicy : IRegisterPolicy
       return Result.Failure(new Error(
         DomainCodes.User.AlreadyExists,
         "Błędne dane",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     if (nicknameAlreadyExists)
       return Result.Failure(new Error(
         DomainCodes.User.AlreadyExists,
         "Taki pseudonim już istnieje",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     if (!CredentialsFormatValidator.IsValidEmailFormat(req.Email))
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidFormat,
         "Zły format: Email",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     if (!CredentialsFormatValidator.IsValidPassword(req.Password))
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidFormat,
         "Zły format: Hasło",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     if (CredentialsFormatValidator.ContainsAnyOf(req.Password, [req.Email, req.FirstName, req.LastName]))
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidFormat,
         "Zły format: Hasło zawiera Email i/lub Imię i/lub Nazwisko",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     return Result.Success();
@@ -54,42 +55,42 @@ public class RegisterPolicy : IRegisterPolicy
       return Result.Failure(new Error(
         DomainCodes.User.AlreadyExists,
         "Błędne dane",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
     
     if(nipAlreadyExists)
       return Result.Failure(new Error(
         DomainCodes.User.AlreadyExists,
         "Błedne dane",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     if (!CredentialsFormatValidator.IsValidEmailFormat(req.Email))
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidFormat,
         "Zły format: Email",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     if (!CredentialsFormatValidator.IsValidPassword(req.Password))
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidFormat,
         "Zły format: Hasło",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     if (CredentialsFormatValidator.ContainsAnyOf(req.Password, [req.Email, req.Name]))
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidFormat,
         "Zły format: Hasło zawiera Email i/lub Nazwę Firmy",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
     
     if(!CredentialsFormatValidator.IsValidNip(req.Nip))
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidFormat,
         "Zły format: Nip nie może być w formacie xxx-xxx-xx-xx",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ));
 
     return Result.Success();

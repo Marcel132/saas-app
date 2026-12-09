@@ -133,12 +133,12 @@
     </label>
     <input
       type="date"
-      class='app-input deadline'
-      id="deadline"
-      formControlName='deadline'
+      class='app-input recruitment-deadline'
+      id="recruitment-deadline"
+      formControlName='recruitmentDeadline'
     >
 
-    @let deadline = form.controls.deadline;
+    @let deadline = form.controls.recruitmentDeadline;
 
     @if(deadline.touched && deadline.invalid){
       <div class="error-message">

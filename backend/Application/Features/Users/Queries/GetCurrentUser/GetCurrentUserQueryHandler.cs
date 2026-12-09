@@ -1,5 +1,6 @@
 using backend.Application.Abstractions.CQRS;
 using backend.Domain.Constants;
+using backend.Domain.Common;
 using backend.Domain.Entities.Enum;
 using backend.Domain.Interfaces.Repositories;
 
@@ -30,7 +31,7 @@ public sealed class GetCurrentUserQueryHandler : IQueryHandler<GetCurrentUserQue
       _ => Result<object>.Failure(new Error(
         DomainCodes.General.BadRequest,
         "Nie znaleziono roli",
-        HttpResponseState.BadRequest
+        ErrorType.Validation
       ))
     };
   }
