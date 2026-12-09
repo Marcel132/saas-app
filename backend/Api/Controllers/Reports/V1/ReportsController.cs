@@ -31,6 +31,22 @@ public class ReportsController(IDispatcher dispatcher) : BaseApiController(dispa
       DomainCodes.General.Success
     );
   }
+  [HttpGet]
+  [HasPermission(Permissions.Reports.Read)]
+  public async Task<IActionResult> GetCompanyReports(CancellationToken ct)
+  {
+    var query = new GetCompanyReportsQuery(
+      UserId: CurrentUserId
+    );
+
+    var result = await Dispatcher.QueryAsync<GetCompanyReportsQuery, List<CompanyReportDto>>(query, ct);
+
+    return result.ToActionResult(
+      HttpContext,
+      "Pobrano raporty firmy właściciela",
+      DomainCodes.General.Success
+    );
+  }
 
   [HttpPost]
   // TODO: Uncomment when permissions are implemented and added in database

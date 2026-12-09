@@ -47,6 +47,39 @@ public class ReportQueryRepository : IReportQueryRepository
       }).ToListAsync(ct);
   }
 
+  public async Task<List<CompanyReportDto>> GetCompanyReportsAsync(Guid userId, CancellationToken ct)
+  {
+    return await _context.ContractReports
+      .AsNoTracking()
+      .OrderByDescending(cr => cr.CreatedAt)
+      .Where(cr =>
+        cr.ContractAssignment.Contract.AuthorId == userId
+      )
+      .Select(cr => new CompanyReportDto
+      {
+        AssignmentId = cr.AssignmentId,
+        ContractId = cr.ContractAssignment.ContractId,
+        CreatedAt = cr.CreatedAt,
+        ReportId = cr.Id,
+        ReportStatus = cr.Status,
+        Title = cr.ContractAssignment.Contract.Title,
+        Requests = _context.ContractRequests
+          .Where(crr => 
+            crr.ContractAssignment.Contract.AuthorId == userId
+          )
+          .Select(crr => new ReportRequestDto
+          {
+            Credentials = crr.Credentials,
+            Deadline = crr.Deadline,
+            Scope = crr.Scope,
+            Title = crr.Title,
+            Url = crr.Title,
+            RequestId = cr.Id,
+            Status = crr.Status
+          }).ToList()
+      }
+      ).ToListAsync();
+  }
   public async Task<int> GetContractsRequestsCountAsync(long contractId, CancellationToken ct)
   {
     return await _context.ContractRequests
