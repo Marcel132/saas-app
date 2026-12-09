@@ -83,11 +83,11 @@ public class TokenService
     try
     {
       var principal = _tokenHandler.ValidateToken(authToken, _validationParameters, out _);
-
       return principal;
     }
     catch
     {
+      Console.WriteLine("Działa tutaj -> ValidateAuthToken / catch return");
       return null;
     }
   }
