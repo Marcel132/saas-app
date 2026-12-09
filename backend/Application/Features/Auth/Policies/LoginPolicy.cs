@@ -9,7 +9,7 @@ public class LoginPolicy : ILoginPolicy
 {
   public Result CanLogin(User? user)
   {
-    // * Note: żeby uniknąć user enumeration, błąd musi być identyczny dla braku usera i zablokowanego/nieaktywnego konta.
+    // * Note: To avoid user enumeration all messages and codes are the same 
     if (user is null)
       return Result.Failure(new Error(
         DomainCodes.Auth.InvalidCredentials,

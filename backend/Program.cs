@@ -39,7 +39,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
       o => o
         .MapEnum<ContractStatus>("contract_status")
         .MapEnum<ContractReportStatus>("report_status")
-        .MapEnum<ContractApplicationStatus>("application_status")  
+        .MapEnum<ContractApplicationStatus>("application_status")
         .MapEnum<RoleType>("role_type")
         .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)
   )
@@ -104,7 +104,12 @@ if (app.Environment.IsDevelopment())
 {
   app.MapOpenApi();
 }
-app.UseHttpsRedirection();
+else
+{
+  app.UseHttpsRedirection();
+}
+
+app.UseCors("AngularPolicy");
 
 app.UseMiddleware<NetworkMiddleware>();
 
