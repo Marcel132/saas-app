@@ -23,8 +23,13 @@ public class NetworkMiddleware
 
   public async Task InvokeAsync(HttpContext context)
   {
-    var currentDateTime = DateTime.UtcNow;
-    var ip = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+  if (HttpMethods.IsOptions(context.Request.Method)) { 
+    await _next(context); 
+    return; 
+  }
+
+  var currentDateTime = DateTime.UtcNow;
+  var ip = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 
   if (!AllowedMethods.Contains(context.Request.Method))
     {
@@ -132,12 +137,16 @@ public class NetworkMiddleware
 
   }
 
-  private bool HasBody(HttpContext context)
-  {
-    return HttpMethods.IsPost(context.Request.Method) ||
-      HttpMethods.IsPut(context.Request.Method) ||
-      HttpMethods.IsPatch(context.Request.Method);
-  }
+private bool HasBody(HttpContext context)
+{
+  var hasPayload = (context.Request.ContentLength.HasValue && context.Request.ContentLength > 0) ||
+    context.Request.Headers.ContainsKey("Transfer-Encoding");
+
+  return hasPayload && (
+    HttpMethods.IsPost(context.Request.Method) ||
+    HttpMethods.IsPut(context.Request.Method) ||
+    HttpMethods.IsPatch(context.Request.Method));
+}
   private static readonly ConcurrentDictionary<string, RateLimitBucket> _buckets = new();
   private bool IsAllowed(string ip)
   {

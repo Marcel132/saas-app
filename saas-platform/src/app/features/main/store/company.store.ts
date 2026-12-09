@@ -12,6 +12,7 @@ import { CreateRequestDto } from "../pages/company-layout/contracts/models/creat
 import { ReportApi } from "../../../core/services/report-api";
 import { createRequestState } from "../../../core/utils/request-state";
 import { createRequestPagedState } from "../../../core/utils/paged-helpers";
+import { CompanyReportDto } from "../models/company-report-dto";
 
 @Injectable()
 
@@ -21,18 +22,20 @@ export class CompanyStore {
   private readonly reportApi = inject(ReportApi);
 
   // PRIVATE SIGNALS
-  private readonly _requestState = createRequestState()
+  private readonly _requestState = createRequestState();
   private readonly _contracts = signal<CompanyContractDto[]>([]);
   private readonly _selectedContract = signal<ContractDetailsDto | null>(null);
   private readonly _pagedRequest = createRequestPagedState();
   private readonly _pagedResponse = signal<PagedResponseModel<CompanyContractDto> | null>(null);
+  private readonly _reports = signal<CompanyReportDto[]>([]);
 
   // PUBLIC SIGNALS with flag asReadonly()
   readonly requestState = this._requestState.state;
   readonly contracts = this._contracts.asReadonly();
   readonly selectedContract = this._selectedContract.asReadonly();
-  readonly pagedRequest = this._pagedRequest.state
-  readonly pagedResponse = this._pagedResponse.asReadonly()
+  readonly pagedRequest = this._pagedRequest.state;
+  readonly pagedResponse = this._pagedResponse.asReadonly();
+  readonly reports = this._reports.asReadonly();
 
 
   readonly clearRequestState = this._requestState.clear;
@@ -159,5 +162,14 @@ export class CompanyStore {
         })
       )
 
+  }
+  loadReports() {
+    return this.reportApi.getCompanyReports()
+      .pipe(
+        tap(res => {
+          if (res.data)
+            this._reports.set(res.data)
+        })
+      )
   }
 }
