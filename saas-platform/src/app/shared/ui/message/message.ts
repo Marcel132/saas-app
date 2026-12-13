@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { RequestState } from '../../../core/utils/request-state';
 
 @Component({
@@ -8,7 +8,9 @@ import { RequestState } from '../../../core/utils/request-state';
   styleUrl: './message.scss',
 })
 export class Message {
-
   request = input.required<RequestState>();
 
+  readonly messageClasses = computed(() => {
+    return `message ${this.request().state}`
+  })
 }
