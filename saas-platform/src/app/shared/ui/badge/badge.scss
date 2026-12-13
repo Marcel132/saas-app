@@ -1,5 +1,13 @@
+:host {
+  display: inline-block;
+}
+
+$statuses: (
+  'cancelled', 'completed', 'draft', 'error', 'idle', 'info', 'in-progress', 'open', 'pending', 'primary', 'rejected', 'success', 'warning'
+);
+
 .badge {
-  display: block;
+  display: inline-block;
   padding: var(--space-xs) var(--space-sm);
   border-radius: 999px;
   font-size: var(--font-size-sm);
@@ -8,59 +16,22 @@
   text-align: center;
   min-width: 80px;
   font-style: italic;
+
+  @each $status in $statuses{
+    &.#{$status}{
+      background: var(--#{$status}-bg);
+      color: var(--#{$status}-txt);
+    }
+  }
+}
+
+.badge-click {
+  @extend .badge;
   cursor: pointer;
+  transition: opacity 0.15s ease;
 
-  &.cancelled{
-    background: var(--cancelled-bg);
-    color: var(--cancelled-txt);
-  }
-  &.completed{
-    background: var(--completed-bg);
-    color: var(--completed-txt);
-  }
-  &.draft {
-    background: var(--draft-bg);
-    color: var(--draft-txt);
-  }
-  &.error{
-    background: var(--error-bg);
-    color: var(--error-txt);
-  }
-  &.idle{
-    background: var(--idle-bg);
-    color: var(--idle-txt);
-  }
-  &.info{
-    background: var(--info-bg);
-    color: var(--info-txt);
-  }
-  &.in-progress{
-    background: var(--in-progress-bg);
-    color: var(--in-progress-txt);
-  }
-  &.open{
-    background: var(--open-bg);
-    color: var(--open-txt);
-  }
-
-  &.pending{
-    background: var(--pending-bg);
-    color: var(--pending-txt);
-  }
-  &.primary{
-    background: var(--primary-bg);
-    color: var(--primary-txt);
-  }
-  &.rejected{
-    background: var(--rejected-bg);
-    color: var(--rejected-txt);
-  }
-  &.success{
-    background: var(--success-bg);
-    color: var(--success-txt);
-  }
-  &.warning{
-    background: var(--warning-bg);
-    color: var(--warning-txt);
+  &:hover,
+  &:focus-visible {
+    opacity: .85;
   }
 }

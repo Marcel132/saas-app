@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { BadgeVariant } from '../../models/badge-variant';
 
 @Component({
@@ -9,5 +9,10 @@ import { BadgeVariant } from '../../models/badge-variant';
 })
 export class Badge {
   variant = input.required<BadgeVariant>();
+  isClickable = input<boolean>(false);
   text = input.required<string>();
+
+  readonly badgeClasses = computed(() => {
+    return `${this.isClickable() ? 'badge-click' : 'badge'} ${this.variant()}`
+  })
 }
