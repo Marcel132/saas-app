@@ -37,7 +37,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         refreshInProgress$ = authApi.refreshToken().pipe(
           catchError(refreshError => {
             authStore.clearCurrentUser();
-            if (!router.url.includes('/auth/login')) {
+            if (router.url.startsWith('/app')) {
               router.navigate(['/auth/login']);
             }
             return throwError(() => refreshError);
