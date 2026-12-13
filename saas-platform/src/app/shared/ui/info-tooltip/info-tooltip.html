@@ -1,9 +1,10 @@
 <mat-icon
   class="info-icon"
-  [matTooltip]="text()"
   fontIcon="info"
+  tabindex="0"
+  [matTooltip]="text()"
   matTooltipClass="my-tooltip"
   matTooltipPosition="above"
-  matTooltipHideDelay="500"
-  matTooltipShowDelay="200"
+  [matTooltipShowDelay]="200"
+  [matTooltipHideDelay]="500"
 ></mat-icon>
