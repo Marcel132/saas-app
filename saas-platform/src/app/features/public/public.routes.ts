@@ -19,10 +19,10 @@ export const publicLayoutRoutes: Routes = [
       .then(au => au.AboutUsPage)
   },
   {
-    path: 'orders',
+    path: 'contracts',
     loadComponent: () =>
-      import('./pages/public-orders-page/public-orders-page')
-      .then(po => po.PublicOrdersPage)
+      import('./pages/public-contracts-page/public-contracts-page')
+      .then(pc => pc.PublicContractsPage)
   },
   {
     path: 'contact',

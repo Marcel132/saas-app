@@ -328,3 +328,12 @@ h6 {
   font-size: 0.8rem;
   font-weight: 500;
 }
+
+.link {
+  text-decoration: underline;
+  color: var(--color-text-sec);
+
+  &:hover{
+    cursor: pointer;
+  }
+}

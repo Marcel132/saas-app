@@ -1,30 +1,67 @@
-<div class="wrapper" [class.collapsed]='isSidebarCollapsed()'>
+@if(isMobile()) {
+  <button class="mobile-menu-btn" (click)="toggleSidebar()">
+    <img src="/icons/menu.svg" alt="Menu">
+  </button>
+}
+
+@if(isMobile() && !isSidebarCollapsed()) {
+  <div class="backdrop" (click)="toggleSidebar()"></div>
+}
+
+<div class="wrapper" [class.collapsed]="isSidebarCollapsed()">
+
   <nav class="side-bar">
-    <img src="/icons/menu.svg" alt="Logo" class="logo" (click)='toogleSidebar()'>
-    @if(!isSidebarCollapsed()){
-      <a class="nav-link" routerLink="/home" routerLinkActive="active">Strona główna</a>
-      <a class="nav-link" routerLink="/orders" routerLinkActive="active">Oferty</a>
-      <a class="nav-link" routerLink="/about-us" routerLinkActive="active">O nas</a>
-      <a class="nav-link" routerLink="/contact" routerLinkActive="active">Kontakt</a>
+
+    @for(item of navList; track item.route){
+
+      <a class="nav-link"
+        [routerLink]='["", item.route]'
+        routerLinkActive='active'
+        (click)="onNavClickOnMobile()"
+      >
+        {{item.label}}
+      </a>
     }
+
   </nav>
+
   <div class="content">
+
     <nav class="top-bar">
-      <div class="search">
-        <input type="text" placeholder="Szukaj...">
-        <button><img src="/icons/magnify.svg" alt="Search"></button>
-      </div>
+      @if(!isMobile()){
+      <button class="button" (click)="toggleSidebar()">
+        <img src="/icons/menu.svg" alt="Menu">
+      </button>
+      }
+      @if(!isMobile()) {
+        <div class="search">
+          <input type="text" placeholder="Szukaj...">
+          <img src="/icons/magnify.svg" alt="Search">
+        </div>
+      }
+      @else {
+        <div></div>
+      }
+
       <div class="user-menu">
-          <img src="/icons/account-key.svg" alt="Login / Register">
-          <span>
-            <a class="nav-link" routerLink='/auth/login'>Zaloguj się</a> /
-            <a class="nav-link" routerLink='/auth/register'>Zarejestruj się</a>
-          </span>
+        <img src="/icons/account.svg" alt="Account">
+        <span>
+          <a [routerLink]='["auth/login"]' class='link'>Zaloguj Się</a>
+          /
+          <a [routerLink]='["auth/register"]'  class='link'>Załóż Konto</a>
+        </span>
       </div>
+
     </nav>
-    <router-outlet></router-outlet>
+
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+
     <footer class="footer">
-        footer
+      footer
     </footer>
+
   </div>
+
 </div>
