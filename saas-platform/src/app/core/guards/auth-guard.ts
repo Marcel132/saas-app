@@ -6,7 +6,6 @@ export const authGuard: CanActivateFn = (route, state) => {
   const authStore = inject(AuthStore);
   const router = inject(Router);
   const user = authStore.currentUser();
-  console.log(`authGuard`)
 
   return user
     ? true

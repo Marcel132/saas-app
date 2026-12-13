@@ -7,8 +7,6 @@ export const guestGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
   const user = authStore.currentUser();
 
-  console.log(`guestGuard`);
-
   return !user
     ? true
     : router.createUrlTree([`/app/${user.role.toLowerCase()}`])
