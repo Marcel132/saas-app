@@ -116,6 +116,7 @@ export class CompanyForm {
 
     input.value = this.formatter.input(input.value);
   }
+  
   onSubmit(): void {
     if(this.form.invalid){
       this.form.markAllAsTouched();
