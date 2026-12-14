@@ -340,6 +340,61 @@ h6 { font-size: var(--font-size-sm); }  // 0.75rem (12px)
   line-height: 1.4;
 }
 
+
+
+// -----------------------------------------
+// ----------------- FORMS -----------------
+// -----------------------------------------
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+
+  label {
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    color: var(--color-text);
+  }
+}
+
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  .input {
+    padding-right: 2.5rem;
+  }
+
+  .toggle-password {
+    position: absolute;
+    right: var(--space-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--color-text-sec);
+    cursor: pointer;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      outline: none;
+      color: var(--color-text);
+    }
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
 .error-message {
   color: var(--color-error);
   font-size: 0.8rem;

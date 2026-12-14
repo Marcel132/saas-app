@@ -4,14 +4,22 @@
 }
 
 .form-wrapper {
-  max-width: 600px;
+  max-width: 460px; // przy 2-3 polach 460px wygląda znacznie zgrabniej niż szerokie 600px
   margin: 0 auto;
+  padding: var(--space-xl);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+
+  @media (max-width: 480px) {
+    padding: var(--space-lg);
+  }
 }
 
 .form-header {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-surface-tertiary);
 
   .subtitle {
     margin: 0;

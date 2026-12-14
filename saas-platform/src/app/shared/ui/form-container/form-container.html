@@ -16,7 +16,7 @@
     @if (showCancelLabel()) {
       <button
         type="button"
-        class="btn-fixed edit"
+        class="btn-fixed delete"
         [disabled]="requestState().state === 'loading'"
         (click)="cancelled.emit()"
       >

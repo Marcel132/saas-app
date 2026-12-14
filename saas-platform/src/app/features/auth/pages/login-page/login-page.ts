@@ -3,16 +3,16 @@ import { Router, RouterLink } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthStore } from '../../store/auth.store';
 import { LoginRequest } from '../../models/login-request';
-import { Message } from "../../../../shared/ui/message/message";
 import { MatIcon } from "@angular/material/icon";
+import { FormContainer } from '../../../../shared/ui/form-container/form-container';
 
 @Component({
   selector: 'app-login-page',
   imports: [
     ReactiveFormsModule,
-    Message,
     RouterLink,
-    MatIcon
+    MatIcon,
+    FormContainer
   ],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
@@ -72,5 +72,9 @@ export class LoginPage {
 
     this.authStore.login(request)
       .subscribe()
+  }
+
+  returnToHome(){
+    return this.router.navigate([''])
   }
 }

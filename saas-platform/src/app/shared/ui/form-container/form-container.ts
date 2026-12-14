@@ -4,7 +4,7 @@ import { RequestState } from '../../../core/utils/request-state';
 import { Message } from '../message/message';
 
 @Component({
-  selector: 'app-form-container',
+  selector: 'ui-form-container',
   imports: [
     ReactiveFormsModule,
     Message
