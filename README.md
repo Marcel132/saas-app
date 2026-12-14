@@ -51,10 +51,10 @@ A full-stack SaaS marketplace platform connecting companies with penetration tes
     <tbody>
       <tr>
         <td align="center" valign="top">
-          <img width="420" alt="Company registration form with validation and API success alert" src="https://github.com/user-attachments/assets/575b01b6-4cbe-4d65-95ec-3d79ed0af23b" />
+          <img width="696" height="1590" alt="Company registration form with validation and API success alert" src="https://github.com/user-attachments/assets/da1f509a-7b20-420a-8c7b-63523e568dcc" />
         </td>
         <td align="center" valign="top">
-          <img width="347" alt="Pentester registration form showing domain password validation error" src="https://github.com/user-attachments/assets/1cb13d7b-3905-44f5-86c6-4200120d1852" />
+          <img width="656" height="1590" alt="Pentester registration form showing domain password validation error" src="https://github.com/user-attachments/assets/ef563e4b-12fa-41f9-b8fe-7a5f20255fce" />
         </td>
       </tr>
     </tbody>
