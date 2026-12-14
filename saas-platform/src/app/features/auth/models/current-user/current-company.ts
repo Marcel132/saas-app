@@ -1,4 +1,4 @@
-import { RoleTypeValues } from "../enums/role-type.const";
+import { RoleTypeValues } from "../constants/role-type.const";
 import { CurrentUserBase } from "./current-user-base";
 
 export interface CurrentCompany extends CurrentUserBase{
@@ -13,6 +13,6 @@ export interface CurrentCompany extends CurrentUserBase{
   street: string;
   postalCode: string;
 
-  bio?: string;
-  websiteUrl?: string;
+  bio: string | null;
+  websiteUrl: string | null;
 }

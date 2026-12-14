@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 import { roleGuard } from '../../core/guards/role-guard';
 import { AuthStore } from '../auth/store/auth.store';
 import { inject } from '@angular/core';
-import { RoleTypeValues } from '../auth/models/enums/role-type.const';
+import { RoleTypeValues } from '../auth/models/constants/role-type.const';
 import { PentesterApplicationStore } from './store/pentester-application.store';
 import { PentesterStore } from './store/pentester.store';
 import { CompanyStore } from './store/company.store';
