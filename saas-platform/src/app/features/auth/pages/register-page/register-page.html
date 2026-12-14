@@ -1,40 +1,36 @@
-<div class="wrapper">
-  <h4 class="header">Rejestracja</h4>
+<div class="auth-page">
+  <div class="role-switcher">
+    <button
+      type="button"
+      class="role-btn"
+      [class.active]="accountType() === 'Pentester'"
+      (click)="accountType.set('Pentester')"
+    >
+      Jestem Pentesterem
+    </button>
+    <button
+      type="button"
+      class="role-btn"
+      [class.active]="accountType() === 'Company'"
+      (click)="accountType.set('Company')"
+    >
+      Reprezentuję Firmę
+    </button>
+  </div>
 
-  <form [formGroup]="form" class="form">
-    <label>
-      <input
-        type="radio"
-        formControlName="accountType"
-        value="Pentester"
-      />
-      Pentester
-    </label>
-
-    <label>
-      <input
-        type="radio"
-        formControlName="accountType"
-        value="Company"
-      />
-      Firma
-    </label>
-  </form>
-
-  @if (form.controls.accountType.value === 'Pentester') {
+  @if (accountType() === 'Pentester') {
     <app-pentester-form
+      [requestState]="request()"
       (register)="onRegisterPentester($event)"
-    ></app-pentester-form>
-  }
-  @if (form.controls.accountType.value === 'Company') {
+    />
+  } @else {
     <app-company-form
+    [requestState]="request()"
       (register)="onRegisterCompany($event)"
-    ></app-company-form>
+    />
   }
 
-  <ui-message
-    [request]="request()"
-  />
-
-  <a [routerLink]="'/auth/login'">Masz już konto? Zaloguj się</a>
+  <div class="auth-footer">
+    <a routerLink="/auth/login" class="link">Masz już konto? Zaloguj się</a>
+  </div>
 </div>

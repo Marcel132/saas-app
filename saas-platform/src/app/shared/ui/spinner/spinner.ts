@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 
 @Component({
-  selector: 'app-spinner',
+  selector: 'ui-spinner',
   imports: [],
   templateUrl: './spinner.html',
   styleUrl: './spinner.scss',

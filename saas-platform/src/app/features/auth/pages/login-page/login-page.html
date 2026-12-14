@@ -1,78 +1,62 @@
-<div class="wrapper">
-  <h3>Formularz Logowania</h3>
-  <form
-  [formGroup]="form"
-  class='form'
-  (ngSubmit)='login()'
-  >
-
-    <input
-    type="email"
-    formControlName="email"
-    placeholder='Email'
-    class='app-input'
-    >
+<ui-form-container
+  title="Formularz Logowania"
+  subtitle="Zaloguj się do swojego konta, aby zarządzać zleceniami."
+  [form]="form"
+  [requestState]="request()"
+  submitLabel="Zaloguj się"
+  cancelLabel="Wróć"
+  (submitted)="login()"
+  (cancelled)="returnToHome()"
+>
+  <div class="field">
     @let email = form.controls.email;
-
-    @if(email.touched && email.invalid){
+    <label for="email">Email</label>
+    <input
+      class="input"
+      type="email"
+      id="email"
+      [formControl]="email"
+      placeholder="jan.kowalski@firma.pl"
+    />
+    @if (email.touched && email.invalid) {
       <div class="error-message">
-        @if(email.hasError('required')){
-          Wymagany email do zalogowania
-        }
-        @if(email.hasError('email')){
-          Zły format emaila
-        }
-        @if(email.hasError('maxlength')){
-          Zbyt długi email
-        }
+        @if (email.hasError('required')) { Wymagany email do zalogowania }
+        @if (email.hasError('email')) { Zły format emaila }
+        @if (email.hasError('maxlength')) { Zbyt długi email }
       </div>
     }
+  </div>
 
+  <div class="field">
+    @let password = form.controls.password;
+    <label for="password">Hasło</label>
     <div class="password-field">
       <input
-      [type]="showPassword ? 'text' : 'password'"
-      formControlName="password"
-      placeholder='Hasło'
-      class='app-input'
-      >
+        class="input"
+        [type]="showPassword ? 'text' : 'password'"
+        id="password"
+        [formControl]="password"
+        placeholder="••••••••"
+      />
       <button
         type="button"
         class="toggle-password"
         (click)="showPassword = !showPassword"
+        [attr.aria-label]="showPassword ? 'Ukryj hasło' : 'Pokaż hasło'"
       >
-
-      <mat-icon>
-        {{ showPassword ? 'visibility_off' : 'visibility' }}
-      </mat-icon>
-
+        <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
       </button>
-
     </div>
-    @let password = form.controls.password;
-
-    @if(password.touched && password.invalid){
+    @if (password.touched && password.invalid) {
       <div class="error-message">
-        @if(password.hasError('required')){
-          Wymagane hasło do zalogowania
-        }
-        @if(password.hasError('minlength') || password.hasError('maxlength')){
-          Hasło musi mieć od 8 do 64 znaków
-        }
-        @if(password.hasError('pattern')){
-          Hasło musi mieć co najmniej jedną wielką literę, jedną małą literę, cyfrę oraz znak specjalny
-        }
+        @if (password.hasError('required')) { Wymagane hasło do zalogowania }
+        @if (password.hasError('minlength') || password.hasError('maxlength')) { Hasło musi mieć od 8 do 64 znaków }
+        @if (password.hasError('pattern')) { Hasło musi mieć co najmniej jedną wielką literę, jedną małą literę, cyfrę oraz znak specjalny }
       </div>
     }
-    <button
-    type="submit"
-    class='app-button'
-    >
-      Zaloguj się
-    </button>
-  </form>
+  </div>
+</ui-form-container>
 
-  <ui-message [request]="request()"/>
-
-  <a [routerLink]="'/auth/register'">Nie masz konta? Zarejestruj się</a>
-
+<div class="auth-footer">
+  <a routerLink="/auth/register" class="link">Nie masz konta? Zarejestruj się</a>
 </div>

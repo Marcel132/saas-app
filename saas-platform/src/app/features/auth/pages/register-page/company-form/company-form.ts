@@ -1,23 +1,30 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, inject, input, Output } from '@angular/core';
 import { RegisterCompanyRequest } from '../../../models/register-company-request';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AsYouType } from 'libphonenumber-js';
 import { MatIcon } from "@angular/material/icon";
+import { FormContainer } from '../../../../../shared/ui/form-container/form-container';
+import { Router } from '@angular/router';
+import { RequestState } from '../../../../../core/utils/request-state';
 
 @Component({
   selector: 'app-company-form',
   imports: [
     ReactiveFormsModule,
-    MatIcon
+    MatIcon,
+    FormContainer
 ],
   templateUrl: './company-form.html',
   styleUrl: './company-form.scss',
 })
 export class CompanyForm {
+  private readonly router = inject(Router);
+  private formatter = new AsYouType();
+
   @Output()
   register = new EventEmitter<RegisterCompanyRequest>();
+  readonly requestState = input.required<RequestState>();
 
-  private formatter = new AsYouType();
   showPassword: boolean = false;
 
   form = new FormGroup({
@@ -78,7 +85,7 @@ export class CompanyForm {
     postalCode: new FormControl('', {
       validators: [
         Validators.required,
-        Validators.maxLength(20)
+        Validators.maxLength(15)
       ],
       nonNullable: true
     }),
@@ -89,12 +96,12 @@ export class CompanyForm {
       ],
       nonNullable: true
     }),
-    bio: new FormControl(null, {
+    bio: new FormControl<string | null>(null, {
       validators: [
         Validators.maxLength(1000)
       ]
     }),
-    websiteUrl: new FormControl(null, {
+    websiteUrl: new FormControl<string | null>(null, {
       validators: [
         Validators.maxLength(256),
         Validators.pattern(/^(https?:\/\/)?([\w-]+(\.[\w-]+)+)(\/[\w-]*)*\/?$/)
@@ -110,12 +117,20 @@ export class CompanyForm {
     input.value = this.formatter.input(input.value);
   }
   onSubmit(): void {
-
     if(this.form.invalid){
       this.form.markAllAsTouched();
       return;
     }
+    const raw = this.form.getRawValue();
 
-    this.register.emit(this.form.getRawValue());
+    this.register.emit({
+      ...raw,
+      bio: raw.bio?.trim() || null,
+      websiteUrl: raw.websiteUrl?.trim() || null
+    });
+  }
+
+    returnToHome(){
+    return this.router.navigate([''])
   }
 }
