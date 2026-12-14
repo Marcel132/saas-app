@@ -1,298 +1,237 @@
-<form
-  [formGroup]="form"
-  class="form"
-  (ngSubmit)="onSubmit()"
+<ui-form-container
+  title='Rejestracja Firmy'
+  subtitle="Załóż konto i twórz zlecenia, aby dbać o bezpieczeństwo Twojej firmy"
+  [form]="form"
+  [requestState]="requestState()"
+  submitLabel="Utwórz Konto"
+  cancelLabel="Wróć"
+  (submitted)="onSubmit()"
+  (cancelled)="returnToHome()"
 >
 
+  <h5 class="form section-title">Dane Konta</h5>
+  <div class="form-grid">
 
-  <h5 class="section-title">Dane Konta</h5>
-
-  <div class="row">
-
-    <div class="part">
+    <div class="field">
+      @let email = form.controls.email;
       <label for="email">Email</label>
       <input
-        class="app-input"
+        class='input'
+        id='email'
         type="email"
-        id="email"
-        formControlName="email"
-        placeholder='Example@example.com'
-      />
-
-      @let email = form.controls.email;
-
-      @if (email.touched && email.invalid) {
+        [formControl]='email'
+        placeholder='example@example.com'
+      >
+      @if(email.touched && email.invalid){
         <div class="error-message">
-          @if(email.hasError('required')) {
-            Email jest wymagany
-          }
-          @if(email.hasError('email')) {
-            Niepoprawny format email
-          }
-          @if(email.hasError('maxlength')) {
-            Email nie może być dłuższy niż 254 znaki
-          }
+          @if(email.errors?.['required']) { Email jest wymagany }
+          @if(email.errors?.['email']) { Zły format emaila }
+          @if(email.errors?.['maxlength']) { Email nie może przekraczać 254 znaków }
         </div>
       }
     </div>
-    <div class="part">
-      <label for="password">Hasło</label>
 
+    <div class="field">
+      @let password = form.controls.password;
+      <label for="password">Hasło</label>
       <div class="password-field">
         <input
-          class="app-input"
+          class="input"
           [type]="showPassword ? 'text' : 'password'"
           id="password"
-          formControlName="password"
-          placeholder='Hasło_123'
+          [formControl]="password"
+          placeholder="Hasło_123"
         />
         <button
           type="button"
           class="toggle-password"
           (click)="showPassword = !showPassword"
         >
-          <mat-icon>
-            {{ showPassword ? 'visibility_off' : 'visibility' }}
-          </mat-icon>
+          <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
         </button>
       </div>
-
-      @let password = form.controls.password;
-
-      @if(password.touched && password.invalid) {
+      @if (password.touched && password.invalid) {
         <div class="error-message">
-          @if(password.hasError('required')) {
-            Hasło jest wymagane
-          }
-          @if(password.hasError('minlength') || password.hasError('maxlength')) {
-            Hasło musi mieć od 8 do 64 znaków
-          }
-          @if(password.hasError('pattern')) {
-            Hasło musi zawierać co najmniej jedną wielką literę, jedną małą literę, jedną cyfrę i jeden znak specjalny
-          }
+          @if (password.hasError('required')) { Hasło jest wymagane }
+          @if (password.hasError('minlength') || password.hasError('maxlength')) { Hasło musi mieć od 8 do 64 znaków }
+          @if (password.hasError('pattern')) { Hasło musi zawierać wielką i małą literę, cyfrę oraz znak specjalny }
         </div>
       }
     </div>
 
   </div>
 
-  <h5 class="section-title">Dane Prywatne</h5>
+  <h5 class="form section-title">Dane Prywatne</h5>
+  <div class="form-grid">
 
-  <div class="row">
-
-    <div class="part">
+    <div class="field">
+      @let name = form.controls.name;
       <label for="name">Nazwa firmy</label>
       <input
-        class="app-input"
+        class='input'
+        id='name'
         type="text"
-        id="name"
-        formControlName="name"
-        placeholder='Nazwa firmy'
-      />
-      @let name = form.controls.name;
-
-      @if(name.touched && name.invalid) {
+        [formControl]='name'
+        placeholder='TwojaFirma_1'
+      >
+      @if(name.touched && name.invalid){
         <div class="error-message">
-          @if(name.hasError('required')) {
-            Nazwa firmy jest wymagana
-          }
-          @if(name.hasError('maxlength')) {
-            Nazwa firmy nie może być dłuższa niż 256 znaków
-          }
+          @if(name.errors?.['required']) { Nazwa jest wymagana }
+          @if(name.errors?.['maxlength']) { Nazwa nie może przekraczać 256 znaków }
         </div>
       }
     </div>
-    <div class="part">
-      <label for="nip">NIP</label>
-      <input
-        class="app-input"
-        type="text"
-        id="nip"
-        formControlName="nip"
-        placeholder='Nip'
-      />
+
+    <div class="field">
       @let nip = form.controls.nip;
-
-      @if(nip.touched && nip.invalid) {
-        <div class="error-message">
-          @if(nip.hasError('required')) {
-            NIP jest wymagany
-          }
-          @if(nip.hasError('pattern')) {
-            NIP musi składać się z 10 cyfr
-          }
-          @if(nip.hasError('minlength') || nip.hasError('maxlength')) {
-            NIP musi składać się z 10 cyfr
-          }
-        </div>
-      }
-    </div>
-    <div class="part">
-      <label for="phone">Telefon</label>
+      <label for="nip">Nip</label>
       <input
-        class="app-input"
+        class='input'
+        id='nip'
         type="text"
-        id="phone"
-        formControlName="phone"
-        (input)="onPhoneInput($event)"
-        placeholder='+48 00 000 00 00'
-      />
-      @let phone = form.controls.phone;
-
-      @if(phone.touched && phone.invalid) {
+        [formControl]='nip'
+        placeholder='"0000000000"'
+      >
+      @if(nip.touched && nip.invalid){
         <div class="error-message">
-          @if(phone.hasError('required')) {
-            Telefon jest wymagany
-          }
-          @if(phone.hasError('pattern')) {
-            Niepoprawny format telefonu
-          }
-          @if(phone.hasError('maxlength')) {
-            Telefon nie może być dłuższy niż 30 znaków
-          }
+          @if(nip.errors?.['required']) { Nip jest wymagany }
+          @if(nip.errors?.['minlength'] || nip.errors?.['maxlength']) { NIP musi składać się z 10 cyfr }
+          @if(nip.errors?.['pattern']) { Nip musi składać się z 10 cyfr }
         </div>
       }
     </div>
-    <div class="part">
+
+    <div class="field">
+      @let phone = form.controls.phone;
+      <label for="phone">Numer Telefonu</label>
+      <input
+        class='input'
+        id='phone'
+        type="text"
+        [formControl]='phone'
+        (input)="onPhoneInput($event)"
+        placeholder='+48 01 234 56 78'
+      >
+      @if(phone.touched && phone.invalid){
+        <div class="error-message">
+          @if(phone.errors?.['required']) { Numer Telefonu jest wymagany }
+          @if(phone.errors?.['maxlength']) { Numer nie może przekroczyć 30 znaków }
+        </div>
+      }
+    </div>
+
+
+    <div class="field">
+      @let city = form.controls.city;
       <label for="city">Miasto</label>
       <input
-        class="app-input"
+        class='input'
+        id='city'
         type="text"
-        id="city"
-        formControlName="city"
-        placeholder='Miasto'
-      />
-      @let city = form.controls.city;
-
-      @if(city.touched && city.invalid) {
+        [formControl]='city'
+        placeholder='Warszawa'
+      >
+      @if(city.touched && city.invalid){
         <div class="error-message">
-          @if(city.hasError('required')) {
-            Miasto jest wymagane
-          }
-          @if(city.hasError('maxlength')) {
-            Miasto nie może być dłuższe niż 100 znaków
-          }
+          @if(city.errors?.['required']) { Miasto jest wymagane }
+          @if(city.errors?.['maxlength']) { Miasto nie może przekraczac 100 znaków }
         </div>
       }
     </div>
-    <div class="part">
+
+    <div class="field">
+      @let country = form.controls.country;
       <label for="country">Państwo</label>
       <input
-        class="app-input"
+        class='input'
+        id='country'
         type="text"
-        id="country"
-        formControlName="country"
-        placeholder='Państwo'
-      />
-      @let country = form.controls.country;
-
+        [formControl]='country'
+        placeholder='Polska'
+      >
       @if(country.touched && country.invalid) {
         <div class="error-message">
-          @if(country.hasError('required')) {
-            Państwo jest wymagane
-          }
-          @if(country.hasError('maxlength')) {
-            Państwo nie może być dłuższe niż 100 znaków
-          }
+          @if(country.errors?.['required']) { Państwo jest wymagane }
+          @if(country.errors?.['maxlength']) { Państwo nie może przekraczać 100 słów }
         </div>
       }
     </div>
-    <div class="part">
+
+    <div class="field">
+      @let postalCode = form.controls.postalCode;
       <label for="postalCode">Kod pocztowy</label>
       <input
-        class="app-input"
+        class='input'
+        id='postalCode'
         type="text"
-        id="postalCode"
-        formControlName="postalCode"
-        placeholder='Kod pocztowy'
-      />
-      @let postalCode = form.controls.postalCode;
-
+        [formControl]='postalCode'
+        placeholder='01-000'
+      >
       @if(postalCode.touched && postalCode.invalid) {
         <div class="error-message">
-          @if(postalCode.hasError('required')) {
-            Kod pocztowy jest wymagany
-          }
-          @if(postalCode.hasError('maxlength')) {
-            Kod pocztowy nie może być dłuższy niż 20 znaków
-          }
+          @if(postalCode.errors?.['required']) { Kod pocztowy jest wymagany }
+          @if(postalCode.errors?.['maxlength']) { Kod pocztowy nie może przekroczyć 15 znaków }
         </div>
       }
     </div>
-    <div class="part">
+
+    <div class="field">
+      @let street = form.controls.street;
       <label for="street">Ulica</label>
       <input
-        class="app-input"
+        class='input'
+        id='street'
         type="text"
-        id="street"
-        formControlName="street"
-        placeholder='Ulica'
-      />
-      @let street = form.controls.street;
-
+        [formControl]='street'
+        placeholder='ul. Przykładowa 10/2'
+      >
       @if(street.touched && street.invalid) {
         <div class="error-message">
-          @if(street.hasError('required')) {
-            Ulica jest wymagana
-          }
-          @if(street.hasError('maxlength')) {
-            Ulica nie może być dłuższa niż 100 znaków
-          }
+          @if(street.errors?.['required']) { Ulica jest wymagana }
+          @if(street.errors?.['maxlength']) { Ulica nie może przekroczyć 100 znaków }
         </div>
       }
     </div>
-
   </div>
 
-  <h5 class="section-title">Profil</h5>
+  <h5 class="form section-title">Profil</h5>
+  <div class="form-grid">
 
-  <div class="row">
-
-    <div class="part">
-      <label for="bio">Opis Firmy</label>
-      <textarea
-        class="app-input"
-        id="bio"
-        formControlName="bio"
-        placeholder='Opis firmy'
-        >
-      </textarea>
+    <div class="field full-width">
       @let bio = form.controls.bio;
-
-      @if(bio.touched && bio.invalid) {
+      <label for="bio">Biografia</label>
+      <textarea
+        class='input'
+        id='bio'
+        rows='4'
+        [formControl]='bio'
+        placeholder='Napisz krótko, czym zajmuje się Twoja firma i jakich systemów dotyczą zlecenia...'
+      ></textarea>
+      <small class="char-counter">{{ bio.value?.length ?? 0 }} / 1000</small>
+      @if(bio.touched && bio.invalid){
         <div class="error-message">
-          @if(bio.hasError('maxlength')) {
-            Opis firmy nie może być dłuższy niż 1000 znaków
-          }
+          @if(bio.errors?.['maxlength']) { Biografia nie może przekroczyć 1000 znaków }
         </div>
       }
     </div>
-    <div class="part">
-      <label for="websiteUrl">Strona internetowa</label>
-      <input
-        class="app-input"
-        type="text"
-        id="websiteUrl"
-        formControlName="websiteUrl"
-        placeholder='https://www.example.com'
-      />
-      @let websiteUrl = form.controls.websiteUrl;
 
+    <div class="field full-width">
+      @let websiteUrl = form.controls.websiteUrl;
+      <label for="wUrl">Strona Internetowa</label>
+      <input
+        class='input'
+        id='wUrl'
+        type="text"
+        [formControl]='websiteUrl'
+        placeholder='https://www.twojastrona.com/'
+      >
       @if(websiteUrl.touched && websiteUrl.invalid) {
         <div class="error-message">
-          @if(websiteUrl.hasError('maxlength')) {
-            Strona internetowa nie może być dłuższa niż 2048 znaków
-          }
-          @if(websiteUrl.hasError('pattern')) {
-            Niepoprawny format strony internetowej
-          }
+          @if(websiteUrl.errors?.['maxlength']) { Link nie może przekorczyć 256 znaków }
+          @if(websiteUrl.errors?.['pattern']) { Link musi mieć prawidłowy schemat }
         </div>
       }
     </div>
-
   </div>
 
-  <button type="submit" class="app-button">
-    Zarejestruj
-  </button>
-</form>
+</ui-form-container>

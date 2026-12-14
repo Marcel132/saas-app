@@ -25,6 +25,7 @@
     />
   } @else {
     <app-company-form
+    [requestState]="request()"
       (register)="onRegisterCompany($event)"
     />
   }
