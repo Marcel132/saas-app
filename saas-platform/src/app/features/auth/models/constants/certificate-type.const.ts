@@ -1,4 +1,4 @@
-export const CertificatesType = {
+export const CertificateType = {
   None: 'None',
   ComptiaPentestPlus: 'CompTIA PenTest+',
   Ecppt: 'eLearnSecurity Certified Professional Penetration Tester (eCPPT)',
@@ -13,6 +13,5 @@ export const CertificatesType = {
   Osee: 'Offensive Security Exploitation Expert (OSEE)',
 } as const;
 
-export type CertificatesType = typeof CertificatesType[keyof typeof CertificatesType];
-
-// export const certificatesTypeValues = Object.values(CertificatesType) as CertificatesType[];
+export type CertificateType =
+  typeof CertificateType[keyof typeof CertificateType];

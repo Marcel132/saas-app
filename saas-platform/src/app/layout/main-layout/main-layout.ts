@@ -3,7 +3,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
 
-import { RoleTypeValues } from '../../features/auth/models/enums/role-type.const';
+import { RoleTypeValues } from '../../features/auth/models/constants/role-type.const';
 import { AuthStore } from '../../features/auth/store/auth.store';
 import { LayoutStore } from '../../core/stores/layout.store';
 import { map } from 'rxjs';
@@ -42,7 +42,7 @@ export class MainLayout {
 
     return user.role === this.roleType.Company
       ? user.name
-      : user.nickName
+      : user.nickname
   })
 
   protected readonly baseRoute = computed(() => {
