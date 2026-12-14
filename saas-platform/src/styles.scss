@@ -203,6 +203,7 @@ body {
 a {
   text-decoration: none;
   cursor: pointer;
+  color: var(--color-text-sec);
 
   &.link {
     color: var(--color-text-sec);
@@ -414,8 +415,20 @@ h6 { font-size: var(--font-size-sm); }  // 0.75rem (12px)
     grid-template-columns: 1fr;
   }
 
+  textarea.input {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+    font-family: inherit;
+  }
+
   .full-width {
     grid-column: 1 / -1;
+  }
+  .char-counter {
+    align-self: flex-end;
+    font-size: 0.75rem;
+    color: var(--color-text-sec);
   }
 }
 
