@@ -42,10 +42,12 @@ export class RegisterPage {
   }
 
   onRegisterPentester(dto: RegisterPentesterRequest): void {
-    this.authStore.registerPentester(dto);
+    this.authStore.registerPentester(dto)
+      .subscribe();
   }
   onRegisterCompany(dto: RegisterCompanyRequest): void {
-    this.authStore.registerCompany(dto);
+    this.authStore.registerCompany(dto)
+      .subscribe();
   }
 
 }
