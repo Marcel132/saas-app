@@ -28,6 +28,7 @@
 // }
 :root {
   // font-size
+  /// 0.5rem
   --font-size-xs: 0.5rem;
   --font-size-sm: 0.75rem;
   --font-size-md: 0.875rem;
@@ -53,6 +54,13 @@
     Inter, system-ui, sans-serif;
 }
 :root[data-theme='light'] {
+  --topbar-bg: #070b14;
+  --topbar-text: #f8fafc;
+  --topbar-border: #ffffff1f;
+  --topbar-hover-bg: #ffffff1a;
+  --topbar-cta-bg: #2563eb;
+  --topbar-cta-text: #ffffff;
+
   --color-background: #f5f7fa;
   --color-surface: #ffffff;
   --color-surface-secondary: #f1f5f9;
@@ -78,7 +86,45 @@
   --color-button-delete-text: #dc2626;
 
   --color-border-primary: #3f4239;
+}
 
+:root[data-theme='dark'] {
+  --topbar-bg: #05080f;
+  --topbar-text: #efefef;
+  --topbar-border: #38bdf82e;
+  --topbar-hover-bg: #ffffff14;
+  --topbar-cta-bg: #3b82f6;
+  --topbar-cta-text: #ffffff;
+
+  --color-background: #121212;
+  --color-surface: #1e1e1e;
+  --color-surface-secondary: #252525;
+  --color-surface-tertiary: #333333;
+  --color-surface-hover: #252525;
+
+  --color-text: #efefef;
+  --color-text-sec: #b3b3b3;
+
+  --color-primary: #3b82f6;
+
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+
+  --color-button-add-bg: #3b82f6;
+  --color-button-add-text: #efefef;
+
+  --color-button-edit-bg: #1e3a5f;
+  --color-button-edit-text: #93c5fd;
+
+  --color-button-delete-bg: #451a1a;
+  --color-button-delete-text: #f87171;
+
+  --color-border-primary: #edeede;
+}
+
+/// -- default colors for UX messages / http response etc
+:root[data-theme='light']{
   --cancelled-bg: #fee2e2;
   --cancelled-txt: #b91c1c;
 
@@ -118,33 +164,7 @@
   --warning-bg: #fef3c7;
   --warning-txt: #d97706;
 }
-:root[data-theme='dark'] {
-  --color-background: #121212;
-  --color-surface: #1e1e1e;
-  --color-surface-secondary: #252525;
-  --color-surface-tertiary: #333333;
-  --color-surface-hover: #252525;
-
-  --color-text: #efefef;
-  --color-text-sec: #b3b3b3;
-
-  --color-primary: #3b82f6;
-
-  --color-success: #22c55e;
-  --color-error: #ef4444;
-  --color-warning: #f59e0b;
-
-  --color-button-add-bg: #3b82f6;
-  --color-button-add-text: #efefef;
-
-  --color-button-edit-bg: #1e3a5f;
-  --color-button-edit-text: #93c5fd;
-
-  --color-button-delete-bg: #451a1a;
-  --color-button-delete-text: #f87171;
-
-  --color-border-primary: #edeede;
-
+:root[data-theme='dark']{
   --cancelled-bg: #3f1d1d;
   --cancelled-txt: #fca5a5;
 
@@ -184,6 +204,7 @@
   --warning-bg: #3b2f12;
   --warning-txt: #fbbf24;
 }
+
 
 *, *::before, *::after {
   box-sizing: border-box;

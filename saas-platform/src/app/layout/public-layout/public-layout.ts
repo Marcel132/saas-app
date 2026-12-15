@@ -11,7 +11,7 @@ import { map } from 'rxjs';
   imports: [
     RouterOutlet,
     RouterLink,
-    RouterLinkActive
+    // RouterLinkActive
   ],
   templateUrl: './public-layout.html',
   styleUrl: './public-layout.scss',
