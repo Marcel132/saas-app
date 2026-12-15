@@ -1,67 +1,22 @@
-@if(isMobile()) {
-  <button class="mobile-menu-btn" (click)="toggleSidebar()">
-    <img src="/icons/menu.svg" alt="Menu">
-  </button>
-}
+<header class="topbar">
+  <div class="topbar-inner">
+    <a [routerLink]="['/']" class="logo">
+      <img src="/logo/logo_s.png" alt="Pentrax | Pentester Marketplace Logo" />
+      <span class="brand-name">Pentrax</span>
+    </a>
 
-@if(isMobile() && !isSidebarCollapsed()) {
-  <div class="backdrop" (click)="toggleSidebar()"></div>
-}
-
-<div class="wrapper" [class.collapsed]="isSidebarCollapsed()">
-
-  <nav class="side-bar">
-
-    @for(item of navList; track item.route){
-
-      <a class="nav-link"
-        [routerLink]='["", item.route]'
-        routerLinkActive='active'
-        (click)="onNavClickOnMobile()"
-      >
-        {{item.label}}
+    <nav class="user-menu">
+      <a [routerLink]="['/auth/login']" class="btn-login">
+        <img src="/icons/account.svg" alt="" aria-hidden="true" />
+        <span>Zaloguj się</span>
       </a>
-    }
-
-  </nav>
-
-  <div class="content">
-
-    <nav class="top-bar">
-      @if(!isMobile()){
-      <button class="button" (click)="toggleSidebar()">
-        <img src="/icons/menu.svg" alt="Menu">
-      </button>
-      }
-      @if(!isMobile()) {
-        <div class="search">
-          <input type="text" placeholder="Szukaj...">
-          <img src="/icons/magnify.svg" alt="Search">
-        </div>
-      }
-      @else {
-        <div></div>
-      }
-
-      <div class="user-menu">
-        <img src="/icons/account.svg" alt="Account">
-        <span>
-          <a [routerLink]='["auth/login"]' class='link'>Zaloguj Się</a>
-          /
-          <a [routerLink]='["auth/register"]'  class='link'>Załóż Konto</a>
-        </span>
-      </div>
-
+      <a [routerLink]="['/auth/register']" class="btn-register">
+        Załóż konto
+      </a>
     </nav>
-
-    <main class="page-content">
-      <router-outlet></router-outlet>
-    </main>
-
-    <footer class="footer">
-      footer
-    </footer>
-
   </div>
+</header>
 
-</div>
+<main class="content">
+  <router-outlet />
+</main>
