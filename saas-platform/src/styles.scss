@@ -281,6 +281,25 @@ a {
     background-color: var(--color-button-delete-bg);
     color: var(--color-button-delete-text);
   }
+
+  &.ghost-light {
+    background-color: transparent;
+    color: var(--topbar-text);
+    border-radius: var(--border-radius-m);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--topbar-hover-bg);
+      opacity: 1;
+    }
+
+    img {
+      width: 20px;
+      height: 20px;
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+  }
 }
 
 .btn-fixed {
