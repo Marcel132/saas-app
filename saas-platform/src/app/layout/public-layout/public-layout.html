@@ -1,4 +1,24 @@
-<header class="topbar">
+<ui-topbar>
+
+  <ng-container tobar-nav>
+    <a [routerLink]="['/offers']" class="nav-link">Zlecenia</a>
+    <a [routerLink]="['/how-it-works']" class="nav-link">Jak to działa</a>
+  </ng-container>
+
+  <ng-container topbar-actions>
+    <a [routerLink]="['/auth/login']" class='btn ghost-light'>
+      <img src="/icons/account.svg" alt="Konto">
+      <span>Zaloguj się</span>
+    </a>
+    <a [routerLink]="['/auth/register']" class='btn add'>
+      Załóż konto
+    </a>
+  </ng-container>
+
+</ui-topbar>
+<!-- <header class="topbar">
+
+
   <div class="topbar-inner">
     <a [routerLink]="['/']" class="logo">
       <img src="/logo/logo_s.png" alt="Pentrax | Pentester Marketplace Logo" />
@@ -15,7 +35,7 @@
       </a>
     </nav>
   </div>
-</header>
+</header> -->
 
 <main class="content">
   <router-outlet />
