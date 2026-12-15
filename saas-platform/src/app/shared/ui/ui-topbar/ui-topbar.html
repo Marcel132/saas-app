@@ -1,0 +1,16 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a [routerLink]="['/']" class="logo">
+      <img src="/logo/logo.jpeg" alt="Pentrax | Pentester Marketplace Logo" />
+      <span class="brand-name">Pentrax</span>
+    </a>
+
+    <nav class="topbar-nav">
+      <ng-content select="[topbar-nav]" />
+    </nav>
+
+    <div class="topbar-actions">
+      <ng-content select="[topbar-actions]" />
+    </div>
+  </div>
+</header>
