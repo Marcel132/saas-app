@@ -5,14 +5,15 @@ import { LayoutStore } from '../../core/stores/layout.store';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { map } from 'rxjs';
+import { UiTopbar } from '../../shared/ui/ui-topbar/ui-topbar';
 
 @Component({
   selector: 'app-public-layout',
   imports: [
     RouterOutlet,
     RouterLink,
-    // RouterLinkActive
-  ],
+    UiTopbar
+],
   templateUrl: './public-layout.html',
   styleUrl: './public-layout.scss',
 })

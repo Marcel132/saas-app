@@ -1,6 +1,6 @@
 :host {
   display: grid;
-  grid-template-rows: 50px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   min-height: 100dvh;
   width: 100%;
 }
@@ -93,5 +93,5 @@
   background-color: var(--color-surface-tertiary);
   margin: 0;
   padding: 0;
-  
+
 }
