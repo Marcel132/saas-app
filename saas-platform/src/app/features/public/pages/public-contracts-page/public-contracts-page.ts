@@ -1,11 +1,42 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, OnInit } from '@angular/core';
+import { PublicStore } from '../../store/public.store';
+import { UiContractCard } from '../../../../shared/ui/ui-contract-card/ui-contract-card';
+import { Badge } from '../../../../shared/ui/badge/badge';
+import { Message } from '../../../../shared/ui/message/message';
 
 @Component({
   selector: 'app-public-contracts-page',
-  imports: [],
+  imports: [
+    UiContractCard,
+    Badge,
+    Message
+],
   templateUrl:
     './public-contracts-page.html',
   styleUrl:
     './public-contracts-page.scss',
 })
-export class PublicContractsPage {}
+export class PublicContractsPage implements OnInit{
+  private readonly store = inject(PublicStore);
+
+  readonly contracts = this.store.contracts;
+  readonly requestState = this.store.requestState;
+
+  readonly pages = computed(() => {
+    const totalPages = this.store.pagedResponse()?.totalPages ?? 0
+
+    return Array.from(
+      { length: totalPages },
+      (_, i) => i + 1
+    )
+  })
+  readonly currentPage = computed(
+    () => this.store.pagedResponse()?.page ?? 1
+  );
+
+  ngOnInit(): void {
+    if(this.store.contracts().length == 0){
+      this.store.loadPublicContracts().subscribe()
+    }
+  }
+}

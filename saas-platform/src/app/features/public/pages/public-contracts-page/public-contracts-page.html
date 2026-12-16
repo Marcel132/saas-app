@@ -1,1 +1,16 @@
-<p>public-contracts-page works!</p>
+<div class="wrapper">
+  @for(c of contracts(); track c.contractId){
+    <ui-contract-card
+      [contract]="c"
+    >
+      <ng-content select="[card-badge]">
+        <ui-badge
+          [variant]="'open'"
+          [text]="c.contractStatus"
+        ></ui-badge>
+      </ng-content>
+    </ui-contract-card>
+  }
+
+  <ui-message [request]="requestState()"></ui-message>
+</div>
