@@ -1,6 +1,7 @@
 using backend.Application.Abstractions.Pagination;
-using backend.Application.Abstractions.Pagination.Enum;
 using backend.Application.Features.Contracts.Dto;
+using backend.Application.Features.Contracts.Enums;
+using backend.Application.Features.Contracts.Queries;
 using backend.Domain.Entities;
 using backend.Domain.Entities.Enum;
 using backend.Domain.Interfaces.Repositories;
@@ -26,7 +27,7 @@ public class ContractQueryRepository : IContractQueryRepository
       );
 
     query = ApplySearch(query, queryParams.Search);
-    
+
 
     var totalItems = await query.CountAsync(ct);
 
@@ -67,7 +68,7 @@ public class ContractQueryRepository : IContractQueryRepository
         MaxBudget = x.Contract.MaxBudget,
         MaxRequests = x.Contract.MaxRequests,
         UpdatedAt = x.Contract.UpdatedAt,
-        AuthorName = x.User.CompanyProfile != null 
+        AuthorName = x.User.CompanyProfile != null
           ? x.User.CompanyProfile.Name
           : null
       })
@@ -83,43 +84,58 @@ public class ContractQueryRepository : IContractQueryRepository
     };
   }
 
-  public async Task<PagedResponse<OpenContractDto>> GetOpenContractsAsync(Guid userId, BaseQueryParams queryParams, CancellationToken ct)
+  public async Task<PagedResponse<OpenContractDto>> GetOpenContractsAsync( Guid userId, OpenContractQueryParams queryParams, CancellationToken ct)
   {
+    var today = DateOnly.FromDateTime(DateTime.UtcNow);
+
     var query = _context.Contracts
-      .AsNoTracking()
-      .Where(c =>
-        c.Status == ContractStatus.Open &&
-        c.RecruitmentDeadline > DateOnly.FromDateTime(DateTime.UtcNow)
-      );
+        .AsNoTracking()
+        .Where(c =>
+            c.Status == ContractStatus.Open &&
+            c.RecruitmentDeadline > today
+        );
 
     query = ApplySearch(query, queryParams.Search);
 
     var totalItems = await query.CountAsync(ct);
 
+    query = queryParams.OrderBy switch
+    {
+      ContractOrderBy.PriceAsc => query
+          .OrderBy(c => c.PricePerRequest * c.MaxRequests)
+          .ThenByDescending(c => c.Id),
+
+      ContractOrderBy.PriceDesc => query
+          .OrderByDescending(c => c.PricePerRequest * c.MaxRequests)
+          .ThenByDescending(c => c.Id),
+
+      _ => query
+          .OrderByDescending(c => c.CreatedAt)
+          .ThenByDescending(c => c.Id)
+    };
+
     var contracts = await query
-     .OrderByDescending(c => c.CreatedAt)
-     .Skip((queryParams.Page - 1) * queryParams.PageSize)
-     .Take(queryParams.PageSize)
-     .Select(c => new OpenContractDto
-     {
-       ContractId = c.Id,
-       Title = c.Title,
-       Description = c.Description,
-       ContractStatus = c.Status,
-       CreatedAt = c.CreatedAt,
-       Deadline = c.RecruitmentDeadline,
-       PricePerRequest = c.PricePerRequest,
-       MaxBudget = c.MaxBudget,
-       MaxRequests = c.MaxRequests,
-       UpdatedAt = c.UpdatedAt,
-       HasApplied = _context.ContractApplications
-         .Any(ca =>
-           ca.ContractId == c.Id &&
-           ca.UserId == userId &&
-           ca.Status == ContractApplicationStatus.Pending
-         )
-     })
-     .ToListAsync(ct);
+        .Skip((queryParams.Page - 1) * queryParams.PageSize)
+        .Take(queryParams.PageSize)
+        .Select(c => new OpenContractDto
+        {
+          ContractId = c.Id,
+          Title = c.Title,
+          Description = c.Description,
+          ContractStatus = c.Status,
+          CreatedAt = c.CreatedAt,
+          Deadline = c.RecruitmentDeadline,
+          PricePerRequest = c.PricePerRequest,
+          MaxBudget = c.MaxBudget,
+          MaxRequests = c.MaxRequests,
+          UpdatedAt = c.UpdatedAt,
+          HasApplied = _context.ContractApplications.Any(ca =>
+              ca.ContractId == c.Id &&
+              ca.UserId == userId &&
+              ca.Status == ContractApplicationStatus.Pending
+            )
+        })
+        .ToListAsync(ct);
 
     return new PagedResponse<OpenContractDto>
     {
@@ -131,7 +147,7 @@ public class ContractQueryRepository : IContractQueryRepository
     };
   }
 
-  public async Task<PagedResponse<CompanyContractDto>> GetCompanyContractsAsync(Guid userId, BaseQueryParams queryParams, CancellationToken ct)
+  public async Task<PagedResponse<CompanyContractDto>> GetCompanyContractsAsync(Guid userId, CompanyContractQueryParams queryParams, CancellationToken ct)
   {
     var query = _context.Contracts
       .AsNoTracking()

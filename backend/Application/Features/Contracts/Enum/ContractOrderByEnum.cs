@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace backend.Application.Abstractions.Pagination.Enum;
+namespace backend.Application.Features.Contracts.Enums;
 
 [JsonConverter(typeof(JsonStringEnumConverter))]
 public enum ContractOrderBy

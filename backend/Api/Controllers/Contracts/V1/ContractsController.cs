@@ -4,11 +4,11 @@ using backend.Application.Features.Contracts.Dto;
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Contracts.Commands;
 using backend.Application.Features.Contracts.Queries;
-using backend.Application.Abstractions.Pagination;
 using backend.Application.Security;
 using backend.Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using backend.Application.Abstractions.Pagination;
 
 namespace backend.Api.Controllers.Contracts.V1;
 
@@ -52,7 +52,7 @@ public class ContractsController(IDispatcher dispatcher) : BaseApiController(dis
 
   [HasPermission(Permissions.Contracts.Read)]
   [HttpGet]
-  public async Task<IActionResult> GetOpenContracts([FromQuery] BaseQueryParams queryParams, CancellationToken ct)
+  public async Task<IActionResult> GetOpenContracts([FromQuery] OpenContractQueryParams queryParams, CancellationToken ct)
   {
     var query = new GetOpenContractsQuery(
       UserId: CurrentUserId,
@@ -69,7 +69,7 @@ public class ContractsController(IDispatcher dispatcher) : BaseApiController(dis
 
   [HasPermission(Permissions.ContractsSelf.Read)]
   [HttpGet("company")]
-  public async Task<IActionResult> GetCompanyContracts([FromQuery] BaseQueryParams queryParams, CancellationToken ct)
+  public async Task<IActionResult> GetCompanyContracts([FromQuery] CompanyContractQueryParams queryParams, CancellationToken ct)
   {
     var query = new GetCompanyContractsQuery(
       UserId: CurrentUserId, 
