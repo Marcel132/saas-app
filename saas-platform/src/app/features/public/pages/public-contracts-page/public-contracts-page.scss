@@ -137,7 +137,18 @@
     }
   }
 }
+.empty-state {
+  display: block;
+  text-align: center;
+  width: min(100% - 2rem, 500px);
+  margin: var(--space-xl) auto;
+}
 
+button.empty-state {
+  border: 1px solid #fca5a5;
+  font-weight: 500;
+  width: fit-content;
+}
 @media (max-width: 768px) {
   .page-info {
     gap: 0.4rem;

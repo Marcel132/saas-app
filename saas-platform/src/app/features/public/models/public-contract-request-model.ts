@@ -1,7 +1,13 @@
 import { PagedRequestModel } from "../../../core/models/paged-request-model";
 import { DEFAULT_PAGINATIONS } from "../../../shared/constants/pagination.constants";
 
-export type ContractSortOption = 'priceAsc' | 'priceDesc' | 'newest';
+export const ContractSortOption = {
+  Newest: 'newest',
+  PriceAsc: 'priceAsc',
+  PriceDesc: 'priceDesc'
+ } as const;
+
+export type ContractSortOption = typeof ContractSortOption[keyof typeof ContractSortOption];
 
 export interface PublicContractRequestParamsModel extends PagedRequestModel {
   sortBy: ContractSortOption

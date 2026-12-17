@@ -5,6 +5,7 @@ using backend.Application.Features.Contracts.Queries;
 using backend.Domain.Entities;
 using backend.Domain.Entities.Enum;
 using backend.Domain.Interfaces.Repositories;
+using backend.Infrastructure.Persistence.Extensions;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Infrastructure.Persistence.Repositories;
@@ -26,7 +27,7 @@ public class ContractQueryRepository : IContractQueryRepository
         c.RecruitmentDeadline > DateOnly.FromDateTime(DateTime.UtcNow)
       );
 
-    query = ApplySearch(query, queryParams.Search);
+    query = ContractQueryExtensions.ApplySearch(query, queryParams.Search);
 
 
     var totalItems = await query.CountAsync(ct);
@@ -95,7 +96,7 @@ public class ContractQueryRepository : IContractQueryRepository
             c.RecruitmentDeadline > today
         );
 
-    query = ApplySearch(query, queryParams.Search);
+    query = ContractQueryExtensions.ApplySearch(query, queryParams.Search);
 
     var totalItems = await query.CountAsync(ct);
 
@@ -153,7 +154,7 @@ public class ContractQueryRepository : IContractQueryRepository
       .AsNoTracking()
       .Where(c => c.AuthorId == userId);
 
-    query = ApplySearch(query, queryParams.Search);
+    query = ContractQueryExtensions.ApplySearch(query, queryParams.Search);
 
     var totalItems = await query.CountAsync(ct);
 
@@ -264,27 +265,5 @@ public class ContractQueryRepository : IContractQueryRepository
         AppliedAt = x.ca.AppliedAt,
       })
       .ToListAsync(ct);
-  }
-
-  private static string EscapedLike(string search)
-  {
-    return search
-      .Replace(@"\", @"\\")
-      .Replace("%", @"\%")
-      .Replace("_", @"\_");
-  }
-
-  private static IQueryable<Contract> ApplySearch(
-    IQueryable<Contract> query,
-    string? search)
-  {
-    if (string.IsNullOrWhiteSpace(search))
-      return query;
-
-    var escaped = EscapedLike(search);
-
-    return query.Where(c =>
-        EF.Functions.ILike(c.Title, $"%{escaped}%") ||
-        EF.Functions.ILike(c.Description, $"%{escaped}%"));
   }
 }

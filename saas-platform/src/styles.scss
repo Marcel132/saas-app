@@ -90,6 +90,9 @@
   --color-button-delete-bg: #fee2e2;
   --color-button-delete-text: #dc2626;
 
+  --color-button-try-again-bg: #FFFFFF;
+  --color-button-try-again-text: #B91C1C;
+
   --color-border-primary: #3f4239;
 }
 
@@ -124,6 +127,9 @@
 
   --color-button-delete-bg: #451a1a;
   --color-button-delete-text: #f87171;
+
+  --color-button-try-again-bg: #ef44442e;
+  --color-button-try-again-text: #FCA5A5;
 
   --color-border-primary: #edeede;
 }
@@ -288,6 +294,11 @@ a {
   &.delete {
     background-color: var(--color-button-delete-bg);
     color: var(--color-button-delete-text);
+  }
+
+  &.try-again {
+    background-color: var(--color-button-try-again-bg);
+    color: var(--color-button-try-again-text);
   }
 
   &.ghost-light {

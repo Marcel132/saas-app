@@ -23,7 +23,8 @@
     Znaleziono ofert: {{ res.totalItems }}
     }
 
-    <div class="sort">
+    @if(contracts().length > 0){
+    <div class="sort" *transloco="let t, prefix: 'contracts'">
       <label for="sort">Sortuj:</label>
       <select
         name="sort"
@@ -31,11 +32,16 @@
         [(ngModel)]='sortBy'
         (ngModelChange)="onSearch()"
       >
-        <option value="newest">Najnowsze</option>
-        <option value="priceAsc">Cena od najniższej</option>
-        <option value="priceDesc">Cena od najwyżej</option>
+        @for(value of sortOptions; track value) {
+          <option [value]="value">{{ t("sort." + value) }}</option>
+        }
       </select>
     </div>
+    }
+  </div>
+
+  <div class="empty-state">
+    <ui-message [request]="requestState()" />
   </div>
 
   @for(c of contracts(); track c.contractId){
@@ -56,11 +62,17 @@
     </a>
   </ui-contract-card>
   }@empty {
-    <p class="empty-state">Brak otwartych ofert spełniających kryteria.</p>
+    @if(requestState().state != 'error'){
+      <div class="empty-state">Brak otwartych ofert spełniających kryteria.</div>
+    }
+
+    @if(requestState().state == 'error'){
+    <button
+      class="empty-state btn try-again"
+      (click)="loadOfferByPage(currentPage())"
+    >Spróbuj ponownie</button>
+    }
   }
-
-
-  <ui-message [request]="requestState()" />
 
   @if(pages().length > 1){
   <div class="page-info">

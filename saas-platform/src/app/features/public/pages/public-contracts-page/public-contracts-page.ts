@@ -9,6 +9,7 @@ import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ContractSortOption, INITIAL_PUBLIC_CONTRACT_REQUEST, PublicContractRequestParamsModel } from '../../models/public-contract-request-model';
 import { DEFAULT_PAGINATIONS } from '../../../../shared/constants/pagination.constants';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-public-contracts-page',
@@ -17,7 +18,8 @@ import { DEFAULT_PAGINATIONS } from '../../../../shared/constants/pagination.con
     UiBadge,
     UiMessage,
     RouterLink,
-    FormsModule
+    FormsModule,
+    TranslocoDirective
 ],
   templateUrl:
     './public-contracts-page.html',
@@ -30,6 +32,8 @@ export class PublicContractsPage implements OnInit{
   readonly contracts = this.store.contracts;
   readonly pagesResponse = this.store.pagedResponse;
   readonly requestState = this.store.requestState;
+
+  readonly sortOptions = Object.values(ContractSortOption);
 
   readonly pages = computed(() => {
     const totalPages = this.store.pagedResponse()?.totalPages ?? 0
