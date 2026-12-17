@@ -1,0 +1,43 @@
+<article class="card-column contract-card">
+
+  <header class="contract-topbar">
+
+    <div class="contract-title-group">
+      <h3>{{ contract().title }}</h3>
+      <span class='status-badge' [attr.data-status]='contract().contractStatus'>
+        {{ contract().contractStatus }}
+      </span>
+    </div>
+
+    <div class="offer-header-extra">
+      <ng-content select="[card-badge]" />
+    </div>
+
+  </header>
+
+  <p class="contract-description"> {{ contract().description }} </p>
+
+  <dl class="offer-metrics">
+    <div>
+      <dt>Stawka / request</dt>
+      <dd class="mono">{{ contract().pricePerRequest | currency:'PLN':'symbol':'1.0-0' }}</dd>
+    </div>
+    <div>
+      <dt>Maks. budżet</dt>
+      <dd class="mono">{{ contract().maxBudget | currency:'PLN':'symbol':'1.0-0' }}</dd>
+    </div>
+    <div>
+      <dt>Limit requestów</dt>
+      <dd class="mono">{{ contract().maxRequests }}</dd>
+    </div>
+    <div>
+      <dt>Termin (Deadline)</dt>
+      <dd class="mono">{{ contract().deadline | date:'dd.MM.yyyy' }}</dd>
+    </div>
+  </dl>
+
+  <footer class="offer-actions">
+    <ng-content select="[card-actions]" />
+  </footer>
+  
+</article>
