@@ -7,12 +7,13 @@ import { CurrencyPipe } from '../../pipes/currency-pipe';
   selector: 'ui-contract-card',
   imports: [
     CurrencyPipe,
-    DatePipe
-  ],
+    DatePipe,
+],
   templateUrl:
     './ui-contract-card.html',
   styleUrl: './ui-contract-card.scss',
 })
 export class UiContractCard {
   readonly contract = input.required<BaseContractDto>();
+  readonly author = input<string | null>();
 }

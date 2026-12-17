@@ -32,7 +32,11 @@ public class ContractQueryRepository : IContractQueryRepository
       .OrderByDescending(c => c.CreatedAt)
       .Skip((queryParams.Page - 1) * queryParams.PageSize)
       .Take(queryParams.PageSize)
-      .Select(c => new PublicContractDto
+      .Join(
+        _context.Users,
+        c => c.AuthorId,
+        u => u.Id,
+        (c, u) => new PublicContractDto
       {
         ContractId = c.Id,
         Title = c.Title,
@@ -43,7 +47,10 @@ public class ContractQueryRepository : IContractQueryRepository
         PricePerRequest = c.PricePerRequest,
         MaxBudget = c.MaxBudget,
         MaxRequests = c.MaxRequests,
-        UpdatedAt = c.UpdatedAt
+        UpdatedAt = c.UpdatedAt,
+        AuthorName = u.CompanyProfile != null 
+          ? u.CompanyProfile.Name
+          : null
       })
       .ToListAsync(ct);
 

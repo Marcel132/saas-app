@@ -7,7 +7,10 @@
   </div>
 
   @for(c of contracts(); track c.contractId){
-    <ui-contract-card [contract]="c">
+    <ui-contract-card
+    [contract]="c"
+    [author]="c.authorName"
+    >
       <ui-badge
         card-badge
         [variant]="STATUS_VARIANTS[c.contractStatus]"

@@ -11,11 +11,13 @@
 
     <div class="contract-info">
 
+      @if(author()){
       <div class="offer-author">
 
-        <!-- ADD AUTHOR --> •
+        {{ author() }} •
 
       </div>
+      }
 
       <div class="offer-created-at">
         Dodano: {{ contract().createdAt | date: 'dd.MM.yyyy'}}

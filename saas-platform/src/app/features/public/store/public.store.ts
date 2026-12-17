@@ -51,7 +51,7 @@ export class PublicStore {
           this.clearRequestState();
         }),
         catchError((err) => {
-          this._requestState.set('error', err?.error?.message ?? "Błąd pobierania kontrakót");
+          this._requestState.set('error', err?.error?.message ?? "Błąd pobierania kontraków");
           return throwError(() => err);
         })
       )
