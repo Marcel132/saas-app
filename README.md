@@ -34,7 +34,6 @@ A full-stack SaaS marketplace platform connecting companies with penetration tes
 - Contract lifecycle management (publishing security audit offers, reviewing and accepting pentester applications)
 - Pentester assignment workflow, scope/request definition, and report tracking
 
-
 ## UI Preview
 
 <details>
