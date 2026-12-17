@@ -1,14 +1,19 @@
 <div class="wrapper">
   @for(c of contracts(); track c.contractId){
-    <ui-contract-card
-      [contract]="c"
-    >
-      <ng-content select="[card-badge]">
-        <ui-badge
-          [variant]="'open'"
-          [text]="c.contractStatus"
-        ></ui-badge>
-      </ng-content>
+    <ui-contract-card [contract]="c">
+      <ui-badge
+        card-badge
+        [variant]="STATUS_VARIANTS[c.contractStatus]"
+        [text]="c.contractStatus"
+      ></ui-badge>
+      <a
+        card-actions
+        [routerLink]="['/auth/login']" class="link"
+      >
+        <button class="btn edit">
+          Zaloguj się, aby móc aplikować
+        </button>
+      </a>
     </ui-contract-card>
   }
 
