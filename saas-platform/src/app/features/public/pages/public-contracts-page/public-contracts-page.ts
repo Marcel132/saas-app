@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { PublicStore } from '../../store/public.store';
 import { UiContractCard } from '../../../../shared/ui/ui-contract-card/ui-contract-card';
 import { UiBadge } from '../../../../shared/ui/ui-badge/ui-badge';
@@ -6,6 +6,9 @@ import { UiMessage } from '../../../../shared/ui/ui-message/ui-message';
 import { ContractStatus } from '../../../../shared/models/contract-status';
 import { BadgeVariant } from '../../../../shared/models/badge-variant';
 import { RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { ContractSortOption, INITIAL_PUBLIC_CONTRACT_REQUEST, PublicContractRequestParamsModel } from '../../models/public-contract-request-model';
+import { DEFAULT_PAGINATIONS } from '../../../../shared/constants/pagination.constants';
 
 @Component({
   selector: 'app-public-contracts-page',
@@ -13,7 +16,8 @@ import { RouterLink } from '@angular/router';
     UiContractCard,
     UiBadge,
     UiMessage,
-    RouterLink
+    RouterLink,
+    FormsModule
 ],
   templateUrl:
     './public-contracts-page.html',
@@ -39,14 +43,30 @@ export class PublicContractsPage implements OnInit{
     () => this.store.pagedResponse()?.page ?? 1
   );
 
+  readonly searchQuery = signal('');
+  readonly sortBy = signal<ContractSortOption>(INITIAL_PUBLIC_CONTRACT_REQUEST.sortBy)
+
+  readonly params = computed<PublicContractRequestParamsModel>(() => ({
+    page: this.currentPage(),
+    pageSize: INITIAL_PUBLIC_CONTRACT_REQUEST.pageSize,
+    search: this.searchQuery().trim() || null,
+    sortBy: this.sortBy(),
+  }));
+
+  onSearch(){
+    this.store.loadPublicContracts(this.params(), true)
+      .subscribe()
+  }
+
   ngOnInit(): void {
     if(this.store.contracts().length == 0){
-      this.store.loadPublicContracts().subscribe()
+      this.store.loadPublicContracts(this.params())
+        .subscribe()
     }
   }
 
   loadOfferByPage(pageNumber: number) {
-    this.store.loadPublicContracts(true, pageNumber)
+    this.store.loadPublicContracts(this.params(), true)
       .subscribe()
   }
 

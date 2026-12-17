@@ -1,39 +1,74 @@
 <div class="wrapper">
 
-  <div class="page-filter">
+  <div class="page-filter card">
 
-    Znaleziono: {{ pagesResponse()?.totalItems }} pasujące oferty
+    <div class="search">
+      <input
+        type="search"
+        name="search"
+        id="search"
+        placeholder='Szukaj po tytule, specjalizacji...'
+        [(ngModel)]="searchQuery"
+        (keydown.enter)="onSearch()"
+      >
+      <button (click)="onSearch()">
+        <img src="icons/magnify.svg" alt="search">
+      </button>
+    </div>
 
   </div>
 
-  @for(c of contracts(); track c.contractId){
-    <ui-contract-card
-    [contract]="c"
-    [author]="c.authorName"
-    >
-      <ui-badge
-        card-badge
-        [variant]="STATUS_VARIANTS[c.contractStatus]"
-        [text]="c.contractStatus"
-      ></ui-badge>
-      <a
-        card-actions
-        [routerLink]="['/auth/login']" class="link"
+  <div class="page-sorter">
+    @if (pagesResponse(); as res) {
+    Znaleziono ofert: {{ res.totalItems }}
+    }
+
+    <div class="sort">
+      <label for="sort">Sortuj:</label>
+      <select
+        name="sort"
+        id="sort"
+        [(ngModel)]='sortBy'
+        (ngModelChange)="onSearch()"
       >
-        <button class="btn edit">
-          Zaloguj się, aby móc aplikować
-        </button>
-      </a>
-    </ui-contract-card>
+        <option value="newest">Najnowsze</option>
+        <option value="priceAsc">Cena od najniższej</option>
+        <option value="priceDesc">Cena od najwyżej</option>
+      </select>
+    </div>
+  </div>
+
+  @for(c of contracts(); track c.contractId){
+  <ui-contract-card
+  [contract]="c"
+  [author]="c.authorName"
+  >
+    <ui-badge
+      card-badge
+      [variant]="STATUS_VARIANTS[c.contractStatus]"
+      [text]="c.contractStatus"
+    />
+    <a
+      card-actions
+      [routerLink]="['/auth/login']" class="btn edit"
+    >
+      Zaloguj się, aby móc aplikować
+    </a>
+  </ui-contract-card>
+  }@empty {
+    <p class="empty-state">Brak otwartych ofert spełniających kryteria.</p>
   }
 
-  <ui-message [request]="requestState()"></ui-message>
 
+  <ui-message [request]="requestState()" />
+
+  @if(pages().length > 1){
   <div class="page-info">
     <span>Strona</span>
 
     @for(page of pages(); track page){
       <button
+        type='button'
         [class.active]="page === currentPage()"
         (click)="loadOfferByPage(page)"
       >
@@ -41,5 +76,6 @@
       </button>
     }
   </div>
+  }
 
 </div>

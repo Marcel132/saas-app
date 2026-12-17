@@ -8,7 +8,7 @@ public static class QueryParamsValidator
 {
   private const int MaxPageSize = 50;
   private const int MaxSearchLength = 100;
-  public static Result Validate(QueryParams queryParams, Guid? userId)
+  public static Result Validate(BaseQueryParams queryParams, Guid? userId)
   {
     
     if(userId is not null && userId == Guid.Empty)

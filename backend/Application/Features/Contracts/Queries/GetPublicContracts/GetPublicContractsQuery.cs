@@ -5,5 +5,5 @@ using backend.Application.Abstractions.Pagination;
 namespace backend.Application.Features.Contracts.Queries;
 
 public sealed record GetPublicContractsQuery(
-  QueryParams QueryParams
+  PublicContractQueryParams QueryParams
 ) : IQuery<PagedResponse<PublicContractDto>>;

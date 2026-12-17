@@ -4,7 +4,7 @@ import { PagedRequestModel } from "../models/paged-request-model";
 const INITIAL_STATE_PAGED_REQUEST: PagedRequestModel = {
   page: 1,
   pageSize: 20,
-  search: null
+  search: null,
 }
 
 export function createRequestPagedState() {

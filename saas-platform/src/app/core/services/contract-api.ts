@@ -12,6 +12,7 @@ import { PublicContractDto } from '../../features/main/models/response/public-co
 import { PentesterContractDto } from '../../features/main/models/response/open-contract-dto';
 import { CompanyContractDto } from '../../features/main/models/response/company-contract-dto';
 import { ContractDetailsDto } from '../../features/main/models/contracts/contract-details-dto';
+import { PublicContractRequestParamsModel } from '../../features/public/models/public-contract-request-model';
 
 @Injectable({
   providedIn: 'root',
@@ -19,22 +20,8 @@ import { ContractDetailsDto } from '../../features/main/models/contracts/contrac
 export class ContractApi {
   private readonly http = inject(HttpClient);
 
-  private addParamsToQuery(paramsRequest: PagedRequestModel) : HttpParams{
-    let params = new HttpParams()
-      .set('page', paramsRequest.page)
-      .set('pageSize', paramsRequest.pageSize);
-
-    const search = paramsRequest.search?.trim();
-
-    if(search){
-      params = params.set('search', search);
-    }
-
-    return params;
-  }
-
-  getPublicContracts(paramsReq: PagedRequestModel) {
-    let params = this.addParamsToQuery(paramsReq);
+  getPublicContracts(paramsReq: PublicContractRequestParamsModel) {
+    let params = this.addParamsToPublicContractQuery(paramsReq);
 
     return this.http.get<ApiResponseModel<PagedResponseModel<PublicContractDto>>>(
       ApiEndpoints.contracts.public,
@@ -42,7 +29,7 @@ export class ContractApi {
     )
   }
   getPentesterContracts(paramsReq: PagedRequestModel) {
-    let params = this.addParamsToQuery(paramsReq);
+    let params = this.addDefaultParamsToQuery(paramsReq);
 
     return this.http.get<ApiResponseModel<PagedResponseModel<PentesterContractDto>>>(
       ApiEndpoints.contracts.open,
@@ -50,7 +37,7 @@ export class ContractApi {
     )
   }
   getCompanyContracts(paramsReq: PagedRequestModel) {
-    let params = this.addParamsToQuery(paramsReq);
+    let params = this.addDefaultParamsToQuery(paramsReq);
 
     return this.http.get<ApiResponseModel<PagedResponseModel<CompanyContractDto>>>(
       ApiEndpoints.contracts.company,
@@ -92,5 +79,36 @@ export class ContractApi {
     return this.http.get<ApiResponseModel<CompanyApplicationsDto[]>>(
       ApiEndpoints.contracts.applications(contractId),
     )
+  }
+
+
+
+  private addDefaultParamsToQuery(paramsRequest: PagedRequestModel) : HttpParams{
+    let params = new HttpParams()
+      .set('page', paramsRequest.page)
+      .set('pageSize', paramsRequest.pageSize)
+
+    const search = paramsRequest.search?.trim();
+
+    if(search){
+      params = params.set('search', search);
+    }
+
+    return params;
+  }
+
+  private addParamsToPublicContractQuery(paramsReq: PublicContractRequestParamsModel) : HttpParams{
+    let params = new HttpParams()
+      .set('page', paramsReq.page)
+      .set('pageSize', paramsReq.pageSize)
+      .set('orderBy', paramsReq.sortBy)
+
+    const search = paramsReq.search?.trim();
+
+    if(search){
+      params = params.set('search', search)
+    }
+
+    return params
   }
 }

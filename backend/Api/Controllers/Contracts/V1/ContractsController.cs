@@ -18,7 +18,7 @@ public class ContractsController(IDispatcher dispatcher) : BaseApiController(dis
 {
   [AllowAnonymous]
   [HttpGet("public")]
-  public async Task<IActionResult> GetPublicContracts([FromQuery] QueryParams queryParams, CancellationToken ct)
+  public async Task<IActionResult> GetPublicContracts([FromQuery] PublicContractQueryParams queryParams, CancellationToken ct)
   {
     var query = new GetPublicContractsQuery(
       QueryParams: queryParams
@@ -52,7 +52,7 @@ public class ContractsController(IDispatcher dispatcher) : BaseApiController(dis
 
   [HasPermission(Permissions.Contracts.Read)]
   [HttpGet]
-  public async Task<IActionResult> GetOpenContracts([FromQuery] QueryParams queryParams, CancellationToken ct)
+  public async Task<IActionResult> GetOpenContracts([FromQuery] BaseQueryParams queryParams, CancellationToken ct)
   {
     var query = new GetOpenContractsQuery(
       UserId: CurrentUserId,
@@ -69,7 +69,7 @@ public class ContractsController(IDispatcher dispatcher) : BaseApiController(dis
 
   [HasPermission(Permissions.ContractsSelf.Read)]
   [HttpGet("company")]
-  public async Task<IActionResult> GetCompanyContracts([FromQuery] QueryParams queryParams, CancellationToken ct)
+  public async Task<IActionResult> GetCompanyContracts([FromQuery] BaseQueryParams queryParams, CancellationToken ct)
   {
     var query = new GetCompanyContractsQuery(
       UserId: CurrentUserId, 

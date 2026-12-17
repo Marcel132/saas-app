@@ -6,5 +6,5 @@ namespace backend.Application.Features.Contracts.Queries;
 
 public sealed record GetCompanyContractsQuery(
   Guid UserId,
-  QueryParams QueryParams
+  BaseQueryParams QueryParams
 ) : IQuery<PagedResponse<CompanyContractDto>>;
