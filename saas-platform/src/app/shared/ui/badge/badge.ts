@@ -9,8 +9,8 @@ import { BadgeVariant } from '../../models/badge-variant';
 })
 export class Badge {
   variant = input.required<BadgeVariant>();
-  isClickable = input<boolean>(false);
   text = input.required<string>();
+  isClickable = input<boolean>(false);
 
   readonly badgeClasses = computed(() => {
     return `${this.isClickable() ? 'badge-click' : 'badge'} ${this.variant()}`

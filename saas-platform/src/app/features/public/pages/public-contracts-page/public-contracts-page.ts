@@ -3,13 +3,18 @@ import { PublicStore } from '../../store/public.store';
 import { UiContractCard } from '../../../../shared/ui/ui-contract-card/ui-contract-card';
 import { Badge } from '../../../../shared/ui/badge/badge';
 import { Message } from '../../../../shared/ui/message/message';
+import { ContractStatus } from '../../../../shared/models/contract-status';
+import { BadgeVariant } from '../../../../shared/models/badge-variant';
+import { PublicContractDto } from '../../../main/models/response/public-contract-dto';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-public-contracts-page',
   imports: [
     UiContractCard,
     Badge,
-    Message
+    Message,
+    RouterLink
 ],
   templateUrl:
     './public-contracts-page.html',
@@ -39,4 +44,12 @@ export class PublicContractsPage implements OnInit{
       this.store.loadPublicContracts().subscribe()
     }
   }
+
+
+  STATUS_VARIANTS: Record<ContractStatus, BadgeVariant> = {
+    Open: 'open',
+    InProgress: 'in-progress',
+    Cancelled: 'cancelled',
+    Completed: 'completed'
+  };
 }
