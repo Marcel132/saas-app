@@ -1,31 +1,40 @@
 .contract-card {
-  max-width: calc(100dvw - 20%);
+  width: min(100% - 2rem, 1100px);
   margin: var(--space-lg) auto;
-  padding: 0 var(--space-xl);
+  padding: 0 clamp(var(--space-md), 4vw, var(--space-xl));
+  box-sizing: border-box;
 }
 
 .contract-topbar {
-  padding: var(--space-md) 0;
+  padding: var(--space-md) 0 var(--space-sm);
 }
 
 .contract-title-group {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: start;
+
+  h1, h2, h3 {
+    margin: 0;
+    overflow-wrap: break-word;
+  }
 }
 
 .contract-description {
   white-space: pre-line;
-  line-height: 1.4;
+  line-height: 1.5;
+  overflow-wrap: break-word;
 
   strong {
     display: block;
+    margin-bottom: var(--space-xs);
   }
 }
 
 .offer-metrics {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--space-md);
 
   dt {
@@ -40,11 +49,25 @@
 .offer-actions {
   display: flex;
   flex-direction: column;
-  align-items: end;
-  padding: var(--space-md) var(--space-sm);
+  align-items: stretch;
+  gap: var(--space-sm);
+  padding: var(--space-md) 0;
 }
 
 .offer-actions:empty,
 .offer-header-extra:empty {
   display: none;
+}
+
+@media (min-width: 640px) {
+  .contract-title-group {
+    align-items: center;
+  }
+
+  .offer-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    padding: var(--space-md) var(--space-sm);
+  }
 }
