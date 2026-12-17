@@ -1,4 +1,11 @@
 <div class="wrapper">
+
+  <div class="page-filter">
+
+    Znaleziono: {{ contracts().length }} pasujące oferty
+
+  </div>
+
   @for(c of contracts(); track c.contractId){
     <ui-contract-card [contract]="c">
       <ui-badge
