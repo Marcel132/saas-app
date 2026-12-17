@@ -45,6 +45,11 @@ export class PublicContractsPage implements OnInit{
     }
   }
 
+  loadOfferByPage(pageNumber: number) {
+    this.store.loadPublicContracts(true, pageNumber)
+      .subscribe()
+  }
+
 
   STATUS_VARIANTS: Record<ContractStatus, BadgeVariant> = {
     Open: 'open',
