@@ -25,6 +25,7 @@ export class PublicContractsPage implements OnInit{
   private readonly store = inject(PublicStore);
 
   readonly contracts = this.store.contracts;
+  readonly pagesResponse = this.store.pagedResponse;
   readonly requestState = this.store.requestState;
 
   readonly pages = computed(() => {
