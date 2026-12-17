@@ -21,6 +21,14 @@
   }
 }
 
+.contract-info {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-xs);
+  font-size: var(--font-size-md);
+  color: var(--color-text-sec);
+}
+
 .contract-description {
   white-space: pre-line;
   line-height: 1.5;
