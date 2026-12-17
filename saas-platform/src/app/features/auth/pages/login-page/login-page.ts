@@ -4,7 +4,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { AuthStore } from '../../store/auth.store';
 import { LoginRequest } from '../../models/login-request';
 import { MatIcon } from "@angular/material/icon";
-import { FormContainer } from '../../../../shared/ui/form-container/form-container';
+import { UiFormContainer } from '../../../../shared/ui/ui-form-container/ui-form-container';
 
 @Component({
   selector: 'app-login-page',
@@ -12,7 +12,7 @@ import { FormContainer } from '../../../../shared/ui/form-container/form-contain
     ReactiveFormsModule,
     RouterLink,
     MatIcon,
-    FormContainer
+    UiFormContainer
   ],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',

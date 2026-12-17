@@ -1,18 +1,18 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DatePipe } from '@angular/common';
-import { Badge } from "../../../../../shared/ui/badge/badge";
+import { UiBadge } from "../../../../../shared/ui/ui-badge/ui-badge";
 import { ApplicationStatus } from '../../../../../shared/models/application-status';
 import { BadgeVariant } from '../../../../../shared/models/badge-variant';
-import { Message } from '../../../../../shared/ui/message/message';
+import { UiMessage } from '../../../../../shared/ui/ui-message/ui-message';
 import { CompanyApplicationStore } from '../../../store/company-application.store';
 
 @Component({
   selector: 'app-application-page',
   imports: [
     DatePipe,
-    Badge,
-    Message
+    UiBadge,
+    UiMessage
   ],
   templateUrl:
     './application-page.html',

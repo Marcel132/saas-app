@@ -3,13 +3,13 @@ import { CompanyStore } from '../../../../../store/company.store';
 import { ActivatedRoute } from '@angular/router';
 import { RequestCard } from '../../components/request-card/request-card';
 import { CreateRequestDto } from '../../models/create-request-dto';
-import { Message } from '../../../../../../../shared/ui/message/message';
+import { UiMessage } from '../../../../../../../shared/ui/ui-message/ui-message';
 
 @Component({
   selector: 'app-add-request-page',
   imports: [
     RequestCard,
-    Message
+    UiMessage
 ],
   templateUrl:
     './add-request-page.html',

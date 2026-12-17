@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { CompanyStore } from '../../../../../store/company.store';
 import { ContractCard } from '../../components/contract-card/contract-card';
 import { Router, RouterLink } from '@angular/router';
-import { Badge } from "../../../../../../../shared/ui/badge/badge";
+import { UiBadge } from "../../../../../../../shared/ui/ui-badge/ui-badge";
 import { ContractStatus } from '../../../../../../../shared/models/contract-status';
 
 @Component({
@@ -10,7 +10,7 @@ import { ContractStatus } from '../../../../../../../shared/models/contract-stat
   imports: [
     ContractCard,
     RouterLink,
-    Badge
+    UiBadge
   ],
   templateUrl: './contracts-page.html',
   styleUrl: './contracts-page.scss',

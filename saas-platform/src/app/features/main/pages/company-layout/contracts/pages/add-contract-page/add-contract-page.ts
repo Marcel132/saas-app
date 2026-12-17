@@ -2,15 +2,15 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CompanyStore } from '../../../../../store/company.store';
 import { AddContractDto } from '../../models/add-contract-dto';
-import { Message } from '../../../../../../../shared/ui/message/message';
-import { InfoTooltip } from "../../../../../../../shared/ui/info-tooltip/info-tooltip";
+import { UiMessage } from '../../../../../../../shared/ui/ui-message/ui-message';
+import { UiInfoTooltip } from "../../../../../../../shared/ui/ui-info-tooltip/ui-info-tooltip";
 
 @Component({
   selector: 'app-add-contract-page',
   imports: [
     ReactiveFormsModule,
-    Message,
-    InfoTooltip
+    UiMessage,
+    UiInfoTooltip
 ],
   templateUrl: './add-contract-page.html',
   styleUrl: './add-contract-page.scss',

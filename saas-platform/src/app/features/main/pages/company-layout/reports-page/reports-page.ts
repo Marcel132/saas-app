@@ -1,13 +1,13 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CompanyStore } from '../../../store/company.store';
-import { Badge } from '../../../../../shared/ui/badge/badge';
+import { UiBadge } from '../../../../../shared/ui/ui-badge/ui-badge';
 import { DatePipe } from '@angular/common';
 import { ReportRequestDto } from '../../../models/report-request-dto';
 
 @Component({
   selector: 'app-reports-page',
   imports: [
-    Badge,
+    UiBadge,
     DatePipe
   ],
   templateUrl: './reports-page.html',

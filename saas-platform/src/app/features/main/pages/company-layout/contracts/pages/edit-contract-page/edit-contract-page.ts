@@ -2,17 +2,17 @@ import { Component, effect, inject} from '@angular/core';
 import { CompanyStore } from '../../../../../store/company.store';
 import { ActivatedRoute } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { Message } from "../../../../../../../shared/ui/message/message";
+import { UiMessage } from "../../../../../../../shared/ui/ui-message/ui-message";
 import { DatePipe } from '@angular/common';
-import { InfoTooltip } from '../../../../../../../shared/ui/info-tooltip/info-tooltip';
+import { UiInfoTooltip } from '../../../../../../../shared/ui/ui-info-tooltip/ui-info-tooltip';
 
 @Component({
   selector: 'app-edit-contract-page',
   imports: [
     ReactiveFormsModule,
-    Message,
+    UiMessage,
     DatePipe,
-    InfoTooltip
+    UiInfoTooltip
   ],
   templateUrl: './edit-contract-page.html',
   styleUrl: './edit-contract-page.scss',

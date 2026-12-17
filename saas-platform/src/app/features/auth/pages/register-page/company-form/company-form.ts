@@ -3,7 +3,7 @@ import { RegisterCompanyRequest } from '../../../models/register-company-request
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AsYouType } from 'libphonenumber-js';
 import { MatIcon } from "@angular/material/icon";
-import { FormContainer } from '../../../../../shared/ui/form-container/form-container';
+import { UiFormContainer } from '../../../../../shared/ui/ui-form-container/ui-form-container';
 import { Router } from '@angular/router';
 import { RequestState } from '../../../../../core/utils/request-state';
 
@@ -12,7 +12,7 @@ import { RequestState } from '../../../../../core/utils/request-state';
   imports: [
     ReactiveFormsModule,
     MatIcon,
-    FormContainer
+    UiFormContainer
 ],
   templateUrl: './company-form.html',
   styleUrl: './company-form.scss',
@@ -116,7 +116,7 @@ export class CompanyForm {
 
     input.value = this.formatter.input(input.value);
   }
-  
+
   onSubmit(): void {
     if(this.form.invalid){
       this.form.markAllAsTouched();

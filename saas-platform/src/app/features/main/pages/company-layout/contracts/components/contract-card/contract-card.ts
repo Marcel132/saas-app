@@ -2,7 +2,7 @@ import { Component, computed, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CurrencyPipe } from '../../../../../../../shared/pipes/currency-pipe';
 import { DatePipe } from '@angular/common';
-import { Badge } from "../../../../../../../shared/ui/badge/badge";
+import { UiBadge } from "../../../../../../../shared/ui/ui-badge/ui-badge";
 import { BadgeVariant } from '../../../../../../../shared/models/badge-variant';
 import { ContractStatus } from '../../../../../../../shared/models/contract-status';
 import { CompanyContractDto } from '../../../../../models/response/company-contract-dto';
@@ -13,7 +13,7 @@ import { CompanyContractDto } from '../../../../../models/response/company-contr
     RouterLink,
     CurrencyPipe,
     DatePipe,
-    Badge,
+    UiBadge,
   ],
   templateUrl: './contract-card.html',
   styleUrl: './contract-card.scss',

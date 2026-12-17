@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { CurrencyPipe } from '../../pipes/currency-pipe';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from "@angular/router";
-import { Badge } from "../../ui/badge/badge";
+import { UiBadge } from "../../ui/ui-badge/ui-badge";
 
 @Component({
   selector: 'app-application-card',
@@ -10,7 +10,7 @@ import { Badge } from "../../ui/badge/badge";
     CurrencyPipe,
     DatePipe,
     RouterLink,
-    Badge
+    UiBadge
 ],
   templateUrl: './application-card.html',
   styleUrl: './application-card.scss',
