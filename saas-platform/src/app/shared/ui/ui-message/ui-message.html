@@ -1,0 +1,5 @@
+@if (request().state !== 'idle' && request().message) {
+  <div [class]="messageClasses()">
+    <span>{{ request().message }}</span>
+  </div>
+}

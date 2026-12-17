@@ -1,0 +1,35 @@
+<form [formGroup]="form()" (ngSubmit)="onSubmit()" class="card-column form-wrapper">
+  <header class="form-header">
+    <h2>{{ title() }}</h2>
+    @if (subtitle()) {
+      <p class="subtitle">{{ subtitle() }}</p>
+    }
+  </header>
+
+  <div class="form-fields">
+    <ng-content />
+  </div>
+
+  <ui-message [request]="requestState()" />
+
+  <footer class="form-actions">
+    @if (showCancelLabel()) {
+      <button
+        type="button"
+        class="btn-fixed delete"
+        [disabled]="requestState().state === 'loading'"
+        (click)="cancelled.emit()"
+      >
+        {{ cancelLabel() }}
+      </button>
+    }
+
+    <button
+      type="submit"
+      class="btn-fixed add"
+      [disabled]="requestState().state === 'loading'"
+    >
+      {{ requestState().state === 'loading' ? 'Czekaj...' : submitLabel() }}
+    </button>
+  </footer>
+</form>
