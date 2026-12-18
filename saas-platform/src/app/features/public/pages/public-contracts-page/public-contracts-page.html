@@ -24,19 +24,13 @@
     }
 
     @if(contracts().length > 0){
-    <div class="sort" *transloco="let t, prefix: 'contracts'">
-      <label for="sort">Sortuj:</label>
-      <select
-        name="sort"
-        id="sort"
-        [(ngModel)]='sortBy'
-        (ngModelChange)="onSearch()"
-      >
-        @for(value of sortOptions; track value) {
-          <option [value]="value">{{ t("sort." + value) }}</option>
-        }
-      </select>
-    </div>
+      <ui-sorting-list
+        [options]="sortOptions"
+        [value]="sortBy()"
+        setId="sort"
+        langPrefix="contracts.sort."
+        (valueChange)="onSortChange($event)"
+      />
     }
   </div>
 

@@ -8,8 +8,7 @@ import { BadgeVariant } from '../../../../shared/models/badge-variant';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ContractSortOption, INITIAL_PUBLIC_CONTRACT_REQUEST, PublicContractRequestParamsModel } from '../../models/public-contract-request-model';
-import { DEFAULT_PAGINATIONS } from '../../../../shared/constants/pagination.constants';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { UiSortingList } from '../../../../shared/ui/ui-sorting-list/ui-sorting-list';
 
 @Component({
   selector: 'app-public-contracts-page',
@@ -19,7 +18,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
     UiMessage,
     RouterLink,
     FormsModule,
-    TranslocoDirective
+    UiSortingList
 ],
   templateUrl:
     './public-contracts-page.html',
@@ -60,6 +59,11 @@ export class PublicContractsPage implements OnInit{
   onSearch(){
     this.store.loadPublicContracts(this.params(), true)
       .subscribe()
+  }
+
+  onSortChange(value: ContractSortOption): void {
+    this.sortBy.set(value);
+    this.onSearch();
   }
 
   ngOnInit(): void {

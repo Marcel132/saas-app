@@ -1,0 +1,13 @@
+<div class="sort" *transloco="let t">
+  <label for="sort">Sortuj:</label>
+  <select
+  name="sort"
+  [id]="setId()"
+  [ngModel]='value()'
+  (ngModelChange)='onChange($event)'
+  >
+  @for(opt of options(); track opt){
+    <option [value]="opt">{{ t(langPrefix() + opt) }}</option>
+  }
+  </select>
+</div>
