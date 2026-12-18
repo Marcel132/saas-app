@@ -4,94 +4,14 @@
   min-height: 100dvh;
   width: 100%;
 }
-
-.topbar {
-  background-color: var(--topbar-bg);
-  color: var(--topbar-text);
-  border-bottom: 1px solid var(--topbar-border);
-  padding: 0 var(--space-lg, 1.5rem);
-  display: flex;
-  align-items: center;
-}
-
-.topbar-inner {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  text-decoration: none;
-  color: var(--topbar-text);
-
-  img {
-    height: 40px;
-    width: auto;
-    border-radius: 6px;
-    display: block;
-  }
-
-  .brand-name {
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-  }
-}
-
-.user-menu {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-
-  .btn-login {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    text-decoration: none;
-    color: var(--topbar-text);
-    font-weight: 500;
-    padding: 0.5rem 0.85rem;
-    border-radius: var(--border-radius-m, 8px);
-    transition: background-color 0.15s ease;
-
-    &:hover,
-    &:focus-visible {
-      background-color: var(--topbar-hover-bg);
-    }
-
-    img {
-      width: 20px;
-      height: 20px;
-      display: block;
-      filter: brightness(0) invert(1);
-    }
-  }
-
-  .btn-register {
-    text-decoration: none;
-    background-color: var(--topbar-cta-bg);
-    color: var(--topbar-cta-text);
-    font-weight: 600;
-    padding: 0.5rem 1.1rem;
-    border-radius: var(--border-radius-m, 8px);
-    transition: opacity 0.15s ease;
-
-    &:hover,
-    &:focus-visible {
-      opacity: 0.9;
-    }
-  }
-}
-
 .content {
   background-color: var(--color-surface-tertiary);
   margin: 0;
   padding: 0;
+}
 
+@media (max-width: 340px) {
+  .register-button {
+    display: none;
+  }
 }

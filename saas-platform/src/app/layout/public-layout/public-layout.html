@@ -1,41 +1,23 @@
 <ui-topbar>
 
-  <ng-container tobar-nav>
-    <a [routerLink]="['/offers']" class="nav-link">Zlecenia</a>
+  <!-- <ng-container topbar-nav>
+    <a [routerLink]="['/']" class="nav-link">Zlecenia</a>
     <a [routerLink]="['/how-it-works']" class="nav-link">Jak to działa</a>
-  </ng-container>
+  </ng-container> -->
 
   <ng-container topbar-actions>
-    <a [routerLink]="['/auth/login']" class='btn ghost-light'>
+    <a [routerLink]="['/auth/login']" class='btn ghost-light login-button'>
       <img src="/icons/account.svg" alt="Konto">
       <span>Zaloguj się</span>
     </a>
-    <a [routerLink]="['/auth/register']" class='btn add'>
+    <!-- @if(!hideActionButton()){ -->
+    <a [routerLink]="['/auth/register']" class='btn add register-button'>
       Załóż konto
     </a>
+    <!-- } -->
   </ng-container>
 
 </ui-topbar>
-<!-- <header class="topbar">
-
-
-  <div class="topbar-inner">
-    <a [routerLink]="['/']" class="logo">
-      <img src="/logo/logo_s.png" alt="Pentrax | Pentester Marketplace Logo" />
-      <span class="brand-name">Pentrax</span>
-    </a>
-
-    <nav class="user-menu">
-      <a [routerLink]="['/auth/login']" class="btn-login">
-        <img src="/icons/account.svg" alt="" aria-hidden="true" />
-        <span>Zaloguj się</span>
-      </a>
-      <a [routerLink]="['/auth/register']" class="btn-register">
-        Załóż konto
-      </a>
-    </nav>
-  </div>
-</header> -->
 
 <main class="content">
   <router-outlet />
