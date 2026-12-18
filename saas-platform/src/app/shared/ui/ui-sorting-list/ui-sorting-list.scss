@@ -1,0 +1,88 @@
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-md);
+  color: var(--color-text-sec);
+
+  select {
+    font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-surface-tertiary);
+    border-radius: var(--border-radius-m);
+    padding: 0.45rem 0.75rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      border-color: var(--color-text-sec);
+    }
+
+    &:focus-visible {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent);
+    }
+  }
+}
+
+@supports (appearance: base-select) {
+  .sort select,
+  .sort select::picker(select) {
+    appearance: base-select;
+  }
+
+  .sort select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 10.5rem;
+
+    &::picker-icon {
+      color: var(--color-text-sec);
+      transition: transform 0.2s ease;
+    }
+
+    &:open::picker-icon {
+      transform: rotate(180deg);
+    }
+
+    &::picker(select) {
+      margin-top: 0.35rem;
+      padding: var(--space-xs);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-surface-tertiary);
+      border-radius: var(--border-radius-m);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25),
+                  0 4px 10px -6px rgba(0, 0, 0, 0.2);
+    }
+
+    option {
+      padding: 0.45rem 0.65rem;
+      border-radius: calc(var(--border-radius-m) - 2px);
+      font-size: var(--font-size-md);
+      color: var(--color-text);
+      background-color: transparent;
+      cursor: pointer;
+      outline: none;
+      transition: background-color 0.12s ease;
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--color-surface-hover);
+      }
+
+      &:checked {
+        background-color: var(--primary-bg);
+        color: var(--primary-txt);
+        font-weight: 500;
+      }
+
+      &::checkmark {
+        color: var(--primary-txt);
+      }
+    }
+  }
+}

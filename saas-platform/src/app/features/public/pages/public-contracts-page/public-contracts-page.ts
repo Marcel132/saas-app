@@ -34,6 +34,10 @@ export class PublicContractsPage implements OnInit{
 
   readonly sortOptions = Object.values(ContractSortOption);
 
+  readonly currentPage = signal<number>(1)
+  readonly searchQuery = signal('');
+  readonly sortBy = signal<ContractSortOption>(INITIAL_PUBLIC_CONTRACT_REQUEST.sortBy)
+
   readonly pages = computed(() => {
     const totalPages = this.store.pagedResponse()?.totalPages ?? 0
 
@@ -42,11 +46,6 @@ export class PublicContractsPage implements OnInit{
       (_, i) => i + 1
     )
   })
-
-  readonly currentPage = signal<number>(1)
-  readonly searchQuery = signal('');
-  readonly sortBy = signal<ContractSortOption>(INITIAL_PUBLIC_CONTRACT_REQUEST.sortBy)
-
   readonly params = computed<PublicContractRequestParamsModel>(() => ({
     page: this.currentPage(),
     pageSize: INITIAL_PUBLIC_CONTRACT_REQUEST.pageSize,
@@ -55,6 +54,7 @@ export class PublicContractsPage implements OnInit{
   }));
 
   onSearch(){
+    this.currentPage.set(1);
     this.store.loadPublicContracts(this.params(), true)
       .subscribe()
   }
