@@ -42,10 +42,8 @@ export class PublicContractsPage implements OnInit{
       (_, i) => i + 1
     )
   })
-  readonly currentPage = computed(
-    () => this.store.pagedResponse()?.page ?? 1
-  );
 
+  readonly currentPage = signal<number>(1)
   readonly searchQuery = signal('');
   readonly sortBy = signal<ContractSortOption>(INITIAL_PUBLIC_CONTRACT_REQUEST.sortBy)
 
@@ -70,10 +68,13 @@ export class PublicContractsPage implements OnInit{
     if(this.store.contracts().length == 0){
       this.store.loadPublicContracts(this.params())
         .subscribe()
+    } else {
+      this.currentPage.set(this.pagesResponse()?.page ?? 1);
     }
   }
 
   loadOfferByPage(pageNumber: number) {
+    this.currentPage.set(pageNumber);
     this.store.loadPublicContracts(this.params(), true)
       .subscribe()
   }
