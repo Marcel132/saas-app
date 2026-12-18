@@ -4,8 +4,10 @@ public static class AuthCookies
 {
   private const string AuthTokenName = "AuthToken";
   private const string RefreshTokenName = "RefreshToken";
+  private const string HasSessionCookieName = "HasSession";
   private const string AuthTokenPath = "/";
   private const string RefreshTokenPath = "/api/v1/auth";
+  private const string HasSessionPath = "/";
   private const int JwtTokenExpiresMinutes = 15; 
   private const int RefreshTokenExpiresDays = 7;
 
@@ -15,11 +17,11 @@ public static class AuthCookies
   private static bool IsHttps(HttpResponse res)
     => res.HttpContext.Request.IsHttps;
 
-  private static CookieOptions CreateAuthCookieOptions(bool isHttps, string path, string? domain = null, TimeSpan? lifetime = null)
+  private static CookieOptions CreateAuthCookieOptions(bool httpOnly, bool isHttps, string path, string? domain = null, TimeSpan? lifetime = null)
   {
     var options = new CookieOptions
     {
-      HttpOnly = true,
+      HttpOnly = httpOnly,
       IsEssential = true,
       Secure = isHttps,
       SameSite = SameSiteMode.Lax,
@@ -45,6 +47,7 @@ public static class AuthCookies
       key: AuthTokenName,
       value: authToken,
       options: CreateAuthCookieOptions(
+        httpOnly: true,
         isHttps: IsHttps(response),
         path: AuthTokenPath,
         domain: null,
@@ -56,8 +59,22 @@ public static class AuthCookies
       key: RefreshTokenName,
       value: refreshToken,
       options: CreateAuthCookieOptions(
+        httpOnly: true,
         isHttps: IsHttps(response),
         path: RefreshTokenPath,
+        domain: null,
+        lifetime: TimeSpan.FromDays(RefreshTokenExpiresDays)
+      )
+    );
+
+    // Cookies with HttpOnly=False to avoid empty requests to backend
+    response.Cookies.Append(
+      key: HasSessionCookieName,
+      value: "1",
+      options: CreateAuthCookieOptions(
+        httpOnly: false,
+        isHttps: IsHttps(response),
+        path: HasSessionPath,
         domain: null,
         lifetime: TimeSpan.FromDays(RefreshTokenExpiresDays)
       )
@@ -69,6 +86,7 @@ public static class AuthCookies
     response.Cookies.Delete(
       AuthTokenName,
       options: CreateAuthCookieOptions(
+        httpOnly: true,
         isHttps: IsHttps(response),
         path: AuthTokenPath
       )
@@ -76,8 +94,17 @@ public static class AuthCookies
     response.Cookies.Delete(
       RefreshTokenName,
       options: CreateAuthCookieOptions(
+        httpOnly: true,
         isHttps: IsHttps(response),
         path: RefreshTokenPath
+      )
+    );
+    response.Cookies.Delete(
+      HasSessionCookieName,
+      options: CreateAuthCookieOptions(
+        httpOnly: false,
+        isHttps: IsHttps(response),
+        path: HasSessionPath
       )
     );
   }

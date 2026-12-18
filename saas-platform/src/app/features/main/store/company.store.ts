@@ -11,7 +11,7 @@ import { ContractDetailsDto } from "../models/contracts/contract-details-dto";
 import { CreateRequestDto } from "../pages/company-layout/contracts/models/create-request-dto";
 import { ReportApi } from "../../../core/services/report-api";
 import { createRequestState } from "../../../core/utils/request-state";
-import { createRequestPagedState } from "../../../core/utils/paged-helpers";
+import { createRequestPagedState } from "../../../core/utils/paged-helper";
 import { CompanyReportDto } from "../models/company-report-dto";
 
 @Injectable()
