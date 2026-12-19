@@ -2,7 +2,7 @@ import { Component, computed, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 
-import { CurrencyPipe } from '@shared/pipes/currency-pipe';
+import { FormatCurrencyPipe } from '@shared/pipes/format-currency-pipe';
 import { BadgeVariant } from '@shared/models/badge-variant';
 import { ContractStatus } from '@shared/models/contract-status';
 import { UiBadge } from '@shared/ui';
@@ -12,7 +12,7 @@ import { CompanyContractDto } from '@features/main/pages/company-layout/models/c
   selector: 'app-contract-card',
   imports: [
     RouterLink,
-    CurrencyPipe,
+    FormatCurrencyPipe,
     DatePipe,
     UiBadge,
   ],

@@ -9,11 +9,9 @@ import { UiMessage } from '@shared/ui';
     ReactiveFormsModule,
     UiMessage
   ],
-  templateUrl:
-    './ui-form-container.html',
+  templateUrl: './ui-form-container.html',
   styleUrl: './ui-form-container.scss',
-  changeDetection:
-    ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UiFormContainer {
   readonly title = input.required<string>();

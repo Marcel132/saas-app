@@ -22,9 +22,9 @@
       <span class='description'>{{ c.description }}</span>
     }
     <div class="budget-details">
-      <span class="price">Cena za request {{ c.pricePerRequest | plnCurrency  }}</span>
+      <span class="price">Cena za request {{ c.pricePerRequest | formatCurrency  }}</span>
       <span class='price'>Ilośc requestów {{  c.maxRequests }} (szt.)</span>
-      <span class='price'><strong>Budżet {{ c.maxBudget | plnCurrency }}</strong></span>
+      <span class='price'><strong>Budżet {{ c.maxBudget | formatCurrency }}</strong></span>
     </div>
     <div class="details">
       <div class="left">

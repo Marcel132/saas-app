@@ -1,9 +1,9 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'plnCurrency',
+  name: 'formatCurrency',
 })
-export class CurrencyPipe implements PipeTransform {
+export class FormatCurrencyPipe implements PipeTransform {
   transform(value: number | null | undefined): string {
     if(value == null)
       return '';

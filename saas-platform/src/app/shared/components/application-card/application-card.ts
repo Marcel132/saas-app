@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { CurrencyPipe } from '@shared/pipes/currency-pipe';
+import { FormatCurrencyPipe } from '@shared/pipes/format-currency-pipe';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from "@angular/router";
 import { UiBadge } from "@shared/ui";
@@ -7,7 +7,7 @@ import { UiBadge } from "@shared/ui";
 @Component({
   selector: 'app-application-card',
   imports: [
-    CurrencyPipe,
+    FormatCurrencyPipe,
     DatePipe,
     RouterLink,
     UiBadge

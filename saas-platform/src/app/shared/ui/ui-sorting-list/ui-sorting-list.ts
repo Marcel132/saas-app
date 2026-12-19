@@ -10,8 +10,7 @@ import { FormsModule } from '@angular/forms';
   ],
   templateUrl: './ui-sorting-list.html',
   styleUrl: './ui-sorting-list.scss',
-  changeDetection:
-    ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiSortingList<T> {
   readonly options = input.required<T[]>();

@@ -17,8 +17,8 @@
     }
 
     <div class="budget-details">
-      <span class='price'><strong>Cena kontraktu {{maxBudget() | plnCurrency}}</strong></span>
-      <span class="price">Cena za request {{ pricePerRequest() | plnCurrency}}</span>
+      <span class='price'><strong>Cena kontraktu {{maxBudget() | formatCurrency}}</strong></span>
+      <span class="price">Cena za request {{ pricePerRequest() | formatCurrency}}</span>
       <span class='price'>Ilośc requestów {{maxRequests()}} (szt.)</span>
     </div>
     <div class="details">

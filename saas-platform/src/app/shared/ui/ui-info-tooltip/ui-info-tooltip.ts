@@ -10,8 +10,7 @@ import { MatTooltip } from '@angular/material/tooltip';
   ],
   templateUrl: './ui-info-tooltip.html',
   styleUrl: './ui-info-tooltip.scss',
-  changeDetection:
-    ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UiInfoTooltip {
   text = input.required<string>()

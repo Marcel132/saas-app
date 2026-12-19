@@ -6,8 +6,7 @@ import { BadgeVariant } from '@shared/models/badge-variant';
   imports: [],
   templateUrl: './ui-badge.html',
   styleUrl: './ui-badge.scss',
-  changeDetection:
-    ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UiBadge {
   variant = input.required<BadgeVariant>();

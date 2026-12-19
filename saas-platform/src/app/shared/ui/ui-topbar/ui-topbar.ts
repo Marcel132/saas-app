@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -8,6 +8,7 @@ import { RouterLink } from '@angular/router';
   ],
   templateUrl: './ui-topbar.html',
   styleUrl: './ui-topbar.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiTopbar {
   protected readonly isMenuOpen = signal(false);

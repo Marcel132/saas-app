@@ -6,8 +6,7 @@ import { RequestState } from '@core/utils/request-state';
   imports: [],
   templateUrl: './ui-message.html',
   styleUrl: './ui-message.scss',
-  changeDetection:
-    ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UiMessage {
   request = input.required<RequestState>();

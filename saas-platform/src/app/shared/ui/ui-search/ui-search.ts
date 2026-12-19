@@ -8,8 +8,7 @@ import { FormsModule } from '@angular/forms';
   ],
   templateUrl: './ui-search.html',
   styleUrl: './ui-search.scss',
-  changeDetection:
-    ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiSearch {
   readonly placeholder = input<string>();
