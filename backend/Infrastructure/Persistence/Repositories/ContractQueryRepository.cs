@@ -47,6 +47,9 @@ public class ContractQueryRepository : IContractQueryRepository
       ContractOrderBy.PriceDesc => joinedQuery
         .OrderByDescending(c => c.Contract.PricePerRequest * c.Contract.MaxRequests)
         .ThenByDescending(c => c.Contract.Id),
+      ContractOrderBy.Oldest => joinedQuery
+        .OrderBy(c => c.Contract.CreatedAt)
+        .ThenByDescending(c => c.Contract.Id),
 
       _ => joinedQuery
         .OrderByDescending(c => c.Contract.CreatedAt)

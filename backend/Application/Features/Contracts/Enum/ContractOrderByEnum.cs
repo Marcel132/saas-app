@@ -7,6 +7,8 @@ public enum ContractOrderBy
 {
   [JsonStringEnumMemberName("newest")]
   Newest,
+  [JsonStringEnumMemberName("oldest")]
+  Oldest,
   [JsonStringEnumMemberName("priceAsc")]
   PriceAsc,
   [JsonStringEnumMemberName("priceDesc")]

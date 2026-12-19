@@ -3,8 +3,9 @@ import { DEFAULT_PAGINATIONS } from "../../../shared/constants/pagination.consta
 
 export const ContractSortOption = {
   Newest: 'newest',
+  Oldest: 'oldest',
   PriceAsc: 'priceAsc',
-  PriceDesc: 'priceDesc'
+  PriceDesc: 'priceDesc',
  } as const;
 
 export type ContractSortOption = typeof ContractSortOption[keyof typeof ContractSortOption];
