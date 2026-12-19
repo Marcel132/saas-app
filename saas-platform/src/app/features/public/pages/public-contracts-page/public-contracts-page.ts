@@ -1,12 +1,10 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit } from '@angular/core';
 import { PublicStore } from '../../store/public.store';
 import { UiContractCard } from '../../../../shared/ui/ui-contract-card/ui-contract-card';
 import { UiBadge } from '../../../../shared/ui/ui-badge/ui-badge';
 import { UiMessage } from '../../../../shared/ui/ui-message/ui-message';
-import { ContractStatus } from '../../../../shared/models/contract-status';
-import { BadgeVariant } from '../../../../shared/models/badge-variant';
 import { RouterLink } from '@angular/router';
-import { ContractSortOption, INITIAL_PUBLIC_CONTRACT_REQUEST, PublicContractRequestParamsModel } from '../../models/public-contract-request-model';
+import { ContractSortOption } from '../../models/public-contract-request-model';
 import { UiSortingList } from '../../../../shared/ui/ui-sorting-list/ui-sorting-list';
 import { UiSearch } from '../../../../shared/ui/ui-search/ui-search';
 

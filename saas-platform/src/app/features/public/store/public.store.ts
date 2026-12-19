@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, signal } from "@angular/core";
+import { inject, Injectable, signal } from "@angular/core";
 import { ContractApi } from "../../../core/services/contract-api";
 import { PagedResponseModel } from "../../../core/models/paged-response-model";
 import { PublicContractDto } from "../../main/models/response/public-contract-dto";
