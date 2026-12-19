@@ -1,4 +1,4 @@
-import { Component, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { FormatCurrencyPipe } from '@shared/pipes/format-currency-pipe';
@@ -13,6 +13,7 @@ import { ContractStatus } from '@shared/models/contract-status';
   ],
   templateUrl: './offer-card.html',
   styleUrl: './offer-card.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class OfferCard {
   title = input.required<string>();
