@@ -1,10 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { ApiEndpoints } from '../constants/api-endpoints';
-import { ApiResponseModel } from '../models/api-response-model';
-import { PentesterReportDto } from '../../features/main/pages/pentester-layout/models/pentester-report-dto';
-import { CompanyReportDto } from '../../features/main/pages/company-layout/models/company-report-dto';
-import { CreateRequestDto } from '../../features/main/pages/company-layout/pages/contracts/models/create-request-dto';
+
+import { ApiEndpoints } from '@core/constants/api-endpoints';
+import { ApiResponseModel } from '@core/models/api-response-model';
+
+import { PentesterReportDto } from '@features/main/pages/pentester-layout/models/pentester-report-dto';
+import { CompanyReportDto } from '@features/main/pages/company-layout/models/company-report-dto';
+import { CreateRequestDto } from '@features/main/pages/company-layout/pages/contracts/models/create-request-dto';
 
 @Injectable({
   providedIn: 'root',

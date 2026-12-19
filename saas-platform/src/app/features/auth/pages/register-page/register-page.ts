@@ -1,12 +1,14 @@
 import { Component, effect, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
-import { AuthStore } from '../../store/auth.store';
 import { Router, RouterLink } from '@angular/router';
+
+import { AuthStore } from '@features/auth/store/auth.store';
+import { RegisterCompanyRequest } from '@features/auth/models/register-company-request';
+import { RegisterPentesterRequest } from '@features/auth/models/register-pentester-request';
+import { RoleType } from '@features/auth/models/constants/role-type.const';
+
 import { CompanyForm } from './company-form/company-form';
 import { PentesterForm } from './pentester-form/pentester-form';
-import { RegisterCompanyRequest } from '../../models/register-company-request';
-import { RegisterPentesterRequest } from '../../models/register-pentester-request';
-import { RoleType } from '../../models/constants/role-type.const';
 
 @Component({
   selector: 'app-register-page',

@@ -1,11 +1,13 @@
 import { Component, EventEmitter, inject, input, Output } from '@angular/core';
-import { RegisterCompanyRequest } from '../../../models/register-company-request';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AsYouType } from 'libphonenumber-js';
 import { MatIcon } from "@angular/material/icon";
-import { UiFormContainer } from '../../../../../shared/ui/ui-form-container/ui-form-container';
-import { Router } from '@angular/router';
-import { RequestState } from '../../../../../core/utils/request-state';
+
+
+import { RegisterCompanyRequest } from '@features/auth/models/register-company-request';
+import { UiFormContainer } from '@shared/ui';
+import { RequestState } from '@core/utils/request-state';
 
 @Component({
   selector: 'app-company-form',

@@ -1,10 +1,11 @@
 import { Component, effect, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AuthStore } from '../../store/auth.store';
-import { LoginRequest } from '../../models/login-request';
 import { MatIcon } from "@angular/material/icon";
-import { UiFormContainer } from '../../../../shared/ui/ui-form-container/ui-form-container';
+
+import { AuthStore } from '@features/auth/store/auth.store';
+import { LoginRequest } from '@features/auth/models/login-request';
+import { UiFormContainer } from '@shared/ui';
 
 @Component({
   selector: 'app-login-page',

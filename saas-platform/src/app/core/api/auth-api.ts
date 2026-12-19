@@ -1,11 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
-import { LoginRequest } from '../../features/auth/models/login-request';
-import { ApiEndpoints } from '../constants/api-endpoints';
-import { ApiResponseModel } from '../models/api-response-model';
-import { RegisterPentesterRequest } from '../../features/auth/models/register-pentester-request';
-import { RegisterCompanyRequest } from '../../features/auth/models/register-company-request';
+
+import { ApiEndpoints } from '@core/constants/api-endpoints';
+import { ApiResponseModel } from '@core/models/api-response-model';
+
+import { LoginRequest } from '@features/auth/models/login-request';
+import { RegisterPentesterRequest } from '@features/auth/models/register-pentester-request';
+import { RegisterCompanyRequest } from '@features/auth/models/register-company-request';
 
 @Injectable({
   providedIn: 'root',

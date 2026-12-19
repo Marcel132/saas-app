@@ -1,18 +1,19 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
-import { ApiResponseModel } from '../models/api-response-model';
-import { ApiEndpoints } from '../constants/api-endpoints';
-import { EditContractDto } from '../../features/main/pages/company-layout/pages/contracts/models/edit-contract-dto';
-import { AddContractDto } from '../../features/main/pages/company-layout/pages/contracts/models/add-contract-dto';
-import { CompanyApplicationsDto } from '../../features/main/pages/company-layout/models/company-applications-dto';
-import { PagedRequestModel } from '../models/paged-request-model';
-import { PagedResponseModel } from '../models/paged-response-model';
-import { PublicContractDto } from '../../features/public/models/public-contract-dto';
-import { PentesterContractDto } from '../../features/main/pages/pentester-layout/models/open-contract-dto';
-import { CompanyContractDto } from '../../features/main/pages/company-layout/models/company-contract-dto';
-import { ContractDetailsDto } from '../../features/main/models/contract-details-dto';
-import { PublicContractRequestParamsModel } from '../../features/public/models/public-contract-request-model';
+import { ApiResponseModel } from '@core/models/api-response-model';
+import { ApiEndpoints } from '@core/constants/api-endpoints';
+import { PagedRequestModel } from '@core/models/paged-request-model';
+import { PagedResponseModel } from '@core/models/paged-response-model';
+
+import { EditContractDto } from '@features/main/pages/company-layout/pages/contracts/models/edit-contract-dto';
+import { AddContractDto } from '@features/main/pages/company-layout/pages/contracts/models/add-contract-dto';
+import { CompanyApplicationsDto } from '@features/main/pages/company-layout/models/company-applications-dto';
+import { PublicContractDto } from '@features/public/models/public-contract-dto';
+import { PentesterContractDto } from '@features/main/pages/pentester-layout/models/open-contract-dto';
+import { CompanyContractDto } from '@features/main/pages/company-layout/models/company-contract-dto';
+import { ContractDetailsDto } from '@features/main/models/contract-details-dto';
+import { PublicContractRequestParamsModel } from '@features/public/models/public-contract-request-model';
 
 @Injectable({
   providedIn: 'root',
