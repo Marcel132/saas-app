@@ -6,9 +6,9 @@ import { UiMessage } from '../../../../shared/ui/ui-message/ui-message';
 import { ContractStatus } from '../../../../shared/models/contract-status';
 import { BadgeVariant } from '../../../../shared/models/badge-variant';
 import { RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
 import { ContractSortOption, INITIAL_PUBLIC_CONTRACT_REQUEST, PublicContractRequestParamsModel } from '../../models/public-contract-request-model';
 import { UiSortingList } from '../../../../shared/ui/ui-sorting-list/ui-sorting-list';
+import { UiSearch } from '../../../../shared/ui/ui-search/ui-search';
 
 @Component({
   selector: 'app-public-contracts-page',
@@ -17,8 +17,8 @@ import { UiSortingList } from '../../../../shared/ui/ui-sorting-list/ui-sorting-
     UiBadge,
     UiMessage,
     RouterLink,
-    FormsModule,
-    UiSortingList
+    UiSortingList,
+    UiSearch
 ],
   templateUrl:
     './public-contracts-page.html',
@@ -29,7 +29,7 @@ export class PublicContractsPage implements OnInit{
   private readonly store = inject(PublicStore);
 
   readonly contracts = this.store.contracts;
-  readonly pagesResponse = this.store.pagedResponse;
+  readonly pagedResponse = this.store.pagedResponse;
   readonly requestState = this.store.requestState;
 
   readonly sortOptions = Object.values(ContractSortOption);
@@ -39,7 +39,7 @@ export class PublicContractsPage implements OnInit{
   readonly sortBy = signal<ContractSortOption>(INITIAL_PUBLIC_CONTRACT_REQUEST.sortBy)
 
   readonly pages = computed(() => {
-    const totalPages = this.store.pagedResponse()?.totalPages ?? 0
+    const totalPages = this.pagedResponse()?.totalPages ?? 0
 
     return Array.from(
       { length: totalPages },
@@ -52,8 +52,30 @@ export class PublicContractsPage implements OnInit{
     search: this.searchQuery().trim() || null,
     sortBy: this.sortBy(),
   }));
+  protected readonly STATUS_VARIANTS: Record<ContractStatus, BadgeVariant> = {
+    Open: 'open',
+    InProgress: 'in-progress',
+    Cancelled: 'cancelled',
+    Completed: 'completed'
+  };
 
-  onSearch(){
+
+  ngOnInit(): void {
+    if(this.store.contracts().length == 0){
+      this.store.loadPublicContracts(this.params())
+      .subscribe()
+    } else {
+      this.currentPage.set(this.pagedResponse()?.page ?? 1);
+    }
+  }
+
+  loadOfferByPage(pageNumber: number) {
+    this.currentPage.set(pageNumber);
+    this.store.loadPublicContracts(this.params(), true)
+    .subscribe()
+  }
+
+  sendRequest(){
     this.currentPage.set(1);
     this.store.loadPublicContracts(this.params(), true)
       .subscribe()
@@ -61,29 +83,6 @@ export class PublicContractsPage implements OnInit{
 
   onSortChange(value: ContractSortOption): void {
     this.sortBy.set(value);
-    this.onSearch();
+    this.sendRequest()
   }
-
-  ngOnInit(): void {
-    if(this.store.contracts().length == 0){
-      this.store.loadPublicContracts(this.params())
-        .subscribe()
-    } else {
-      this.currentPage.set(this.pagesResponse()?.page ?? 1);
-    }
-  }
-
-  loadOfferByPage(pageNumber: number) {
-    this.currentPage.set(pageNumber);
-    this.store.loadPublicContracts(this.params(), true)
-      .subscribe()
-  }
-
-
-  STATUS_VARIANTS: Record<ContractStatus, BadgeVariant> = {
-    Open: 'open',
-    InProgress: 'in-progress',
-    Cancelled: 'cancelled',
-    Completed: 'completed'
-  };
 }

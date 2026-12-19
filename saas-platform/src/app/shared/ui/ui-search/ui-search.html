@@ -1,0 +1,9 @@
+<input
+  type="search"
+  [placeholder]="placeholder()"
+  [(ngModel)]='value'
+  (keydown.enter)="onSearch()"
+>
+<button (click)="onSearch()">
+  <img src="icons/magnify.svg" alt="search...">
+</button>

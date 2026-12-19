@@ -2,24 +2,16 @@
 
   <div class="page-filter card">
 
-    <div class="search">
-      <input
-        type="search"
-        name="search"
-        id="search"
-        placeholder='Szukaj po tytule, specjalizacji...'
-        [(ngModel)]="searchQuery"
-        (keydown.enter)="onSearch()"
-      >
-      <button (click)="onSearch()">
-        <img src="icons/magnify.svg" alt="search">
-      </button>
-    </div>
+    <ui-search
+      placeholder="Szukaj po tytule, specjalizacji..."
+      [(value)]="searchQuery"
+      (search)="sendRequest()"
+    />
 
   </div>
 
   <div class="page-sorter">
-    @if (pagesResponse(); as res) {
+    @if (pagedResponse(); as res) {
     Znaleziono ofert: {{ res.totalItems }}
     }
 
@@ -56,11 +48,11 @@
     </a>
   </ui-contract-card>
   }@empty {
-    @if(requestState().state != 'error'){
+    @if(requestState().state === 'success'){
       <div class="empty-state">Brak otwartych ofert spełniających kryteria.</div>
     }
 
-    @if(requestState().state == 'error'){
+    @if(requestState().state === 'error'){
     <button
       class="empty-state btn try-again"
       (click)="loadOfferByPage(currentPage())"
