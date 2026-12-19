@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 
-import { UiTopbar } from '../../shared/ui/ui-topbar/ui-topbar';
+import { UiTopbar } from '@shared/ui';
 
 @Component({
   selector: 'app-public-layout',

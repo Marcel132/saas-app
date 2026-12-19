@@ -1,10 +1,12 @@
 import { inject, Injectable, signal } from "@angular/core";
-import { ApplicationApi } from "../../../core/services/application-api";
 import { catchError, switchMap, tap, throwError } from "rxjs";
-import { ContractApi } from "../../../core/services/contract-api";
-import { APPLICATIONS_STATUS_ORDER } from "../../../core/constants/application-status-order";
-import { CompanyApplicationsDto } from "../models/company-applications-dto";
-import { createRequestState } from "../../../core/utils/request-state";
+
+import { ApplicationApi } from "@core/api/application-api";
+import { ContractApi } from "@core/api/contract-api";
+import { createRequestState } from "@core/utils/request-state";
+import { APPLICATIONS_STATUS_ORDER } from "@core/constants/application-status-order";
+
+import { CompanyApplicationsDto } from "../pages/company-layout/models/company-applications-dto";
 
 @Injectable()
 

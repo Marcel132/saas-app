@@ -2,12 +2,12 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
-
-import { RoleTypeValues } from '../../features/auth/models/constants/role-type.const';
-import { AuthStore } from '../../features/auth/store/auth.store';
-import { LayoutStore } from '../../core/stores/layout.store';
 import { map } from 'rxjs';
-import { UiTopbar } from '../../shared/ui/ui-topbar/ui-topbar';
+
+import { RoleTypeValues } from '@features/auth/models/constants/role-type.const';
+import { AuthStore } from '@features/auth/store/auth.store';
+import { LayoutStore } from '@core/stores/layout.store';
+import { UiTopbar } from '@shared/ui';
 
 @Component({
   selector: 'app-main-layout',
@@ -61,9 +61,9 @@ export class MainLayout {
     { label: 'Ustawienia', route: 'settings'}
   ];
   private readonly pentesterLabelList = [
-    { label: 'Dashboard', route: 'dashboard'},
-    { label: 'Oferty', route: 'offers'},
-    { label: 'Zlecenia', route: 'assignments'},
+    { label: 'Zlecenia', route: 'offers'},
+    { label: 'Aplikacje', route: 'applications'},
+    { label: 'Kontrakty', route: 'contracts'},
     { label: 'Raporty', route: 'reports'},
     { label: 'Profil', route: 'profile'},
     { label: 'Ustawienia', route: 'settings'}

@@ -1,18 +1,20 @@
 import { computed, inject, Injectable, signal } from "@angular/core";
 import { catchError, EMPTY, tap, throwError } from "rxjs";
 
-import { ContractApi } from "../../../core/services/contract-api";
-import { EditContractDto } from "../pages/company-layout/contracts/models/edit-contract-dto";
-import { AddContractDto } from "../pages/company-layout/contracts/models/add-contract-dto";
-import { CONTRACT_STATUS_ORDER } from "../../../core/constants/contract-status-order";
-import { PagedResponseModel } from "../../../core/models/paged-response-model";
-import { CompanyContractDto } from "../models/response/company-contract-dto";
-import { ContractDetailsDto } from "../models/contracts/contract-details-dto";
-import { CreateRequestDto } from "../pages/company-layout/contracts/models/create-request-dto";
-import { ReportApi } from "../../../core/services/report-api";
-import { createRequestState } from "../../../core/utils/request-state";
-import { createRequestPagedState } from "../../../core/utils/paged-helper";
-import { CompanyReportDto } from "../models/company-report-dto";
+import { ContractApi } from "@core/api/contract-api";
+import { CONTRACT_STATUS_ORDER } from "@core/constants/contract-status-order";
+import { PagedResponseModel } from "@core/models/paged-response-model";
+import { ReportApi } from "@core/api/report-api";
+import { createRequestState } from "@core/utils/request-state";
+import { createRequestPagedState } from "@core/utils/paged-helper";
+
+
+import { EditContractDto } from "../pages/company-layout/pages/contracts/models/edit-contract-dto";
+import { AddContractDto } from "../pages/company-layout/pages/contracts/models/add-contract-dto";
+import { CompanyContractDto } from "../pages/company-layout/models/company-contract-dto";
+import { ContractDetailsDto } from "../models/contract-details-dto";
+import { CreateRequestDto } from "../pages/company-layout/pages/contracts/models/create-request-dto";
+import { CompanyReportDto } from "../pages/company-layout/models/company-report-dto";
 
 @Injectable()
 

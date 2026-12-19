@@ -1,9 +1,11 @@
 import { inject, Injectable, signal } from "@angular/core";
-import { ContractApi } from "../../../core/services/contract-api";
-import { PagedResponseModel } from "../../../core/models/paged-response-model";
-import { PublicContractDto } from "../../main/models/response/public-contract-dto";
-import { createRequestState } from "../../../core/utils/request-state";
 import { catchError, EMPTY, tap, throwError } from "rxjs";
+
+import { ContractApi } from "@core/api/contract-api";
+import { PagedResponseModel } from "@core/models/paged-response-model";
+import { createRequestState } from "@core/utils/request-state";
+
+import { PublicContractDto } from "../models/public-contract-dto";
 import { INITIAL_PUBLIC_CONTRACT_REQUEST, PublicContractRequestParamsModel } from "../models/public-contract-request-model";
 
 @Injectable()

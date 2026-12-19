@@ -1,12 +1,9 @@
 import { Component, computed, inject, OnInit } from '@angular/core';
-import { PublicStore } from '../../store/public.store';
-import { UiContractCard } from '../../../../shared/ui/ui-contract-card/ui-contract-card';
-import { UiBadge } from '../../../../shared/ui/ui-badge/ui-badge';
-import { UiMessage } from '../../../../shared/ui/ui-message/ui-message';
 import { RouterLink } from '@angular/router';
-import { ContractSortOption } from '../../models/public-contract-request-model';
-import { UiSortingList } from '../../../../shared/ui/ui-sorting-list/ui-sorting-list';
-import { UiSearch } from '../../../../shared/ui/ui-search/ui-search';
+
+import { PublicStore } from '@features/public/store/public.store';
+import { UiBadge, UiMessage, UiSortingList, UiSearch, UiContractCard } from '@shared/ui';
+import { ContractSortOption } from '@features/public/models/public-contract-request-model';
 
 @Component({
   selector: 'app-public-contracts-page',

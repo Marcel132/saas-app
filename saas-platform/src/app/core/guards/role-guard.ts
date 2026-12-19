@@ -1,7 +1,7 @@
 import { CanActivateFn, Router } from '@angular/router';
-import { RoleType } from '../../features/auth/models/constants/role-type.const';
 import { inject } from '@angular/core';
-import { AuthStore } from '../../features/auth/store/auth.store';
+import { RoleType } from '@features/auth/models/constants/role-type.const';
+import { AuthStore } from '@features/auth/store/auth.store';
 
 export const roleGuard = (allowedRole: RoleType): CanActivateFn => {
   return () => {

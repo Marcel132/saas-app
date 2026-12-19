@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
-import { CurrencyPipe } from '../../pipes/currency-pipe';
+import { CurrencyPipe } from '@shared/pipes/currency-pipe';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from "@angular/router";
-import { UiBadge } from "../../ui/ui-badge/ui-badge";
+import { UiBadge } from "@shared/ui";
 
 @Component({
   selector: 'app-application-card',

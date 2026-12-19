@@ -1,5 +1,5 @@
 import { signal } from "@angular/core";
-import { PagedRequestModel } from "../models/paged-request-model";
+import { PagedRequestModel } from "@core/models/paged-request-model";
 
 const INITIAL_STATE_PAGED_REQUEST: PagedRequestModel = {
   page: 1,

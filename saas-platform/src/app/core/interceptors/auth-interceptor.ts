@@ -1,10 +1,11 @@
 import { HttpContext, HttpContextToken, HttpInterceptorFn } from "@angular/common/http";
 import { inject } from "@angular/core";
-import { AuthApi } from "../services/auth-api";
-import { catchError, finalize, Observable, shareReplay, switchMap, throwError } from "rxjs";
-import { ApiEndpoints } from "../constants/api-endpoints";
-import { AuthStore } from "../../features/auth/store/auth.store";
 import { Router } from "@angular/router";
+import { catchError, finalize, Observable, shareReplay, switchMap, throwError } from "rxjs";
+
+import { AuthApi } from "@core/api/auth-api";
+import { ApiEndpoints } from "@core/constants/api-endpoints";
+import { AuthStore } from "@features/auth/store/auth.store";
 
 const EXCLUDED_ENDPOINTS = [
   ApiEndpoints.auth.login,

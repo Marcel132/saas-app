@@ -1,8 +1,8 @@
 import { Component, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CurrencyPipe } from '../../pipes/currency-pipe';
-import { ContractStatus } from '../../models/contract-status';
 import { DatePipe } from '@angular/common';
+import { CurrencyPipe } from '@shared/pipes/currency-pipe';
+import { ContractStatus } from '@shared/models/contract-status';
 
 @Component({
   selector: 'app-offer-card',

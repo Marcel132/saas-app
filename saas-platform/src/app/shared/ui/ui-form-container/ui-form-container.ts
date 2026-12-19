@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { RequestState } from '../../../core/utils/request-state';
-import { UiMessage } from '../ui-message/ui-message';
+import { RequestState } from '@core/utils/request-state';
+import { UiMessage } from '@shared/ui';
 
 @Component({
   selector: 'ui-form-container',

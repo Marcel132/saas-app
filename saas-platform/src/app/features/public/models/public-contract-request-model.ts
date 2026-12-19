@@ -1,5 +1,5 @@
-import { PagedRequestModel } from "../../../core/models/paged-request-model";
-import { DEFAULT_PAGINATIONS } from "../../../shared/constants/pagination.constants";
+import { PagedRequestModel } from "@core/models/paged-request-model";
+import { DEFAULT_PAGINATIONS } from "@shared/constants/pagination.constants";
 
 export const ContractSortOption = {
   Newest: 'newest',

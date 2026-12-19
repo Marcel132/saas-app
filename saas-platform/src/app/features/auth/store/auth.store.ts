@@ -1,9 +1,9 @@
 import { inject, Injectable, signal } from "@angular/core";
 import { catchError, finalize, of, switchMap, tap, throwError } from "rxjs";
 
-import { AuthApi } from "../../../core/services/auth-api";
+import { AuthApi } from "../../../core/api/auth-api";
 import { LoginRequest } from "../models/login-request";
-import { UserApi } from "../../../core/services/user-api";
+import { UserApi } from "../../../core/api/user-api";
 import { RegisterPentesterRequest } from "../models/register-pentester-request";
 import { RegisterCompanyRequest } from "../models/register-company-request";
 import { CurrentUser } from "../models/current-user/current-user-base";

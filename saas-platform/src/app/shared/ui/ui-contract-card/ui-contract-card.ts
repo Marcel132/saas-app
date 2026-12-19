@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
-import { BaseContractDto } from '../../../features/main/models/response/base-contract-dto';
+import { BaseContractDto } from '@features/models/base-contract-dto';
 import { DatePipe } from '@angular/common';
-import { CurrencyPipe } from '../../pipes/currency-pipe';
+import { CurrencyPipe } from '@shared/pipes/currency-pipe';
 
 @Component({
   selector: 'ui-contract-card',

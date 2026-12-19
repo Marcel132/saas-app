@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { BadgeVariant } from '../../models/badge-variant';
+import { BadgeVariant } from '@shared/models/badge-variant';
 
 @Component({
   selector: 'ui-badge',

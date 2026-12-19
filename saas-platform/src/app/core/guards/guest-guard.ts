@@ -1,6 +1,6 @@
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthStore } from '../../features/auth/store/auth.store';
 import { inject } from '@angular/core';
+import { AuthStore } from '@features/auth/store/auth.store';
 
 export const guestGuard: CanActivateFn = (route, state) => {
   const authStore = inject(AuthStore);
