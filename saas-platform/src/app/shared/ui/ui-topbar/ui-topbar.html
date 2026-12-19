@@ -1,15 +1,29 @@
 <header class="topbar">
   <div class="topbar-inner">
-    <a [routerLink]="['/']" class="logo">
+    <a [routerLink]="['/']" class="logo" (click)="closeMenu()">
       <img src="/logo/logo_s.png" alt="Pentrax | Pentester Marketplace Logo" />
       <span class="brand-name">Pentrax</span>
     </a>
 
-    <nav class="topbar-nav">
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-label="Otwórz menu"
+      [attr.aria-expanded]="isMenuOpen()"
+      (click)="toggleMenu()"
+    >
+      {{ isMenuOpen() ? '✕' : '☰' }}
+    </button>
+
+    <nav
+      class="topbar-nav"
+      [class.is-open]="isMenuOpen()"
+      (click)="closeMenu()"
+    >
       <ng-content select="[topbar-nav]" />
     </nav>
 
-    <div class="topbar-actions">
+    <div class="topbar-actions" [class.is-open]="isMenuOpen()">
       <ng-content select="[topbar-actions]" />
     </div>
   </div>

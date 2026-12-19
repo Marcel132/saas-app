@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -10,5 +10,13 @@ import { RouterLink } from '@angular/router';
   styleUrl: './ui-topbar.scss',
 })
 export class UiTopbar {
+  protected readonly isMenuOpen = signal(false);
 
+  protected toggleMenu(): void {
+    this.isMenuOpen.update(open => !open);
+  }
+
+  protected closeMenu(): void {
+    this.isMenuOpen.set(false);
+  }
 }

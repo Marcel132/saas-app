@@ -1,4 +1,34 @@
-@if(isMobile()) {
+<ui-topbar>
+
+  <ng-container topbar-actions>
+
+    @for(i of navItems(); track i.label){
+    <a class="nav-link"
+      [routerLink]='[baseRoute(), i.route]'
+      routerLinkActive='active'
+      (click)="onNavClickOnMobile()"
+    >
+      {{i.label}}
+    </a>
+    }
+    <a class="nav-link"
+      routerLink="/"
+      (click)="logout()"
+    >
+      Wyloguj się
+    </a>
+
+  </ng-container>
+
+
+</ui-topbar>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>
+
+
+<!-- @if(isMobile()) {
   <button class="mobile-menu-btn" (click)="toggleSidebar()">
     <img src="/icons/menu.svg" alt="Menu">
   </button>
@@ -68,4 +98,4 @@
 
   </div>
 
-</div>
+</div> -->

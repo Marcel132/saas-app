@@ -7,14 +7,16 @@ import { RoleTypeValues } from '../../features/auth/models/constants/role-type.c
 import { AuthStore } from '../../features/auth/store/auth.store';
 import { LayoutStore } from '../../core/stores/layout.store';
 import { map } from 'rxjs';
+import { UiTopbar } from '../../shared/ui/ui-topbar/ui-topbar';
 
 @Component({
   selector: 'app-main-layout',
   imports: [
     RouterOutlet,
     RouterLink,
-    RouterLinkActive
-  ],
+    RouterLinkActive,
+    UiTopbar
+],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss',
 })

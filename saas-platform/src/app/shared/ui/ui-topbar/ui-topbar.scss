@@ -8,6 +8,7 @@
 
 .topbar {
   min-height: 56px;
+  width: 100%;
   background-color: var(--topbar-bg);
   color: var(--topbar-text);
   border-bottom: 1px solid var(--topbar-border);
@@ -26,6 +27,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem clamp(0.5rem, 2vw, var(--space-md, 1rem));
+  min-width: 0;
 }
 
 .logo {
@@ -50,40 +52,46 @@
   }
 }
 
-.topbar-nav {
-  order: 3;
-  flex-basis: 100%;
-  display: flex;
+.menu-toggle {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-sm, 0.75rem);
-  overflow-x: auto;
-  padding-top: 0.25rem;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
-  &:empty {
-    display: none;
-  }
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--topbar-border);
+  border-radius: 6px;
+  color: var(--topbar-text);
+  font-size: 1.25rem;
+  cursor: pointer;
 }
 
+.topbar-nav,
 .topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
+  display: none;
+  flex-basis: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 
   &:empty {
     display: none;
   }
 }
 
-@media (max-width: 400px) {
-  .logo .brand-name {
-    display: none;
-  }
+.topbar-nav.is-open,
+.topbar-actions.is-open {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.topbar-nav ::ng-deep a,
+.topbar-actions ::ng-deep a,
+.topbar-actions ::ng-deep button {
+  padding: 0.5rem 0.25rem;
 }
 
 @media (min-width: 768px) {
@@ -96,19 +104,30 @@
     flex-wrap: nowrap;
   }
 
+  .menu-toggle {
+    display: none;
+  }
+
   .logo {
     gap: 0.75rem;
   }
 
-  .topbar-nav {
-    order: 0;
+  .topbar-nav,
+  .topbar-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
     flex-basis: auto;
-    overflow-x: visible;
     padding-top: 0;
+    border-top: none;
+  }
+
+  .topbar-nav {
     gap: var(--space-md, 1rem);
   }
 
   .topbar-actions {
     gap: 0.75rem;
+    flex-shrink: 0;
   }
 }
