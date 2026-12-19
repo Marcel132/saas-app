@@ -31,13 +31,9 @@ export class PublicContractsPage implements OnInit{
   readonly contracts = this.store.contracts;
   readonly pagedResponse = this.store.pagedResponse;
   readonly requestState = this.store.requestState;
+  readonly params = this.store.params;
 
   readonly sortOptions = Object.values(ContractSortOption);
-
-  readonly currentPage = signal<number>(1)
-  readonly searchQuery = signal('');
-  readonly sortBy = signal<ContractSortOption>(INITIAL_PUBLIC_CONTRACT_REQUEST.sortBy)
-
   readonly pages = computed(() => {
     const totalPages = this.pagedResponse()?.totalPages ?? 0
 
@@ -46,43 +42,35 @@ export class PublicContractsPage implements OnInit{
       (_, i) => i + 1
     )
   })
-  readonly params = computed<PublicContractRequestParamsModel>(() => ({
-    page: this.currentPage(),
-    pageSize: INITIAL_PUBLIC_CONTRACT_REQUEST.pageSize,
-    search: this.searchQuery().trim() || null,
-    sortBy: this.sortBy(),
-  }));
-  protected readonly STATUS_VARIANTS: Record<ContractStatus, BadgeVariant> = {
-    Open: 'open',
-    InProgress: 'in-progress',
-    Cancelled: 'cancelled',
-    Completed: 'completed'
-  };
-
 
   ngOnInit(): void {
-    if(this.store.contracts().length == 0){
+    if(this.store.contracts().length === 0){
       this.store.loadPublicContracts(this.params())
       .subscribe()
-    } else {
-      this.currentPage.set(this.pagedResponse()?.page ?? 1);
     }
   }
 
-  loadOfferByPage(pageNumber: number) {
-    this.currentPage.set(pageNumber);
+  onSearchChange(value: string): void{
+    this.store.updateParams({ search: value });
+  }
+
+  onSearchSubmit(): void {
+    const cleaned = this.params().search?.trim() || null;
+    this.store.updateParams({ search: cleaned, page: 1})
+    this.store.loadPublicContracts(this.params(), true)
+      .subscribe();
+  }
+
+  onSortByChange(sortBy: ContractSortOption): void {
+    const cleaned = this.params().search?.trim() || null;
+    this.store.updateParams({ sortBy, search: cleaned, page: 1 })
+    this.store.loadPublicContracts(this.params(), true)
+      .subscribe();
+  }
+
+  loadOfferByPage(page: number): void {
+    this.store.updateParams({ page })
     this.store.loadPublicContracts(this.params(), true)
     .subscribe()
-  }
-
-  sendRequest(){
-    this.currentPage.set(1);
-    this.store.loadPublicContracts(this.params(), true)
-      .subscribe()
-  }
-
-  onSortChange(value: ContractSortOption): void {
-    this.sortBy.set(value);
-    this.sendRequest()
   }
 }

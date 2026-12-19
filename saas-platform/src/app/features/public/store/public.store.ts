@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from "@angular/core";
+import { computed, inject, Injectable, signal } from "@angular/core";
 import { ContractApi } from "../../../core/services/contract-api";
 import { PagedResponseModel } from "../../../core/models/paged-response-model";
 import { PublicContractDto } from "../../main/models/response/public-contract-dto";
@@ -12,10 +12,10 @@ export class PublicStore {
   private readonly contractApi = inject(ContractApi);
 
   private readonly _requestState = createRequestState();
-  private readonly _pagedRequest = signal<PublicContractRequestParamsModel>(INITIAL_PUBLIC_CONTRACT_REQUEST)
+  private readonly _params = signal<PublicContractRequestParamsModel>(INITIAL_PUBLIC_CONTRACT_REQUEST);
 
   readonly requestState = this._requestState.state;
-  readonly pagedRequest = this._pagedRequest.asReadonly();
+  readonly params = this._params.asReadonly();
 
   // Response data from getting contracts
   private readonly _pagedResponse = signal<PagedResponseModel<PublicContractDto> | null>(null);
@@ -24,19 +24,21 @@ export class PublicStore {
   readonly pagedResponse = this._pagedResponse.asReadonly();
   readonly contracts = this._contracts.asReadonly();
 
-
   readonly clearRequestState = this._requestState.clear;
 
+  updateParams(patch: Partial<PublicContractRequestParamsModel>) : void {
+    this._params.update(current => ({...current, ...patch}));
+  }
 
 
-  loadPublicContracts( params: PublicContractRequestParamsModel = this._pagedRequest(), force = false){
+  loadPublicContracts( params: PublicContractRequestParamsModel = this._params(), force = false){
     const normalizedParams: PublicContractRequestParamsModel = {
       ...params,
       page: params.page > 0 ? params.page : 1,
       search: params.search?.trim() || null,
     };
 
-    const prev = this._pagedRequest();
+    const prev = this._params();
     const isSameQuery =
       prev.page === normalizedParams.page &&
       prev.pageSize === normalizedParams.pageSize &&
@@ -47,10 +49,10 @@ export class PublicStore {
       return EMPTY;
     }
 
-    this._pagedRequest.set(normalizedParams);
+    this._params.set(normalizedParams);
     this._requestState.set('loading', 'Ładowanie ofert...');
 
-    return this.contractApi.getPublicContracts(this.pagedRequest())
+    return this.contractApi.getPublicContracts(this.params())
       .pipe(
         tap((res) => {
           if(!res.data) return;

@@ -4,8 +4,9 @@
 
     <ui-search
       placeholder="Szukaj po tytule, specjalizacji..."
-      [(value)]="searchQuery"
-      (search)="sendRequest()"
+      [value]="params().search ?? ''"
+      (valueChange)="onSearchChange($event)"
+      (search)="onSearchSubmit()"
     />
 
   </div>
@@ -18,10 +19,10 @@
     @if(contracts().length > 0){
       <ui-sorting-list
         [options]="sortOptions"
-        [value]="sortBy()"
+        [value]="params().sortBy"
         setId="sort"
         langPrefix="contracts.sort."
-        (valueChange)="onSortChange($event)"
+        (valueChange)="onSortByChange($event)"
       />
     }
   </div>
@@ -37,7 +38,7 @@
   >
     <ui-badge
       card-badge
-      [variant]="STATUS_VARIANTS[c.contractStatus]"
+      [variant]="'open'"
       [text]="c.contractStatus"
     />
     <a
@@ -55,7 +56,7 @@
     @if(requestState().state === 'error'){
     <button
       class="empty-state btn try-again"
-      (click)="loadOfferByPage(currentPage())"
+      (click)="loadOfferByPage(params().page)"
     >Spróbuj ponownie</button>
     }
   }
@@ -67,7 +68,7 @@
     @for(page of pages(); track page){
       <button
         type='button'
-        [class.active]="page === currentPage()"
+        [class.active]="page === params().page"
         (click)="loadOfferByPage(page)"
       >
         {{ page }}
