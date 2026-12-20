@@ -62,22 +62,18 @@ public class User
   public void UpdatePentesterProfile(
     string? firstName,
     string? lastName,
-    string? nickName,
+    string? nickname,
     string? phone,
-    string? country,
-    string? city,
-    string? street,
-    string? postalCode,
     string? bio,
     string? githubUrl,
-    string? linkedinUrl)
+    string? linkedinUrl,
+    string? websiteUrl)
   {
     if (PentesterProfile is null)
       throw new InvalidOperationAppException();
 
     PentesterProfile.UpdateProfile(
-      firstName, lastName, nickName, phone, country,
-      city, street, postalCode, bio, githubUrl, linkedinUrl
+      firstName, lastName, nickname, phone, bio, githubUrl, linkedinUrl, websiteUrl
     );
   }
 
