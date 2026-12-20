@@ -8,10 +8,15 @@ public class User
   public Guid Id { get; private set; }
   public string Email { get; private set; } = string.Empty;
   public string PasswordHash { get; private set; } = string.Empty;
-  public bool IsActive { get; private set; }
   public RoleType RoleType { get; private set; }
-  public DateTime CreatedAt { get; private set; }
+  public bool IsActive { get; private set; }
 
+  public DateTime CreatedAt { get; private set; }
+  public DateTime? LastActivity { get; private set; }
+  public DateTime? DeletedAt { get; private set; }
+
+  public bool IsEmailVerified { get; private set; }
+  
   public int FailedLoginAttempts { get; private set; }
   public DateTime? LoginBlockedUntil { get; private set; }
 
@@ -22,10 +27,11 @@ public class User
 
   private readonly List<UserRole> _userRoles = [];
   private readonly List<UserPermission> _userPermissions = [];
+  private readonly List<UserConsent> _userConsents = [];
 
   public IReadOnlyCollection<UserRole> UserRoles => _userRoles.AsReadOnly();
   public IReadOnlyCollection<UserPermission> UserPermissions => _userPermissions.AsReadOnly();
-
+  public IReadOnlyCollection<UserConsent> UserConsents => _userConsents.AsReadOnly();
 
   public User(UserRecord data)
   {
@@ -110,7 +116,6 @@ public class User
 
     PentesterProfile.ClearSpecialization(spec);
   }
-
   public void ClearAllPentesterSpecializations()
   {
     if (PentesterProfile is null)
@@ -121,12 +126,14 @@ public class User
 
   public bool CanLogin()
   {
-    if (LoginBlockedUntil != null && LoginBlockedUntil <= DateTime.UtcNow)
-    {
+    if(!IsActive) return false;
+
+    var now = DateTime.UtcNow;
+
+    if (LoginBlockedUntil is not null && LoginBlockedUntil <= now)  
       ResetFailedLoginAttempts();
-    }
-    return LoginBlockedUntil == null
-      || LoginBlockedUntil <= DateTime.UtcNow;
+    
+    return LoginBlockedUntil is null;
   }
   public void RegisterFailedLoginAttempt(int maxAttempts, TimeSpan blockDuration)
   {
@@ -143,23 +150,27 @@ public class User
     LoginBlockedUntil = null;
   }
 
-  public void DeactivateAccount()
-  {
+  public void DeactivateAccount() => IsActive = false;
+public void DeleteAccount()
+{
+  if (DeletedAt is not null)
+    return;
 
-    if (!IsActive)
-      return;
+  DeactivateAccount();
+  DeletedAt = DateTime.UtcNow;
+  Email = $"deleted_{Id}@local";
+  PasswordHash = string.Empty;
+  IsEmailVerified = false;
+  FailedLoginAttempts = 0;
+  LoginBlockedUntil = null;
 
-    IsActive = false;
-  }
+  foreach (var consent in _userConsents.Where(x => x.RevokedAt is null))
+    consent.CloseOnAccountDeletion();
 
-  public void DeleteAccount()
-  {
-    DeactivateAccount();
-    Email = $"deleted_{Id}@local";
-
-    CompanyProfile?.Anonymize();
-    PentesterProfile?.Anonymize();
-  }
+  SetNewActivity();
+  CompanyProfile?.Anonymize();
+  PentesterProfile?.Anonymize();
+}
 
   public void AddRole(Guid roleId)
   {
@@ -168,10 +179,8 @@ public class User
 
     _userRoles.Add(new UserRole(Id, roleId));
   }
-  public void RemoveRole(Guid roleId)
-  {
-    _userRoles.RemoveAll(x => x.RoleId == roleId);
-  }
+  public void RemoveRole(Guid roleId) => _userRoles.RemoveAll(x => x.RoleId == roleId);
+  
   public void AddPermission(Guid permissionId)
   {
     if (_userPermissions.Any(x => x.PermissionId == permissionId))
@@ -181,10 +190,41 @@ public class User
         new UserPermission(Id, permissionId)
     );
   }
-  public void RemovePermission(Guid permissionId)
+  public void RemovePermission(Guid permissionId) => _userPermissions.RemoveAll(x => x.PermissionId == permissionId);
+
+  public void SetNewActivity(TimeSpan? minInterval = null)
   {
-    _userPermissions.RemoveAll(
-        x => x.PermissionId == permissionId
-    );
+    var now = DateTime.UtcNow;
+
+    if (minInterval is not null &&
+      LastActivity is not null &&
+      now - LastActivity.Value < minInterval.Value)
+    return;
+
+    LastActivity = now;
   }
+  public void SetEmailAsVerified() => IsEmailVerified = true;
+
+  public void GrantConsent(ConsentType type, string documentVersion)
+  {
+    if (string.IsNullOrWhiteSpace(documentVersion))
+      throw new BadRequestAppException();
+
+    var normalizedVersion = documentVersion.Trim();
+
+    if (_userConsents.Any(x =>
+      x.Type == type &&
+      x.DocumentVersion == normalizedVersion &&
+      x.RevokedAt is null))
+    return;
+
+    _userConsents.Add(new UserConsent(Id, type, normalizedVersion));
+  }
+
+  public void RevokeConsent(ConsentType type)
+  {
+    foreach (var consent in _userConsents.Where(x => x.Type == type && x.RevokedAt is null))
+      consent.Revoke();
+  }
+  
 }

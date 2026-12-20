@@ -27,4 +27,9 @@ public static class MaxLengths
       public const int ResidentialAddress = 400;
     }
   }
+
+  public static class UserConsent
+  {
+    public const int DocumentVersion = 512;
+  }
 }

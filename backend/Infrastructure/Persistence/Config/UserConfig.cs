@@ -24,19 +24,28 @@ public class UserConfig : IEntityTypeConfiguration<User>
       .HasColumnName("password_hash")
       .IsRequired();
 
-    builder.Property(x => x.IsActive)
-      .HasDefaultValue(true)
-      .HasColumnName("is_active")
-      .IsRequired();
-
     builder.Property(x => x.RoleType)
       .HasConversion<string>()
       .HasColumnName("role")
+      .HasMaxLength(32)
+      .IsRequired();
+
+    builder.Property(x => x.IsActive)
+      .HasColumnName("is_active")
       .IsRequired();
 
     builder.Property(x => x.CreatedAt)
       .HasColumnName("created_at")
       .IsRequired();
+
+    builder.Property(x => x.LastActivity)
+      .HasColumnName("last_activity");
+
+    builder.Property(x => x.DeletedAt)
+      .HasColumnName("deleted_at");
+
+    builder.Property(x => x.IsEmailVerified)
+      .HasColumnName("is_email_verified");
 
     builder.Property(x => x.FailedLoginAttempts)
       .HasDefaultValue(0)
@@ -49,11 +58,13 @@ public class UserConfig : IEntityTypeConfiguration<User>
     builder.HasIndex(x => x.Email)
       .IsUnique();
 
-   
     builder.Navigation(x => x.UserRoles)
       .UsePropertyAccessMode(PropertyAccessMode.Field);
 
     builder.Navigation(x => x.UserPermissions)
+      .UsePropertyAccessMode(PropertyAccessMode.Field);
+    
+    builder.Navigation(x => x.UserConsents)
       .UsePropertyAccessMode(PropertyAccessMode.Field);
   }
 }
