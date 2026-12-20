@@ -25,7 +25,6 @@ export const routes: Routes = [
   {
     path: '',
     component: PublicLayout,
-    canActivate: [guestGuard],
     loadChildren: () =>
       import('./features/public/public.routes')
         .then(m => m.publicLayoutRoutes)

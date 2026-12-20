@@ -91,8 +91,11 @@ export class AuthStore {
 
   logout() {
     return this.authApiService.logout().pipe(
-      finalize(() => this.clearCurrentUser())
-    )
+      tap({
+        next: () => this.clearCurrentUser(),
+        error: () => this.clearCurrentUser(),
+      })
+    );
   }
 
 }
