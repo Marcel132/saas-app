@@ -110,7 +110,7 @@ export const mainLayoutRoutes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'dashboard',
+        redirectTo: 'offers',
         pathMatch: 'full'
       },
       {
