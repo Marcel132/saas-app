@@ -31,7 +31,7 @@ public class UserRepository : IUserRepository
       .AsNoTracking()
       .AnyAsync(u =>
         u.PentesterProfile != null &&
-        string.Equals(u.PentesterProfile.NickName.Trim().ToLower(), nickname),
+        string.Equals(u.PentesterProfile.Nickname, nickname),
         ct
       );
   }

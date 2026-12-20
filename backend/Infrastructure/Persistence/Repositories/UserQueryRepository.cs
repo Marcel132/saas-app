@@ -1,4 +1,5 @@
 using backend.Application.Features.Users.Dto;
+using backend.Domain.Entities;
 using backend.Domain.Entities.Enum;
 using backend.Domain.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -34,11 +35,13 @@ public class UserQueryRepository : IUserQueryRepository
         Id = u.Id,
         FirstName = u.PentesterProfile!.FirstName,
         LastName = u.PentesterProfile.LastName,
-        NickName = u.PentesterProfile.NickName,
+        Nickname = u.PentesterProfile.Nickname,
         Bio = u.PentesterProfile.Bio,
         GithubUrl = u.PentesterProfile.GithubUrl,
         LinkedinUrl = u.PentesterProfile.LinkedinUrl,
+        WebsiteUrl = u.PentesterProfile.WebsiteUrl,
         Experience = u.PentesterProfile.Experience,
+        IsBusiness = u.PentesterProfile.Business != null,
         Certificates = u.PentesterProfile.Certificates
           .Select(c => c.Certificate)
           .ToList(),
@@ -53,6 +56,7 @@ public class UserQueryRepository : IUserQueryRepository
   {
     return await _context.Users
       .AsNoTracking()
+      .AsSplitQuery()
       .Where(u => u.Id == userId && u.IsActive && u.PentesterProfile != null)
       .Select(u => new PentesterPrivateDto
       {
@@ -64,16 +68,28 @@ public class UserQueryRepository : IUserQueryRepository
 
         FirstName = u.PentesterProfile!.FirstName,
         LastName = u.PentesterProfile.LastName,
-        NickName = u.PentesterProfile.NickName,
+        Nickname = u.PentesterProfile.Nickname,
         Phone = u.PentesterProfile.Phone,
-        Country = u.PentesterProfile.Country,
-        City = u.PentesterProfile.City,
-        Street = u.PentesterProfile.Street,
-        PostalCode = u.PentesterProfile.PostalCode,
+
         Bio = u.PentesterProfile.Bio,
         GithubUrl = u.PentesterProfile.GithubUrl,
         LinkedinUrl = u.PentesterProfile.LinkedinUrl,
+        WebsiteUrl = u.PentesterProfile.WebsiteUrl,
         Experience = u.PentesterProfile.Experience,
+
+        Business = u.PentesterProfile.Business != null 
+          ? new PentesterBusinessDataDto(
+            u.PentesterProfile.Business.Nip,
+            u.PentesterProfile.Business.Name,
+            u.PentesterProfile.Business.CompanyAddress)
+          : null,
+        PrivateData = u.PentesterProfile.PrivateData != null
+          ? new PentesterPrivateDataDto(
+            u.PentesterProfile.PrivateData.ResidentialAddress
+          )
+          : null,
+
+
         Certificates = u.PentesterProfile.Certificates
           .Select(c => c.Certificate)
           .ToList(),
@@ -109,10 +125,6 @@ public class UserQueryRepository : IUserQueryRepository
         Nip = u.CompanyProfile!.Nip,
         Name = u.CompanyProfile.Name,
         Phone = u.CompanyProfile.Phone,
-        Country = u.CompanyProfile.Country,
-        City = u.CompanyProfile.City,
-        Street = u.CompanyProfile.Street,
-        PostalCode = u.CompanyProfile.PostalCode,
         Bio = u.CompanyProfile.Bio,
         WebsiteUrl = u.CompanyProfile.WebsiteUrl,
 

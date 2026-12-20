@@ -262,7 +262,7 @@ public class ContractQueryRepository : IContractQueryRepository
         CandidateId = x.ca.UserId,
         FirstName = x.u.PentesterProfile!.FirstName,
         LastName = x.u.PentesterProfile.LastName,
-        NickName = x.u.PentesterProfile.NickName,
+        NickName = x.u.PentesterProfile.Nickname,
         Bio = x.u.PentesterProfile.Bio,
         Status = x.ca.Status,
         AppliedAt = x.ca.AppliedAt,

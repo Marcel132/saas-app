@@ -95,14 +95,14 @@ public class User
     );
   }
 
-  public void AddPentesterSpecialization(Specialization spec)
+  public void AddPentesterSpecializations(params IEnumerable<Specialization> specs)
   {
     if (PentesterProfile is null)
       throw new InvalidOperationAppException();
 
-    PentesterProfile.AddSpecialization(spec);
+    foreach (var spec in specs)
+      PentesterProfile.AddSpecialization(spec);
   }
-
   public void ClearPentesterSpecialization(Specialization spec)
   {
     if (PentesterProfile is null)
