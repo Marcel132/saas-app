@@ -7,19 +7,12 @@ import { guestGuard } from '@core/guards/guest-guard';
 
 export const routes: Routes = [
   {
-    path: '',
-    component: PublicLayout,
-    loadChildren: () =>
-      import('./features/public/public.routes')
-      .then(m => m.publicLayoutRoutes)
-  },
-  {
     path: 'app',
     component: MainLayout,
     canActivate: [authGuard],
     loadChildren: () =>
       import('./features/main/main.routes')
-    .then(m => m.mainLayoutRoutes)
+        .then(m => m.mainLayoutRoutes)
   },
   {
     path: 'auth',
@@ -27,7 +20,14 @@ export const routes: Routes = [
     canActivate: [guestGuard],
     loadChildren: () =>
       import('./features/auth/auth.routes')
-      .then(r => r.authRoutes)
+        .then(r => r.authRoutes)
+  },
+  {
+    path: '',
+    component: PublicLayout,
+    loadChildren: () =>
+      import('./features/public/public.routes')
+        .then(m => m.publicLayoutRoutes)
   },
   {
     path: '**',

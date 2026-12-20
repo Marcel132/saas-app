@@ -6,13 +6,5 @@ export interface CurrentCompany extends CurrentUserBase{
 
   nip: string;
   name: string;
-
-  phone: string;
-  country: string;
-  city: string;
-  street: string;
-  postalCode: string;
-
-  bio: string | null;
   websiteUrl: string | null;
 }

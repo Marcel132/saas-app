@@ -6,6 +6,10 @@ export interface CurrentUserBase {
   id: string,
   email: string,
   role: RoleType,
+  phone: string,
+
+  bio: string | null,
+
   isActive: boolean,
   createdAt: string,
 
