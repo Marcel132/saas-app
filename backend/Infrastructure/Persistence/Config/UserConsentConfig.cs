@@ -11,6 +11,7 @@ public class UserConsentConfig : IEntityTypeConfiguration<UserConsent>
   {
     builder.ToTable("user_consents");
     builder.HasKey(x => x.Id);
+    
 
     builder.Property(x => x.Id)
       .HasColumnName("id")
@@ -23,6 +24,7 @@ public class UserConsentConfig : IEntityTypeConfiguration<UserConsent>
     builder.Property(x => x.Type)
       .HasConversion<string>()
       .HasColumnName("type")
+      .HasMaxLength(MaxLengths.UserConsent.Type)
       .IsRequired();
 
     builder.Property(x => x.DocumentVersion)
@@ -40,6 +42,8 @@ public class UserConsentConfig : IEntityTypeConfiguration<UserConsent>
     builder.HasIndex(x => new { x.UserId, x.Type, x.DocumentVersion })
       .IsUnique()
       .HasFilter("revoked_at IS NULL");
+    
+    builder.HasIndex(x => x.UserId);
 
     builder
       .HasOne<User>()

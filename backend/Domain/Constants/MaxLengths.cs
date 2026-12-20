@@ -31,5 +31,6 @@ public static class MaxLengths
   public static class UserConsent
   {
     public const int DocumentVersion = 512;
+    public const int Type = 50;
   }
 }
