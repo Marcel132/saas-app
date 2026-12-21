@@ -23,9 +23,6 @@ public class AppDbContext : DbContext
   public DbSet<ContractApplication> ContractApplications => Set<ContractApplication>();
   public DbSet<ContractAssignment> ContractAssignments => Set<ContractAssignment>();
   public DbSet<ContractRequest> ContractRequests => Set<ContractRequest>();
-  public DbSet<ContractReport> ContractReports => Set<ContractReport>();
-  public DbSet<ContractVulnerability> ContractVulnerabilities => Set<ContractVulnerability>();
-
   public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)

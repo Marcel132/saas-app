@@ -22,19 +22,6 @@ public enum ContractApplicationStatus
   [EnumMember(Value = "rejected")]
   Rejected
 }
-public enum ContractReportStatus
-{
-  [EnumMember(Value = "draft")]
-  Draft,
-  [EnumMember(Value = "submitted")]
-  Submitted,
-  [EnumMember(Value = "changes_requested")]
-  ChangesRequested,
-  [EnumMember(Value = "approved")]
-  Approved,
-  [EnumMember(Value = "rejected")]
-  Rejected
-}
 
 public enum ContractRequestStatus
 {

@@ -2,7 +2,7 @@ namespace backend.Domain.Entities.Enum;
 
 public enum ConsentType
 {
-TermsOfService,
+  TermsOfService,
   PrivacyPolicy,
   MarketingEmail,
   MarketingPhone,

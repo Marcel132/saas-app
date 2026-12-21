@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using ContractConstraints = backend.Domain.Constants.ContractConstraints;
+using backend.Domain.Constants;
 
 namespace backend.Application.Features.Contracts.Dto;
 
@@ -7,18 +7,18 @@ public sealed record CreateContractDto
 {
   [Required]
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(ContractConstraints.TitleMaxLength)]
+  [StringLength(MaxLengths.Contracts.Title)]
   public required string Title { get; init; }
 
   [Required]
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(ContractConstraints.DescriptionMaxLength)]
+  [StringLength(MaxLengths.Contracts.Description)]
   public required string Description { get; init; }
 
-  [Range((double)ContractConstraints.MinPricePerReq, (double)ContractConstraints.MaxPricePerReq)]
+  [Range((double)DomainRules.Contract.MinPricePerReq, (double)DomainRules.Contract.MaxPricePerReq)]
   public decimal PricePerRequest { get; init; }
 
-  [Range(ContractConstraints.MinRequests, ContractConstraints.MaxRequests)]
+  [Range(DomainRules.Contract.MinRequests, DomainRules.Contract.MaxRequests)]
   public int MaxRequests { get; init; }
 
   [Required]
