@@ -41,6 +41,6 @@ public class UserPermissionConfig : IEntityTypeConfiguration<UserPermission>
       .HasOne(x => x.Permission)
       .WithMany()
       .HasForeignKey(x => x.PermissionId)
-      .OnDelete(DeleteBehavior.Cascade);
+      .OnDelete(DeleteBehavior.Restrict);
   }
 }
