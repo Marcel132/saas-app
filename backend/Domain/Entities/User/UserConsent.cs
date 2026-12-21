@@ -22,18 +22,18 @@ public class UserConsent
   public UserConsent(Guid userId, ConsentType type, string docVersion)
   {
     if (userId == Guid.Empty)
-      throw new BadRequestAppException();
+      throw new BadRequestAppException("User Id cannot be empty");
 
     if (!System.Enum.IsDefined(type))
-      throw new BadRequestAppException();
+      throw new BadRequestAppException("Value is not defined in enum");
 
     if (string.IsNullOrWhiteSpace(docVersion))
-      throw new BadRequestAppException();
+      throw new BadRequestAppException("Version of document is required");
 
     var normalizedVersion = docVersion.Trim();
 
     if (normalizedVersion.Length > MaxLengths.UserConsent.DocumentVersion)
-      throw new BadRequestAppException();
+      throw new BadRequestAppException($"Version cannot be longer than {MaxLengths.UserConsent.DocumentVersion} ");
 
     Id = Guid.NewGuid();
     UserId = userId;
@@ -45,7 +45,7 @@ public class UserConsent
   public void Revoke()
   {
     if (!IsRevocable)
-      throw new BadRequestAppException();
+      throw new BadRequestAppException("Cannot revoke this consent");
 
     if (RevokedAt is not null)
       return;

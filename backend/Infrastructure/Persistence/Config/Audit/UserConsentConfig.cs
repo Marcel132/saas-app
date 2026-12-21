@@ -9,7 +9,7 @@ public class UserConsentConfig : IEntityTypeConfiguration<UserConsent>
 {
   public void Configure(EntityTypeBuilder<UserConsent> builder)
   {
-    builder.ToTable("user_consents");
+    builder.ToTable("user_consents", DbSchemas.Audit);
     builder.HasKey(x => x.Id);
     
 
