@@ -27,7 +27,7 @@ public class ContractApplicationConfig : IEntityTypeConfiguration<ContractApplic
     builder.Property(x => x.Status)
       .HasConversion<string>()
       .HasColumnName("status")
-      .HasMaxLength(MaxLengths.Contracts.ContractApplication.Status)
+      .HasMaxLength(MaxLengths.Status)
       .IsRequired();
 
     builder.Property(x => x.AppliedAt)

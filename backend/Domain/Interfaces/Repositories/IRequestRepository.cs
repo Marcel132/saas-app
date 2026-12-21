@@ -1,8 +1,7 @@
 using backend.Domain.Entities;
 
 namespace backend.Domain.Interfaces.Repositories;
-public interface IReportRepository
+public interface IRequestRepository
 {
-  public Task CreateReportAsync(ContractReport report, CancellationToken ct);
   public Task CreateRequestAsync(ContractRequest request, CancellationToken ct);
 }

@@ -55,8 +55,8 @@ public static class ServiceExtension
     services.AddScoped<IApplicationQueryRepository, ApplicationQueryRepository>();
     services.AddScoped<IAssignmentRepository, AssignmentRepository>();
 
-    services.AddScoped<IReportQueryRepository, ReportQueryRepository>();
-    services.AddScoped<IReportRepository, ReportRepository>();
+    services.AddScoped<IRequestQueryRepository, RequestQueryRepository>();
+    services.AddScoped<IRequestRepository, RequestRepository>();
 
 
     services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();

@@ -22,12 +22,12 @@ public class ContractConfig : IEntityTypeConfiguration<Contract>
 
     builder.Property(x => x.Title)
       .HasColumnName("title")
-      .HasMaxLength(MaxLengths.Contracts.Title)
+      .HasMaxLength(MaxLengths.Contracts.Contract.Title)
       .IsRequired();
 
     builder.Property(x => x.Description)
       .HasColumnName("description")
-      .HasMaxLength(MaxLengths.Contracts.Description)
+      .HasMaxLength(MaxLengths.Contracts.Contract.Description)
       .IsRequired();
 
     builder.Property(x => x.PricePerRequest)
@@ -44,7 +44,7 @@ public class ContractConfig : IEntityTypeConfiguration<Contract>
     builder.Property(x => x.Status)
       .HasConversion<string>()
       .HasColumnName("status")
-      .HasMaxLength(MaxLengths.Contracts.Status)
+      .HasMaxLength(MaxLengths.Status)
       .IsRequired();
 
     builder.Property(x => x.IsFunded)

@@ -41,7 +41,6 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     o => o
       .MigrationsHistoryTable(HistoryRepository.DefaultTableName, DbSchemas.Migrations)
       .MapEnum<ContractStatus>("contract_status")
-      .MapEnum<ContractReportStatus>("report_status")
       .MapEnum<ContractApplicationStatus>("application_status")
       .MapEnum<RoleType>("role_type")
       .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)

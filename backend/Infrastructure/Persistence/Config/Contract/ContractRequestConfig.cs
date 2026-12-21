@@ -1,5 +1,5 @@
+using backend.Domain.Constants;
 using backend.Domain.Entities;
-using MaxValues = backend.Domain.Constants.ContractRequestMaxLengths;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -22,22 +22,22 @@ public class ContractRequestConfig : IEntityTypeConfiguration<ContractRequest>
 
     builder.Property(x => x.Title)
       .HasColumnName("title")
-      .HasMaxLength(MaxValues.Title)
+      .HasMaxLength(MaxLengths.Contracts.ContractRequest.Title)
       .IsRequired();
 
     builder.Property(x => x.Url)
       .HasColumnName("url")
-      .HasMaxLength(MaxValues.Url)
+      .HasMaxLength(MaxLengths.Contracts.ContractRequest.Url)
       .IsRequired();
 
     builder.Property(x => x.Scope)
       .HasColumnName("scope")
-      .HasMaxLength(MaxValues.Scope)
+      .HasMaxLength(MaxLengths.Contracts.ContractRequest.Scope)
       .IsRequired();
 
     builder.Property(x => x.Credentials)
       .HasColumnName("credentials")
-      .HasMaxLength(MaxValues.Credentials)
+      .HasMaxLength(DomainRules.ContractRequest.MaxCredentialsPlainTextLength)
       .IsRequired();
 
     builder.Property(x => x.Status)

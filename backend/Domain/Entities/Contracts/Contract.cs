@@ -77,8 +77,8 @@ public class Contract
     if (title is not null)
     {
       var trimmedTitle = title.Trim();
-      if (trimmedTitle.Length == 0 || trimmedTitle.Length > MaxLengths.Contracts.Title)
-        throw new BadRequestAppException($"Błędna długość tytułu (1 - {MaxLengths.Contracts.Title} znaków)");
+      if (trimmedTitle.Length == 0 || trimmedTitle.Length > MaxLengths.Contracts.Contract.Title)
+        throw new BadRequestAppException($"Błędna długość tytułu (1 - {MaxLengths.Contracts.Contract.Title} znaków)");
 
       newTitle = trimmedTitle;
     }
@@ -87,8 +87,8 @@ public class Contract
     if (description is not null)
     {
       var trimmedDescription = description.Trim();
-      if (trimmedDescription.Length == 0 || trimmedDescription.Length > MaxLengths.Contracts.Description)
-        throw new BadRequestAppException($"Błędna długość opisu (1 - {MaxLengths.Contracts.Description} znaków)");
+      if (trimmedDescription.Length == 0 || trimmedDescription.Length > MaxLengths.Contracts.Contract.Description)
+        throw new BadRequestAppException($"Błędna długość opisu (1 - {MaxLengths.Contracts.Contract.Description} znaków)");
 
       newDescription = trimmedDescription;
     }
@@ -175,7 +175,7 @@ public class Contract
     if (string.IsNullOrWhiteSpace(r.Title) || string.IsNullOrWhiteSpace(r.Description))
       throw new BadRequestAppException("Tytuł i opis nie mają wartości");
 
-    if (r.Title.Trim().Length > MaxLengths.Contracts.Title || r.Description.Trim().Length > MaxLengths.Contracts.Description)
+    if (r.Title.Trim().Length > MaxLengths.Contracts.Contract.Title || r.Description.Trim().Length > MaxLengths.Contracts.Contract.Description)
       throw new ValueOutOfRangeAppException("Zbyt długi tytuł lub opis");
 
     if (r.PricePerRequest < DomainRules.Contract.MinPricePerReq || r.PricePerRequest > DomainRules.Contract.MaxPricePerReq)

@@ -10,20 +10,20 @@ namespace backend.Application.Features.Reports.Commands;
 
 public sealed class CreateRequestCommandHandler : ICommandHandler<CreateRequestCommand>
 {
-  private readonly IReportRepository _reportRepository;
-  private readonly IReportQueryRepository _reportQueryRepository;
+  private readonly IRequestRepository _requestRepository;
+  private readonly IRequestQueryRepository _requestQueryRepository;
   private readonly IContractRepository _contractRepository;
   private readonly IUnitOfWork _unitOfWork;
 
   public CreateRequestCommandHandler(
-    IReportRepository reportRepository,
-    IReportQueryRepository reportQueryRepository,
+    IRequestRepository requestRepository,
+    IRequestQueryRepository requestQueryRepository,
     IContractRepository contractRepository,
     IUnitOfWork unitOfWork
   )
   {
-    _reportRepository = reportRepository;
-    _reportQueryRepository = reportQueryRepository;
+    _requestRepository = requestRepository;
+    _requestQueryRepository = requestQueryRepository;
     _contractRepository = contractRepository;
     _unitOfWork = unitOfWork;
   }
@@ -41,7 +41,7 @@ public sealed class CreateRequestCommandHandler : ICommandHandler<CreateRequestC
         "Nieznaleziono aktywnego przypisania do kontraktu dla podanego użytkownika",
         ErrorType.NotFound
       ));
-    var currentRequestsCount = await _reportQueryRepository.GetContractsRequestsCountAsync(command.ContractId, ct);
+    var currentRequestsCount = await _requestQueryRepository.GetContractsRequestsCountAsync(command.ContractId, ct);
 
     if (assignment.Contract.MaxRequests <= currentRequestsCount)
       return Result.Failure(new Error(
@@ -59,7 +59,7 @@ public sealed class CreateRequestCommandHandler : ICommandHandler<CreateRequestC
       deadline: command.Deadline
     );
 
-    await _reportRepository.CreateRequestAsync(request, ct);
+    await _requestRepository.CreateRequestAsync(request, ct);
     await _unitOfWork.SaveChangesAsync(ct);
     return Result.Success();
   }

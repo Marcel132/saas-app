@@ -215,31 +215,10 @@ public class UserQueryRepository : IUserQueryRepository
         ct
       );
 
-    var completedReports = await _context.ContractReports
-      .AsNoTracking()
-      .CountAsync(cr =>
-        cr.Status == ContractReportStatus.Approved &&
-        (
-          cr.ContractAssignment.PentesterId == userId ||
-          cr.ContractAssignment.Contract.AuthorId == userId
-        ),
-        ct
-      );
-
-    var totalReports = await _context.ContractReports
-      .AsNoTracking()
-      .CountAsync(cr =>
-        cr.ContractAssignment.PentesterId == userId ||
-        cr.ContractAssignment.Contract.AuthorId == userId,
-        ct
-      );
-
     return new UserSummaryDto()
     {
       ActiveTasks = activeTask,
       ActiveOrders = activeOrders,
-      CompletedReports = completedReports,
-      TotalReports = totalReports
     };
   }
 }

@@ -1,5 +1,5 @@
+using backend.Domain.Constants;
 using backend.Domain.Entities.Enum;
-using MaxValues = backend.Domain.Constants.ContractRequestMaxLengths;
 
 namespace backend.Domain.Entities;
 
@@ -24,18 +24,18 @@ public class ContractRequest
     if (assignmentId <= 0)
       throw new ValueOutOfRangeAppException("Assignment ID must have value greater than 0");
 
-    if (!IsArgumentValid(title, MaxValues.Title))
-      throw new BadRequestAppException($"Tytuł nie może być pusty oraz dłuższy niż {MaxValues.Title}");
+    if (!IsArgumentValid(title, MaxLengths.Contracts.ContractRequest.Title))
+      throw new BadRequestAppException($"Tytuł nie może być pusty oraz dłuższy niż {MaxLengths.Contracts.ContractRequest.Title}");
 
-    if (!IsArgumentValid(scope, MaxValues.Scope))
-      throw new BadRequestAppException($"Scope nie może być pusty oraz dłuższy niż {MaxValues.Scope}");
+    if (!IsArgumentValid(scope, MaxLengths.Contracts.ContractRequest.Scope))
+      throw new BadRequestAppException($"Scope nie może być pusty oraz dłuższy niż {MaxLengths.Contracts.ContractRequest.Scope}");
 
-    if (!IsArgumentValid(credentials, MaxValues.Credentials))
-      throw new BadRequestAppException($"Creds nie może być pusty oraz dłuższy niż {MaxValues.Credentials}");
+    if (!IsArgumentValid(credentials, DomainRules.ContractRequest.MaxCredentialsPlainTextLength))
+      throw new BadRequestAppException($"Creds nie może być pusty oraz dłuższy niż {DomainRules.ContractRequest.MaxCredentialsPlainTextLength}");
 
     var trimmedUrl = url?.Trim() ?? string.Empty;
-    if (!IsValidUrl(trimmedUrl) || trimmedUrl.Length > MaxValues.Url)
-      throw new BadRequestAppException($"Url musi być w prawidłowym formacie oraz nie może przekraczać {MaxValues.Url} liter");
+    if (!IsValidUrl(trimmedUrl) || trimmedUrl.Length > MaxLengths.Contracts.ContractRequest.Url)
+      throw new BadRequestAppException($"Url musi być w prawidłowym formacie oraz nie może przekraczać {MaxLengths.Contracts.ContractRequest.Url} liter");
 
 
     var minimumDeadline = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(7));

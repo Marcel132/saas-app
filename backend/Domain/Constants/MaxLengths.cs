@@ -5,26 +5,57 @@ namespace backend.Domain.Constants;
 
 public static class MaxLengths
 {
-  public const int Url = 512;
-  public const int Bio = 1000;
-  public const int Phone = 30;
-
-  public static class PentesterProfile
+  public const int Status = 50;
+  public static class Profile
   {
-    public const int FirstName = 100;
-    public const int LastName = 100;
-    public const int Nickname = 100;
+    public const int Url = 512;
+    public const int Bio = 1000;
+    public const int Phone = 30;
+    public const int Nip = 40;
 
-    public static class Business
+    public static class Pentester
     {
-      public const int Nip = 40;
+      public const int FirstName = 100;
+      public const int LastName = 100;
+      public const int Nickname = 100;
+
+      public static class Business
+      {
+        public const int Name = 512;
+        public const int CompanyAddress = 400;
+      }
+
+      public static class PrivateData
+      {
+        public const int ResidentialAddress = 400;
+      }
+    }
+  
+    public static class Company
+    {
       public const int Name = 512;
-      public const int CompanyAddress = 400;
+      public const int Country = 100;
+      public const int City = 100;
+      public const int Street = 100;
+      public const int PostalCode = 15;
     }
 
-    public static class PrivateData
+  }
+
+  
+  public static class Contracts
+  {
+    public static class Contract
     {
-      public const int ResidentialAddress = 400;
+      public const int Title = 256;
+      public const int Description = 5000;
+    }
+    public static class ContractRequest
+    {
+      public const int Title = 256;
+      public const int Url = 2048;
+      public const int Scope = 2000;
+      public const int Credentials = 4000;
     }
   }
 
@@ -44,17 +75,5 @@ public static class MaxLengths
   {
     public const int Code = 50;
     public const int Name = 50;
-  }
-
-  public static class Contracts
-  {
-    public const int Title = 256;
-    public const int Description = 1500;
-    public const int Status = 50;
-
-    public static class ContractApplication
-    {
-      public const int Status = 50;
-    }
   }
 }

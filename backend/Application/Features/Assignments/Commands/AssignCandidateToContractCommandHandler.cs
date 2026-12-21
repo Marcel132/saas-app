@@ -10,17 +10,14 @@ namespace backend.Application.Features.Assignments.Commands;
 public sealed class AssignCandidateToContractCommandHandler : ICommandHandler<AssignCandidateToContractCommand>
 {
   private readonly IAssignmentRepository _assignmentRepository;
-  private readonly IReportRepository _reportRepository;
   private readonly IUnitOfWork _unitOfWork;
 
   public AssignCandidateToContractCommandHandler(
     IUnitOfWork unitOfWork,
-    IAssignmentRepository assignmentRepository,
-    IReportRepository reportRepository
+    IAssignmentRepository assignmentRepository
   )
   {
     _assignmentRepository = assignmentRepository;
-    _reportRepository = reportRepository;
     _unitOfWork = unitOfWork;
   }
 
@@ -50,9 +47,6 @@ public sealed class AssignCandidateToContractCommandHandler : ICommandHandler<As
     await _assignmentRepository.AddAssignmentAsync(assignment, ct);
 
     await _unitOfWork.SaveChangesAsync(ct);
-
-    var report = new ContractReport(assignment.Id);
-    await _reportRepository.CreateReportAsync(report, ct);
 
     await _unitOfWork.SaveChangesAsync(ct);
 

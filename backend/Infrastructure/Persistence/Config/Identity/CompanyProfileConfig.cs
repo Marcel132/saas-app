@@ -1,5 +1,5 @@
+using backend.Domain.Constants;
 using backend.Domain.Entities;
-using MaxValues = backend.Domain.Constants.CompanyProfileMaxLengths;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -18,46 +18,46 @@ public class CompanyProfileConfig : IEntityTypeConfiguration<CompanyProfile>
     
     builder.Property(x => x.Nip)
       .HasColumnName("nip")
-      .HasMaxLength(MaxValues.Nip)
+      .HasMaxLength(MaxLengths.Profile.Nip)
       .IsRequired();
 
     builder.Property(x => x.Name)
       .HasColumnName("name")
-      .HasMaxLength(MaxValues.Name)
+      .HasMaxLength(MaxLengths.Profile.Company.Name)
       .IsRequired();
       
      builder.Property(x => x.Phone)
       .HasColumnName("phone")
-      .HasMaxLength(MaxValues.Phone)
+      .HasMaxLength(MaxLengths.Profile.Phone)
       .IsRequired();
     
     builder.Property(x => x.Country)
       .HasColumnName("country")
-      .HasMaxLength(MaxValues.Country)
+      .HasMaxLength(MaxLengths.Profile.Company.Country)
       .IsRequired();
     
     builder.Property(x => x.City)
       .HasColumnName("city")
-      .HasMaxLength(MaxValues.City)
+      .HasMaxLength(MaxLengths.Profile.Company.City)
       .IsRequired();
     
     builder.Property(x => x.Street)
       .HasColumnName("street")
-      .HasMaxLength(MaxValues.Street)
+      .HasMaxLength(MaxLengths.Profile.Company.Street)
       .IsRequired();
 
     builder.Property(x => x.PostalCode)
       .HasColumnName("postal_code")
-      .HasMaxLength(MaxValues.PostalCode)
+      .HasMaxLength(MaxLengths.Profile.Company.PostalCode)
       .IsRequired();
 
     builder.Property(x => x.Bio)
       .HasColumnName("bio")
-      .HasMaxLength(MaxValues.Bio);
+      .HasMaxLength(MaxLengths.Profile.Bio);
 
     builder.Property(x => x.WebsiteUrl)
       .HasColumnName("website_url")
-      .HasMaxLength(MaxValues.WebsiteUrl);
+      .HasMaxLength(MaxLengths.Profile.Url);
   
     builder.HasIndex(x => x.Nip)
       .IsUnique();

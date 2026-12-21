@@ -7,12 +7,12 @@ public sealed record CreateContractDto
 {
   [Required]
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(MaxLengths.Contracts.Title)]
+  [StringLength(MaxLengths.Contracts.Contract.Title)]
   public required string Title { get; init; }
 
   [Required]
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(MaxLengths.Contracts.Description)]
+  [StringLength(MaxLengths.Contracts.Contract.Description)]
   public required string Description { get; init; }
 
   [Range((double)DomainRules.Contract.MinPricePerReq, (double)DomainRules.Contract.MaxPricePerReq)]
