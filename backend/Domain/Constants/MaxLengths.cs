@@ -33,7 +33,6 @@ public static class MaxLengths
     public const int DocumentVersion = 512;
     public const int Type = 50;
   }
-
   public static class Permission
   {
     public const int Resource = 50;
@@ -45,5 +44,17 @@ public static class MaxLengths
   {
     public const int Code = 50;
     public const int Name = 50;
+  }
+
+  public static class Contracts
+  {
+    public const int Title = 256;
+    public const int Description = 1500;
+    public const int Status = 50;
+
+    public static class ContractApplication
+    {
+      public const int Status = 50;
+    }
   }
 }

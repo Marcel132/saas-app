@@ -1,3 +1,4 @@
+using backend.Domain.Constants;
 using backend.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -8,7 +9,7 @@ public class ContractApplicationConfig : IEntityTypeConfiguration<ContractApplic
 {
   public void Configure(EntityTypeBuilder<ContractApplication> builder)
   {
-    builder.ToTable("contract_applications");
+    builder.ToTable("contract_applications", DbSchemas.Contracts);
     builder.HasKey(x => x.Id);
 
     builder.Property(x => x.Id)
@@ -26,6 +27,7 @@ public class ContractApplicationConfig : IEntityTypeConfiguration<ContractApplic
     builder.Property(x => x.Status)
       .HasConversion<string>()
       .HasColumnName("status")
+      .HasMaxLength(MaxLengths.Contracts.ContractApplication.Status)
       .IsRequired();
 
     builder.Property(x => x.AppliedAt)

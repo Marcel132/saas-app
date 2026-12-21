@@ -1,5 +1,5 @@
+using backend.Domain.Constants;
 using backend.Domain.Entities;
-using ContractConstraints = backend.Domain.Constants.ContractConstraints;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -9,7 +9,7 @@ public class ContractConfig : IEntityTypeConfiguration<Contract>
 {
   public void Configure(EntityTypeBuilder<Contract> builder)
   {
-    builder.ToTable("contracts");
+    builder.ToTable("contracts", DbSchemas.Contracts);
     builder.HasKey(x => x.Id);
 
     builder.Property(x => x.Id)
@@ -22,12 +22,12 @@ public class ContractConfig : IEntityTypeConfiguration<Contract>
 
     builder.Property(x => x.Title)
       .HasColumnName("title")
-      .HasMaxLength(ContractConstraints.TitleMaxLength)
+      .HasMaxLength(MaxLengths.Contracts.Title)
       .IsRequired();
 
     builder.Property(x => x.Description)
       .HasColumnName("description")
-      .HasMaxLength(ContractConstraints.DescriptionMaxLength)
+      .HasMaxLength(MaxLengths.Contracts.Description)
       .IsRequired();
 
     builder.Property(x => x.PricePerRequest)
@@ -44,6 +44,7 @@ public class ContractConfig : IEntityTypeConfiguration<Contract>
     builder.Property(x => x.Status)
       .HasConversion<string>()
       .HasColumnName("status")
+      .HasMaxLength(MaxLengths.Contracts.Status)
       .IsRequired();
 
     builder.Property(x => x.IsFunded)

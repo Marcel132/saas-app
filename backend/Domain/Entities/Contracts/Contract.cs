@@ -1,6 +1,6 @@
 using backend.Domain.Entities.Records;
 using backend.Domain.Entities.Enum;
-using ContractConstraints = backend.Domain.Constants.ContractConstraints;
+using backend.Domain.Constants;
 
 namespace backend.Domain.Entities;
 
@@ -47,9 +47,9 @@ public class Contract
 
     Status = ContractStatus.Open;
   }
+  // TODO: Fix logic with fund, starting and changing a contracts
   public void StartContract()
   {
-    EnsureNotExpired();
     ChangeStatus(ContractStatus.InProgress);
     // TODO: Uncoment this when payments are implemented
     // if(IsFunded == false)
@@ -76,8 +76,8 @@ public class Contract
     if (title is not null)
     {
       var trimmedTitle = title.Trim();
-      if (string.IsNullOrWhiteSpace(trimmedTitle) || trimmedTitle.Length > ContractConstraints.TitleMaxLength)
-        throw new BadRequestAppException($"Błędna długość tytułu (1 - {ContractConstraints.TitleMaxLength} znaków)");
+      if (string.IsNullOrWhiteSpace(trimmedTitle) || trimmedTitle.Length > MaxLengths.Contracts.Title)
+        throw new BadRequestAppException($"Błędna długość tytułu (1 - {MaxLengths.Contracts.Title} znaków)");
 
       Title = trimmedTitle;
     }
@@ -85,8 +85,8 @@ public class Contract
     if (description is not null)
     {
       var trimmedDescription = description.Trim();
-      if (string.IsNullOrWhiteSpace(trimmedDescription) || trimmedDescription.Length > ContractConstraints.DescriptionMaxLength)
-        throw new BadRequestAppException($"Błędna długość opisu (1 - {ContractConstraints.DescriptionMaxLength} znaków)");
+      if (string.IsNullOrWhiteSpace(trimmedDescription) || trimmedDescription.Length > MaxLengths.Contracts.Description)
+        throw new BadRequestAppException($"Błędna długość opisu (1 - {MaxLengths.Contracts.Description} znaków)");
 
       Description = trimmedDescription;
     }
@@ -97,8 +97,8 @@ public class Contract
   {
     EnsureCanModifyDetails();
 
-    if (newPrice < ContractConstraints.MinPricePerReq || newPrice > ContractConstraints.MaxPricePerReq)
-      throw new ValueOutOfRangeAppException($"Cena wykracza poza zakres {ContractConstraints.MinPricePerReq} - {ContractConstraints.MaxPricePerReq}");
+    if (newPrice < DomainRules.Contract.MinPricePerReq || newPrice > DomainRules.Contract.MaxPricePerReq)
+      throw new ValueOutOfRangeAppException($"Cena wykracza poza zakres {DomainRules.Contract.MinPricePerReq} - {DomainRules.Contract.MaxPricePerReq}");
 
     PricePerRequest = decimal.Round(newPrice, 2);
     UpdatedAt = DateTime.UtcNow;
@@ -107,8 +107,8 @@ public class Contract
   {
     EnsureCanModifyDetails();
 
-    if (newMaxRequests < ContractConstraints.MinRequests || newMaxRequests > ContractConstraints.MaxRequests)
-      throw new ValueOutOfRangeAppException($"Ilość zgłoszeń wykracza poza zakres {ContractConstraints.MinRequests} - {ContractConstraints.MaxRequests}");
+    if (newMaxRequests < DomainRules.Contract.MinRequests || newMaxRequests > DomainRules.Contract.MaxRequests)
+      throw new ValueOutOfRangeAppException($"Ilość zgłoszeń wykracza poza zakres {DomainRules.Contract.MinRequests} - {DomainRules.Contract.MaxRequests}");
 
     MaxRequests = newMaxRequests;
     UpdatedAt = DateTime.UtcNow;
@@ -171,14 +171,14 @@ public class Contract
     if (string.IsNullOrWhiteSpace(r.Title) || string.IsNullOrWhiteSpace(r.Description))
       throw new BadRequestAppException("Tytuł i opis nie mają wartości");
 
-    if (r.Title.Trim().Length > ContractConstraints.TitleMaxLength || r.Description.Trim().Length > ContractConstraints.DescriptionMaxLength)
+    if (r.Title.Trim().Length > MaxLengths.Contracts.Title || r.Description.Trim().Length > MaxLengths.Contracts.Description)
       throw new ValueOutOfRangeAppException("Zbyt długi tytuł lub opis");
 
-    if (r.PricePerRequest < ContractConstraints.MinPricePerReq || r.PricePerRequest > ContractConstraints.MaxPricePerReq)
-      throw new ValueOutOfRangeAppException($"Cena wykracza poza zakres {ContractConstraints.MinPricePerReq} - {ContractConstraints.MaxPricePerReq}");
+    if (r.PricePerRequest < DomainRules.Contract.MinPricePerReq || r.PricePerRequest > DomainRules.Contract.MaxPricePerReq)
+      throw new ValueOutOfRangeAppException($"Cena wykracza poza zakres {DomainRules.Contract.MinPricePerReq} - {DomainRules.Contract.MaxPricePerReq}");
 
-    if (r.MaxRequests < ContractConstraints.MinRequests || r.MaxRequests > ContractConstraints.MaxRequests)
-      throw new ValueOutOfRangeAppException($"Ilość zgłoszeń wykracza poza zakres {ContractConstraints.MinRequests} - {ContractConstraints.MaxRequests}");
+    if (r.MaxRequests < DomainRules.Contract.MinRequests || r.MaxRequests > DomainRules.Contract.MaxRequests)
+      throw new ValueOutOfRangeAppException($"Ilość zgłoszeń wykracza poza zakres {DomainRules.Contract.MinRequests} - {DomainRules.Contract.MaxRequests}");
 
     if (r.RecruitmentDeadline <= DateOnly.FromDateTime(DateTime.UtcNow))
       throw new BadRequestAppException("Niepoprawny deadline ogłoszenia");
