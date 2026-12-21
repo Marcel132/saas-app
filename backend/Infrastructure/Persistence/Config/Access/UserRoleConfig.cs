@@ -7,7 +7,7 @@ public class UserRoleConfig : IEntityTypeConfiguration<UserRole>
 {
   public void Configure(EntityTypeBuilder<UserRole> builder)
   {
-    builder.ToTable("user_roles");
+    builder.ToTable("user_roles", DbSchemas.Access);
     builder.HasKey(x => new
     {
       x.UserId,
@@ -37,7 +37,7 @@ public class UserRoleConfig : IEntityTypeConfiguration<UserRole>
       .HasOne(x => x.Role)
       .WithMany()
       .HasForeignKey(x => x.RoleId)
-      .OnDelete(DeleteBehavior.Cascade);
+      .OnDelete(DeleteBehavior.Restrict);
 
 
   }

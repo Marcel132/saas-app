@@ -23,8 +23,8 @@ public class UserRole
   private static void ValidateRequiredFields(Guid userId, Guid roleId)
   {
     if (userId == Guid.Empty)
-      throw new BadRequestAppException("User ID jest puste");
+      throw new BadRequestAppException("User Id cannot be empty");
     if (roleId == Guid.Empty)
-      throw new BadRequestAppException("Role ID jest puste");
+      throw new BadRequestAppException("Role Id cannot be empty");
   }
 }
