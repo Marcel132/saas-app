@@ -7,6 +7,7 @@ public class ContractAssignment
   public Guid PentesterId { get; private set; }
   public DateTime AssignedAt { get; private set; }
   public bool IsActive { get; private set; }
+  public DateTime? DeactivatedAt { get; private set; }
 
   private ContractAssignment() { } // EF
 
@@ -26,9 +27,10 @@ public class ContractAssignment
 
   public void Deactivate()
   {
-    if (!IsActive)
+    if (!IsActive || DeactivatedAt is not null)
       throw new BadRequestAppException("Nie można wyłączyć nieaktywnego przypisania");
 
     IsActive = false;
+    DeactivatedAt = DateTime.UtcNow;
   }
 }

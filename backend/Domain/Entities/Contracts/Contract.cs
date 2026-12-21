@@ -73,24 +73,28 @@ public class Contract
     if (title is null && description is null)
       throw new InvalidOperationAppException("Brak danych do aktualizacji");
 
+    string? newTitle = null;
     if (title is not null)
     {
       var trimmedTitle = title.Trim();
-      if (string.IsNullOrWhiteSpace(trimmedTitle) || trimmedTitle.Length > MaxLengths.Contracts.Title)
+      if (trimmedTitle.Length == 0 || trimmedTitle.Length > MaxLengths.Contracts.Title)
         throw new BadRequestAppException($"Błędna długość tytułu (1 - {MaxLengths.Contracts.Title} znaków)");
 
-      Title = trimmedTitle;
+      newTitle = trimmedTitle;
     }
 
+    string? newDescription = null;
     if (description is not null)
     {
       var trimmedDescription = description.Trim();
-      if (string.IsNullOrWhiteSpace(trimmedDescription) || trimmedDescription.Length > MaxLengths.Contracts.Description)
+      if (trimmedDescription.Length == 0 || trimmedDescription.Length > MaxLengths.Contracts.Description)
         throw new BadRequestAppException($"Błędna długość opisu (1 - {MaxLengths.Contracts.Description} znaków)");
 
-      Description = trimmedDescription;
+      newDescription = trimmedDescription;
     }
 
+    if (newTitle is not null) Title = newTitle;
+    if (newDescription is not null) Description = newDescription;
     UpdatedAt = DateTime.UtcNow;
   }
   public void UpdatePrice(decimal newPrice)
