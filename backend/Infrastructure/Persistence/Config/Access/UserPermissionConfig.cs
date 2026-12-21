@@ -8,7 +8,7 @@ public class UserPermissionConfig : IEntityTypeConfiguration<UserPermission>
 {
   public void Configure(EntityTypeBuilder<UserPermission> builder)
   {
-    builder.ToTable("user_permissions");
+    builder.ToTable("user_permissions", DbSchemas.Access);
     builder.HasKey(x => new
     {
       x.UserId,

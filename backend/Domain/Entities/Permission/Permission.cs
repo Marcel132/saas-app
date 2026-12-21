@@ -35,7 +35,7 @@ public class Permission
   public void Deactivate()
   {
     if (!IsActive)
-      throw new InvalidOperationAppException("Permission is already deactive");
+      throw new InvalidOperationAppException("User permission is already inactive.");
 
     IsActive = false;
   }
