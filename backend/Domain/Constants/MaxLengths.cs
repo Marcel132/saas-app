@@ -41,4 +41,9 @@ public static class MaxLengths
     public const int Code = Resource + Action + 1;
     public const int Description = 200;
   }
+  public static class Role
+  {
+    public const int Code = 50;
+    public const int Name = 50;
+  }
 }

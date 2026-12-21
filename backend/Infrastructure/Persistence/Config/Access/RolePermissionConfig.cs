@@ -8,7 +8,7 @@ public class RolePermissionConfig : IEntityTypeConfiguration<RolePermission>
 {
   public void Configure(EntityTypeBuilder<RolePermission> builder)
   {
-    builder.ToTable("role_permissions");
+    builder.ToTable("role_permissions", DbSchemas.Access);
     builder.HasKey(x => new
     {
       x.RoleId, 
