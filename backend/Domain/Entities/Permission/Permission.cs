@@ -1,3 +1,4 @@
+using backend.Domain.Constants;
 using backend.Domain.Entities.Records;
 
 namespace backend.Domain.Entities;
@@ -65,7 +66,7 @@ public class Permission
 
   private static void ValidatePermission(PermissionRecord data)
   {
-    if (data.Action.Length > 50 || data.Resource.Length > 50 || data.Description.Length > 200)
+    if (data.Action.Length > MaxLengths.Permission.Action || data.Resource.Length > MaxLengths.Permission.Resource || data.Description.Length > MaxLengths.Permission.Description)
     {
       throw new BadRequestAppException("One or more parameters exceed maximum length.");
     }

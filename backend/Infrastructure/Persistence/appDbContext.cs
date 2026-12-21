@@ -7,8 +7,8 @@ public class AppDbContext : DbContext
 
   public DbSet<CompanyProfile> CompanyProfiles => Set<CompanyProfile>();
   public DbSet<PentesterProfile> PentesterProfiles => Set<PentesterProfile>();
-  public DbSet<PentesterCertificate> PentesterCertificates => Set<PentesterCertificate>();
-  public DbSet<PentesterSpecialization> PentesterSpecializations => Set<PentesterSpecialization>();
+  public DbSet<PentesterCertificate> PentesterCertificate => Set<PentesterCertificate>();
+  public DbSet<PentesterSpecialization> PentesterSpecialization => Set<PentesterSpecialization>();
 
   public DbSet<Role> Roles => Set<Role>();
   public DbSet<Permission> Permissions => Set<Permission>();

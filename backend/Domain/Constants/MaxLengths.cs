@@ -33,4 +33,12 @@ public static class MaxLengths
     public const int DocumentVersion = 512;
     public const int Type = 50;
   }
+
+  public static class Permission
+  {
+    public const int Resource = 50;
+    public const int Action = 50;
+    public const int Code = Resource + Action + 1;
+    public const int Description = 200;
+  }
 }

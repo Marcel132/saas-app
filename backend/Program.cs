@@ -4,11 +4,13 @@ using backend.Api.Middlewares;
 using backend.Application.Config;
 using backend.Domain.Constants;
 using backend.Domain.Entities.Enum;
+using backend.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Migrations;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -35,13 +37,14 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddDbContext<AppDbContext>(options =>
   options.UseNpgsql(
-      builder.Configuration.GetConnectionString("DefaultConnection"),
-      o => o
-        .MapEnum<ContractStatus>("contract_status")
-        .MapEnum<ContractReportStatus>("report_status")
-        .MapEnum<ContractApplicationStatus>("application_status")
-        .MapEnum<RoleType>("role_type")
-        .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)
+    builder.Configuration.GetConnectionString("DefaultConnection"),
+    o => o
+      .MigrationsHistoryTable(HistoryRepository.DefaultTableName, DbSchemas.Migrations)
+      .MapEnum<ContractStatus>("contract_status")
+      .MapEnum<ContractReportStatus>("report_status")
+      .MapEnum<ContractApplicationStatus>("application_status")
+      .MapEnum<RoleType>("role_type")
+      .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)
   )
 );
 
