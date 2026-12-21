@@ -1,6 +1,8 @@
-using backend.Api.Http;
 using backend.Application.Abstractions.CQRS;
 using backend.Application.Features.Auth.Commands;
+using backend.Application.Features.Auth.Policies;
+using backend.Domain.Common;
+using backend.Domain.Constants;
 using backend.Domain.Entities;
 using backend.Domain.Entities.Enum;
 using backend.Domain.Entities.Records;
@@ -8,7 +10,7 @@ using backend.Domain.Interfaces;
 using backend.Domain.Interfaces.Repositories;
 using Moq;
 
-namespace Backend.Tests.UnitTests.Application.Features.Auth.Commands;
+namespace Backend.Tests.Application.Features.Auth.Commands;
 
 public sealed class UserAuthenticationServiceTests
 {
@@ -49,7 +51,7 @@ public sealed class UserAuthenticationServiceTests
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.Auth.InvalidCredentials));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.BadRequest));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Validation));
 
     mockUsers.Verify(
       x => x.GetByEmailAsync(
@@ -91,7 +93,7 @@ public sealed class UserAuthenticationServiceTests
     var policyError = new Error(
       DomainCodes.Auth.InvalidCredentials,
       "Nieprawidłowy email lub hasło",
-      HttpResponseState.Unauthorized
+      ErrorType.Unauthorized
     );
 
     mockUsers

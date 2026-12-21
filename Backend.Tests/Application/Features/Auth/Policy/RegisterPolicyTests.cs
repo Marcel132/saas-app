@@ -1,9 +1,10 @@
-using backend.Api.Http;
 using backend.Application.Features.Auth.Commands;
+using backend.Application.Features.Auth.Policies;
+using backend.Domain.Common;
+using backend.Domain.Constants;
 using backend.Domain.Entities.Enum;
-using backend.Domain.Policies;
 
-namespace Backend.Tests.UnitTests.Domain;
+namespace Backend.Tests.Application.Features.Auth.Policy;
 
 public sealed class RegisterPolicyTests
 {
@@ -20,7 +21,7 @@ public sealed class RegisterPolicyTests
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.User.AlreadyExists));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.BadRequest));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Validation));
   }
   [Test]
   public void CanRegisterPentester_ShouldReturnBadRequest_WhenNicknameAlreadyExists()
@@ -35,7 +36,7 @@ public sealed class RegisterPolicyTests
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.User.AlreadyExists));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.BadRequest));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Validation));
   }
   [Test]
   public void CanRegisterCompany_ShouldReturnBadRequest_WhenEmailAlreadyExists()
@@ -44,12 +45,13 @@ public sealed class RegisterPolicyTests
 
     var result = policy.CanRegisterCompany(
       true,
+      false,
       CreateCompanyCommand()
     );
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.User.AlreadyExists));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.BadRequest));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Validation));
   }
 
   [Test]
@@ -69,7 +71,7 @@ public sealed class RegisterPolicyTests
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.Validation.InvalidFormat));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.BadRequest));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Validation));
   }
 
   [Test]
@@ -90,7 +92,7 @@ public sealed class RegisterPolicyTests
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.Validation.InvalidFormat));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.BadRequest));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Validation));
   }
 
   [Test]
@@ -111,7 +113,7 @@ public sealed class RegisterPolicyTests
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.Validation.InvalidFormat));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.BadRequest));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Validation));
   }
 
   [Test]
@@ -126,13 +128,14 @@ public sealed class RegisterPolicyTests
     );
 
     var result = policy.CanRegisterCompany(
+      false,
       false, 
       command
     );
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.Validation.InvalidFormat));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.BadRequest));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Validation));
   }
 
   [Test]
@@ -158,6 +161,7 @@ public sealed class RegisterPolicyTests
     var command = CreateCompanyCommand();
     var result = policy.CanRegisterCompany(
       false,
+      false,
       command
     );
   
@@ -178,15 +182,12 @@ public sealed class RegisterPolicyTests
         Password: password,
         FirstName: firstName,
         LastName: lastName,
-        NickName: nickname,
+        Nickname: nickname,
         Phone: "123456789",
-        City: "Warsaw",
-        Country: "Poland",
-        PostalCode: "00-001",
-        Street: "Main Street 1",
         Bio: null,
         GithubUrl: null,
         LinkedinUrl: null,
+        WebsiteUrl: null,
         ExperienceLevel: ExperienceLevel.None,
         IpAddress: "127.0.0.1",
         UserAgent: "NUnit"

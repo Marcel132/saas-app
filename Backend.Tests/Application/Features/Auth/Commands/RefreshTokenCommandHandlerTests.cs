@@ -1,11 +1,12 @@
-using backend.Api.Http;
 using backend.Application.Features.Auth.Commands;
 using backend.Application.Features.Auth.Dto;
+using backend.Domain.Common;
+using backend.Domain.Constants;
 using backend.Domain.Entities;
 using backend.Domain.Interfaces.Features;
 using Moq;
 
-namespace Backend.Tests.UnitTests.Application.Features.Auth.Commands;
+namespace Backend.Tests.Application.Features.Auth.Commands;
 
 public sealed class RefreshTokenCommandHandlerTests
 {
@@ -50,7 +51,7 @@ public sealed class RefreshTokenCommandHandlerTests
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code ,Is.EqualTo(DomainCodes.Auth.TokenNotFound));
-    Assert.That(result.Error.State ,Is.EqualTo(HttpResponseState.NotFound));
+    Assert.That(result.Error.Type ,Is.EqualTo(ErrorType.NotFound));
 
     _mockSession.Verify(
       x => x.GetSessionByRefreshTokenAsync(
@@ -79,7 +80,7 @@ public sealed class RefreshTokenCommandHandlerTests
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.Auth.SessionNotFound));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.BadRequest));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Validation));
 
     _mockSession.Verify(
       x => x.GetSessionByRefreshTokenAsync(
@@ -123,7 +124,7 @@ public sealed class RefreshTokenCommandHandlerTests
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.Auth.TokenTampered));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.Forbidden));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Forbidden));
 
     _mockSession.Verify(
       x => x.GetSessionByRefreshTokenAsync(

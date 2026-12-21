@@ -1,10 +1,11 @@
-using backend.Api.Http;
+using backend.Application.Features.Auth.Policies;
+using backend.Domain.Common;
+using backend.Domain.Constants;
 using backend.Domain.Entities;
 using backend.Domain.Entities.Enum;
 using backend.Domain.Entities.Records;
-using backend.Domain.Policies;
 
-namespace Backend.Tests.UnitTests.Domain;
+namespace Backend.Tests.Application.Features.Auth.Policy;
 
 public sealed class LoginPolicyTests
 {
@@ -17,7 +18,7 @@ public sealed class LoginPolicyTests
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.Auth.InvalidCredentials));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.Unauthorized));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Unauthorized));
   }
 
   [Test]
@@ -33,7 +34,7 @@ public sealed class LoginPolicyTests
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.Auth.InvalidCredentials));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.Unauthorized));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Unauthorized));
   }
 
   [Test]
@@ -49,7 +50,7 @@ public sealed class LoginPolicyTests
 
     Assert.That(result.IsFailure, Is.True);
     Assert.That(result.Error.Code, Is.EqualTo(DomainCodes.Auth.InvalidCredentials));
-    Assert.That(result.Error.State, Is.EqualTo(HttpResponseState.Unauthorized));
+    Assert.That(result.Error.Type, Is.EqualTo(ErrorType.Unauthorized));
   }
 
 
