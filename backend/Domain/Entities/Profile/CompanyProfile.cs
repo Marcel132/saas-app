@@ -40,15 +40,15 @@ public class CompanyProfile
 
   public void Anonymize()
   {
-    Nip = $"del_{UserId:N}"[..20];
+    Nip = $"del_{UserId:N}";
     Name = string.Empty;
     Phone = string.Empty;
     Country = string.Empty;
     City = string.Empty;
     Street = string.Empty;
     PostalCode = string.Empty;
-    Bio = string.Empty;
-    WebsiteUrl = string.Empty;
+    Bio = null;
+    WebsiteUrl = null;
   }
 
   public void UpdateProfile(

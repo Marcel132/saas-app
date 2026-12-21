@@ -17,7 +17,7 @@ public static class MaxLengths
 
     public static class Business
     {
-      public const int Nip = 20;
+      public const int Nip = 40;
       public const int Name = 512;
       public const int CompanyAddress = 400;
     }

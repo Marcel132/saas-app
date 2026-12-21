@@ -167,4 +167,40 @@ public sealed class UserTests
     }
   }
 
+  [Test]
+  public void DeleteAccount_ShouldAnonymizeCompanyProfile_WhenProfileExists()
+  {
+    var user = CreateUser(role: RoleType.Company);
+
+    user.CreateCompanyProfile(new CompanyProfileRecord(
+      Nip: "1010101010",
+      Name: "Pentrax Sp.Zoo",
+      Phone: "+48 12 345 67 89",
+      Country: "Poland",
+      City: "Testowe miasto",
+      Street: "ul. Penetracyjna",
+      PostalCode: "01-000",
+      Bio: "Testowe bio",
+      WebsiteUrl: "[https://pentrax.example](https://pentrax.example)"
+    ));
+
+    user.DeleteAccount();
+
+    var profile = user.CompanyProfile;
+
+    using (Assert.EnterMultipleScope())
+    {
+      Assert.That(profile, Is.Not.Null);
+      Assert.That(profile!.Nip, Is.EqualTo($"del_{user.Id:N}"[..20]));
+      Assert.That(profile.Name, Is.Empty);
+      Assert.That(profile.Phone, Is.Empty);
+      Assert.That(profile.Country, Is.Empty);
+      Assert.That(profile.City, Is.Empty);
+      Assert.That(profile.Street, Is.Empty);
+      Assert.That(profile.PostalCode, Is.Empty);
+      Assert.That(profile.Bio, Is.Null);
+      Assert.That(profile.WebsiteUrl, Is.Null);
+    }
+
+  }
 }

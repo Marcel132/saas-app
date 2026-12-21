@@ -4,7 +4,7 @@ namespace backend.Domain.Constants;
 // dotnet ef migrations add / dotnet ef database update
 public static class CompanyProfileMaxLengths
 {
-  public const int Nip = 20;
+  public const int Nip = 40;
   public const int Name = 256;
   public const int Phone = 30;
   public const int Country = 100;
