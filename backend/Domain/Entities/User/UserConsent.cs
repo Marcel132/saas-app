@@ -35,6 +35,7 @@ public class UserConsent
     if (normalizedVersion.Length > MaxLengths.UserConsent.DocumentVersion)
       throw new BadRequestAppException();
 
+    Id = Guid.NewGuid();
     UserId = userId;
     Type = type;
     DocumentVersion = normalizedVersion;

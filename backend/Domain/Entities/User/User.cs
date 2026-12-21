@@ -151,26 +151,26 @@ public class User
   }
 
   public void DeactivateAccount() => IsActive = false;
-public void DeleteAccount()
-{
-  if (DeletedAt is not null)
-    return;
+  public void DeleteAccount()
+  {
+    if (DeletedAt is not null)
+      return;
 
-  DeactivateAccount();
-  DeletedAt = DateTime.UtcNow;
-  Email = $"deleted_{Id}@local";
-  PasswordHash = string.Empty;
-  IsEmailVerified = false;
-  FailedLoginAttempts = 0;
-  LoginBlockedUntil = null;
+    DeactivateAccount();
+    DeletedAt = DateTime.UtcNow;
+    Email = $"deleted_{Id}@local";
+    PasswordHash = string.Empty;
+    IsEmailVerified = false;
+    FailedLoginAttempts = 0;
+    LoginBlockedUntil = null;
 
-  foreach (var consent in _userConsents.Where(x => x.RevokedAt is null))
-    consent.CloseOnAccountDeletion();
+    foreach (var consent in _userConsents.Where(x => x.RevokedAt is null))
+      consent.CloseOnAccountDeletion();
 
-  SetNewActivity();
-  CompanyProfile?.Anonymize();
-  PentesterProfile?.Anonymize();
-}
+    SetNewActivity();
+    CompanyProfile?.Anonymize();
+    PentesterProfile?.Anonymize();
+  }
 
   public void AddRole(Guid roleId)
   {
