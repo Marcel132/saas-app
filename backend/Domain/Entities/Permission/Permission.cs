@@ -17,8 +17,10 @@ public class Permission
 
   public Permission(PermissionRecord data)
   {
-    data = NormalizeArguments(data);
+    if(data is null) throw new BadRequestAppException("Permission data is null");
+
     ValidateRequiredFields(data);
+    data = NormalizeArguments(data);
     ValidatePermission(data);
 
     Id = Guid.NewGuid();
@@ -33,14 +35,14 @@ public class Permission
   public void Deactivate()
   {
     if (!IsActive)
-      throw new InvalidOperationAppException("Permission is deactivated");
+      throw new InvalidOperationAppException("Permission is already deactive");
 
     IsActive = false;
   }
   public void Activate()
   {
     if (IsActive)
-      throw new InvalidOperationAppException("Permission is active");
+      throw new InvalidOperationAppException("Permission is already active");
     IsActive = true;
   }
 
@@ -54,35 +56,24 @@ public class Permission
       throw new BadRequestAppException("Description is invalid.");
   }
 
-  private static PermissionRecord NormalizeArguments(PermissionRecord data)
-  {
-    return data with
+  private static PermissionRecord NormalizeArguments(PermissionRecord data) => data with
     {
       Action = data.Action.Trim().ToLowerInvariant(),
       Resource = data.Resource.Trim().ToLowerInvariant(),
       Description = data.Description.Trim()
     };
-  }
-
+  
   private static void ValidatePermission(PermissionRecord data)
   {
     if (data.Action.Length > MaxLengths.Permission.Action || data.Resource.Length > MaxLengths.Permission.Resource || data.Description.Length > MaxLengths.Permission.Description)
-    {
       throw new BadRequestAppException("One or more parameters exceed maximum length.");
-    }
 
     if (!IsValidIdentifier(data.Action) || !IsValidIdentifier(data.Resource))
-    {
       throw new BadRequestAppException("One or more parameters are invalid.");
-    }
+    
   }
-  private static bool IsValidIdentifier(string str)
-  {
-    return str.All(c =>
-      char.IsLetterOrDigit(c)
-      || c == '_'
-      || c == '-');
-  }
+  private static bool IsValidIdentifier(string str) =>
+    str.All(c => c is (>= 'a' and <= 'z') or (>= '0' and <= '9') or '_' or '-');
 
 
 }
