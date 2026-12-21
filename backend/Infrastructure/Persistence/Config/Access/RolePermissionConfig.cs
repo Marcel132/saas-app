@@ -27,12 +27,12 @@ public class RolePermissionConfig : IEntityTypeConfiguration<RolePermission>
       .HasOne(x => x.Role)
       .WithMany()
       .HasForeignKey(x => x.RoleId)
-      .OnDelete(DeleteBehavior.Cascade);
+      .OnDelete(DeleteBehavior.Restrict);
 
     builder
       .HasOne(x => x.Permission)
       .WithMany()
       .HasForeignKey(x => x.PermissionId)
-      .OnDelete(DeleteBehavior.Cascade);
+      .OnDelete(DeleteBehavior.Restrict);
   }
 }
