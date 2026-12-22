@@ -79,7 +79,7 @@ public class User
       throw new InvalidOperationAppException();
 
     PentesterProfile.UpdateProfile(
-      firstName, lastName, nickname, phone, bio, githubUrl, linkedinUrl, websiteUrl
+      nickname, phone, bio, githubUrl, linkedinUrl, websiteUrl
     );
   }
 

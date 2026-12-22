@@ -47,6 +47,21 @@ public class CompanyProfile
       WebsiteUrl = NormalizeUrl(websiteUrl);
   }
 
+  public void UpdateBillingData(string? nip, string? name)
+  {
+    if (BillingData is null)
+      throw new BadRequestAppException();
+
+    BillingData.Update(nip, name);
+  }
+
+  public void UpdateAddress(string? countryCode, string? city, string? postalCode, string? street)
+  {
+    if (BillingData is null)
+      throw new BadRequestAppException();
+
+    BillingData.UpdateAddress(countryCode, city, postalCode, street);
+  }
   public void SetBillingData(CompanyBillingData data)
   {
     BillingData = data ?? throw new BadRequestAppException();

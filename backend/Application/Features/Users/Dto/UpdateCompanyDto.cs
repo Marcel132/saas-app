@@ -15,19 +15,19 @@ public sealed record UpdateCompanyDto
   public string? Phone { get; init; }
 
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(MaxLengths.Profile.Company.BillingData.Address.City)]
+  [StringLength(MaxLengths.Profile.BillingAddress.City)]
   public string? City { get; init; }
 
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(MaxLengths.Profile.Company.BillingData.Address.CountryCode)]
+  [StringLength(MaxLengths.Profile.BillingAddress.CountryCode)]
   public string? Country { get; init; }
 
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(MaxLengths.Profile.Company.BillingData.Address.PostalCode)]
+  [StringLength(MaxLengths.Profile.BillingAddress.PostalCode)]
   public string? PostalCode { get; init; }
 
   [RegularExpression(@"^[^<>]*$")]
-  [StringLength(MaxLengths.Profile.Company.BillingData.Address.Street)]
+  [StringLength(MaxLengths.Profile.BillingAddress.Street)]
   public string? Street { get; init; }
 
   [RegularExpression(@"^[^<>]*$")]

@@ -62,22 +62,22 @@ public class CompanyProfileConfig : IEntityTypeConfiguration<CompanyProfile>
       {
         x.Property(x => x.CountryCode)
           .HasColumnName("country_code")
-          .HasMaxLength(MaxLengths.Profile.Company.BillingData.Address.CountryCode)
+          .HasMaxLength(MaxLengths.Profile.BillingAddress.CountryCode)
           .IsRequired();
 
         x.Property(x => x.City)
           .HasColumnName("city")
-          .HasMaxLength(MaxLengths.Profile.Company.BillingData.Address.City)
+          .HasMaxLength(MaxLengths.Profile.BillingAddress.City)
           .IsRequired();
 
         x.Property(x => x.PostalCode)
           .HasColumnName("postal_code")
-          .HasMaxLength(MaxLengths.Profile.Company.BillingData.Address.PostalCode)
+          .HasMaxLength(MaxLengths.Profile.BillingAddress.PostalCode)
           .IsRequired();
 
         x.Property(x => x.Street)
           .HasColumnName("street")
-          .HasMaxLength(MaxLengths.Profile.Company.BillingData.Address.Street)
+          .HasMaxLength(MaxLengths.Profile.BillingAddress.Street)
           .IsRequired();
       });
     });

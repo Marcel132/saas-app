@@ -33,8 +33,8 @@ public class UserQueryRepository : IUserQueryRepository
       .Select(u => new UserPublicPentesterDto
       {
         Id = u.Id,
-        FirstName = u.PentesterProfile!.FirstName,
-        LastName = u.PentesterProfile.LastName,
+        FirstName = u.PentesterProfile!.PrivateData.FirstName,
+        LastName = u.PentesterProfile.PrivateData.LastName,
         Nickname = u.PentesterProfile.Nickname,
         Bio = u.PentesterProfile.Bio,
         GithubUrl = u.PentesterProfile.GithubUrl,
@@ -66,8 +66,8 @@ public class UserQueryRepository : IUserQueryRepository
         IsActive = u.IsActive,
         CreatedAt = u.CreatedAt,
 
-        FirstName = u.PentesterProfile!.FirstName,
-        LastName = u.PentesterProfile.LastName,
+        FirstName = u.PentesterProfile!.PrivateData.FirstName,
+        LastName = u.PentesterProfile.PrivateData.LastName,
         Nickname = u.PentesterProfile.Nickname,
         Phone = u.PentesterProfile.Phone,
 
@@ -81,7 +81,7 @@ public class UserQueryRepository : IUserQueryRepository
           ? new PentesterBusinessDataDto(
             u.PentesterProfile.Business.Nip,
             u.PentesterProfile.Business.Name,
-            u.PentesterProfile.Business.CompanyAddress)
+            u.PentesterProfile.Business.CompanyAddress.City)
           : null,
         PrivateData = u.PentesterProfile.PrivateData != null
           ? new PentesterPrivateDataDto(

@@ -15,18 +15,17 @@ public static class MaxLengths
 
     public static class Pentester
     {
-      public const int FirstName = 100;
-      public const int LastName = 100;
       public const int Nickname = 100;
 
       public static class Business
       {
         public const int Name = 512;
-        public const int CompanyAddress = 400;
       }
 
       public static class PrivateData
       {
+        public const int FirstName = 100;
+        public const int LastName = 100;
         public const int ResidentialAddress = 400;
       }
     }
@@ -38,19 +37,16 @@ public static class MaxLengths
       public static class BillingData
       {
         public const int Name = 512;
-        
-        public static class Address
-        {
-          public const int CountryCode = 2;
-          public const int City = 100;
-          public const int PostalCode = 20;
-          public const int Street = 100;
-          
-          
-        }
       }
     }
 
+    public static class BillingAddress
+    {
+      public const int CountryCode = 2;
+      public const int City = 100;
+      public const int PostalCode = 20;
+      public const int Street = 100;
+    }
   }
 
   
