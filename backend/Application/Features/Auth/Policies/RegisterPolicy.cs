@@ -40,16 +40,16 @@ public class RegisterPolicy : IRegisterPolicy
         ErrorType.Validation
       ));
 
-    if (CredentialsFormatValidator.ContainsAnyOf(req.Password, [req.Email, req.FirstName, req.LastName]))
+    if (CredentialsFormatValidator.ContainsAnyOf(req.Password, [req.Email, req.Nickname]))
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidFormat,
-        "Zły format: Hasło zawiera Email i/lub Imię i/lub Nazwisko",
+        "Zły format: Hasło zawiera Email i/lub Pseudnonim",
         ErrorType.Validation
       ));
 
     return Result.Success();
   }
-  public Result CanRegisterCompany(bool emailAlreadyExists, bool nipAlreadyExists, RegisterCompanyCommand req)
+  public Result CanRegisterCompany(bool emailAlreadyExists, bool publicNameExists, RegisterCompanyCommand req)
   {
     if (emailAlreadyExists)
       return Result.Failure(new Error(
@@ -57,14 +57,13 @@ public class RegisterPolicy : IRegisterPolicy
         "Błędne dane",
         ErrorType.Validation
       ));
-    
-    if(nipAlreadyExists)
+    if (publicNameExists)
       return Result.Failure(new Error(
         DomainCodes.User.AlreadyExists,
-        "Błedne dane",
+        "Błędne dane",
         ErrorType.Validation
       ));
-
+    
     if (!CredentialsFormatValidator.IsValidEmailFormat(req.Email))
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidFormat,
@@ -79,20 +78,13 @@ public class RegisterPolicy : IRegisterPolicy
         ErrorType.Validation
       ));
 
-    if (CredentialsFormatValidator.ContainsAnyOf(req.Password, [req.Email, req.Name]))
+    if (CredentialsFormatValidator.ContainsAnyOf(req.Password, [req.Email, req.PublicName]))
       return Result.Failure(new Error(
         DomainCodes.Validation.InvalidFormat,
         "Zły format: Hasło zawiera Email i/lub Nazwę Firmy",
         ErrorType.Validation
       ));
     
-    if(!CredentialsFormatValidator.IsValidNip(req.Nip))
-      return Result.Failure(new Error(
-        DomainCodes.Validation.InvalidFormat,
-        "Zły format: Nip nie może być w formacie xxx-xxx-xx-xx",
-        ErrorType.Validation
-      ));
-
     return Result.Success();
   }
 }

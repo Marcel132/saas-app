@@ -8,8 +8,9 @@ namespace backend.Domain.Interfaces.Repositories;
 /// </summary>
 public interface IUserRepository
 {
-    Task<bool> ExistsByEmailAsync(string email, CancellationToken ct);
+    Task<bool> ExistsByEmailAsync(string mail, CancellationToken ct);
     Task<bool> ExistsByNicknameAsync(string nickname, CancellationToken ct);
+    Task<bool> ExistsByPublicNameAsync(string publicName, CancellationToken ct);
     Task<bool> ExistsByNipAsync(string nip, CancellationToken ct);
     Task<User?> GetByEmailAsync(string email, CancellationToken ct);
     Task<User?> GetByIdAsync(Guid id, CancellationToken ct);

@@ -49,8 +49,6 @@ public class AuthController(IDispatcher dispatcher) : BaseApiController(dispatch
     var command = new RegisterPentesterCommand(
       Email: req.Email,
       Password: req.Password,
-      FirstName: req.FirstName,
-      LastName: req.LastName,
       Nickname: req.Nickname,
       Phone: req.Phone,
       Bio: req.Bio,
@@ -86,15 +84,10 @@ public class AuthController(IDispatcher dispatcher) : BaseApiController(dispatch
     var command = new RegisterCompanyCommand(
       Email: req.Email,
       Password: req.Password,
-      Nip: "",
-      Name: "",
+      PublicName: req.PublicName,
       Phone: req.Phone,
-      City: "",
-      Country: "",
-      PostalCode: "",
-      Street: "",
-      Bio: req.Bio ?? string.Empty,
-      WebsiteUrl: req.WebsiteUrl ?? string.Empty,
+      Bio: req.Bio,
+      WebsiteUrl: req.WebsiteUrl,
       IpAddress: UserIpAddress,
       UserAgent: UserAgent
     );

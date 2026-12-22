@@ -35,6 +35,16 @@ public class UserRepository : IUserRepository
         ct
       );
   }
+  public async Task<bool> ExistsByPublicNameAsync(string publicName, CancellationToken ct)
+  {
+    return await _context.Users
+      .AsNoTracking()
+      .AnyAsync(u => 
+        u.CompanyProfile != null &&
+        string.Equals(u.CompanyProfile.PublicName, publicName),
+        ct
+      );
+  }
   public async Task<bool> ExistsByNipAsync(string nip, CancellationToken ct)
   {
     return await _context.Users

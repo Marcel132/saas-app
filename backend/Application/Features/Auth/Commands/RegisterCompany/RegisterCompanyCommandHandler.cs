@@ -38,10 +38,10 @@ public sealed class RegisterCompanyCommandHandler : ICommandHandler<RegisterComp
   {
     var normalizedEmail = req.Email.Trim().ToLowerInvariant();
     var emailExists = await _userRepo.ExistsByEmailAsync(normalizedEmail, ct);
-    var normalizedNip = req.Nip.Trim().ToLowerInvariant();
-    var nipExists = await _userRepo.ExistsByNipAsync(normalizedNip, ct);
+    var normalizedPublicName = req.PublicName.Trim();
+    var publicNameExists = await _userRepo.ExistsByPublicNameAsync(normalizedPublicName, ct);
 
-    var policyResult = _policy.CanRegisterCompany(emailExists, nipExists, req);
+    var policyResult = _policy.CanRegisterCompany(emailExists, publicNameExists, req);
     if(policyResult.IsFailure)
       return Result<CredentialsDto>.Failure(policyResult.Error);
     
@@ -53,10 +53,10 @@ public sealed class RegisterCompanyCommandHandler : ICommandHandler<RegisterComp
       Role: RoleType.Company
     );
     var profileRecord = new CompanyProfileRecord(
-      PublicName: req.Name,
+      PublicName: req.PublicName,
       Phone: req.Phone,
-      Bio: req.Bio ?? string.Empty,
-      WebsiteUrl: req.WebsiteUrl ?? string.Empty,
+      Bio: req.Bio,
+      WebsiteUrl: req.WebsiteUrl,
       BillingData: null
     );
 
