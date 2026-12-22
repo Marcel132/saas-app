@@ -9,7 +9,8 @@ public interface IUserQueryRepository
 
   Task<RoleType> GetRoleTypeAsync(Guid userId, CancellationToken ct);
 
-  Task<UserPublicPentesterDto?> GetPentesterByIdAsync(Guid userId, CancellationToken ct);
+  Task<CompanyPublicDto?> GetPublicCompanyProfileByIdAsync(Guid userId, CancellationToken ct);
+  Task<PentesterPublicDto?> GetPublicPentesterProfileByIdAsync(Guid userId, CancellationToken ct);
 
   Task<PentesterPrivateDto> GetCurrentPentesterAsync(Guid userId, CancellationToken ct);
   Task<CompanyPrivateDto> GetCurrentCompanyAsync(Guid userId, CancellationToken ct);

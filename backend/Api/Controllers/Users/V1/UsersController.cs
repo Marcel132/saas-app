@@ -18,21 +18,41 @@ namespace backend.Api.Controllers.Users.V1;
 public class UsersController(IDispatcher dispatcher) : BaseApiController(dispatcher)
 {
   [HasPermission(Permissions.Users.Read)]
-  [HttpGet("{userId:guid}")]
-  public async Task<IActionResult> GetPentesterById([FromRoute] Guid userId, CancellationToken ct)
+  [HttpGet("pentesters/{userId:guid}")]
+  public async Task<IActionResult> GetPentesterProfileById([FromRoute] Guid userId, CancellationToken ct)
   {
-    var query = new GetPentesterByIdQuery(
-      UserId: userId,
-      CurrentUserId: CurrentUserId
+    var query = new GetPentesterProfileByIdQuery(
+      CurrentUserId,
+      TargetUserId: userId
     );
-    var result = await Dispatcher.QueryAsync<GetPentesterByIdQuery, UserPublicPentesterDto>(query, ct);
+
+    var result = await Dispatcher.QueryAsync<GetPentesterProfileByIdQuery, PentesterPublicDto>(query, ct);
 
     return result.ToActionResult(
       HttpContext,
-      "Pobrano użytkownika",
+      "Pobrano profil pentestera",
       DomainCodes.User.Retrieved
-      );
+    );
   }
+
+  [HasPermission(Permissions.Users.Read)]
+  [HttpGet("companies/{userId:guid}")]
+  public async Task<IActionResult> GetCompanyProfileById([FromRoute] Guid userId, CancellationToken ct)
+  {
+    var query = new GetCompanyProfileByIdQuery(
+      CurrentUserId,
+      TargetUserId: userId
+    );
+
+    var result = await Dispatcher.QueryAsync<GetCompanyProfileByIdQuery, CompanyPublicDto>(query, ct);
+
+    return result.ToActionResult(
+      HttpContext,
+      "Pobrano profil firmy",
+      DomainCodes.User.Retrieved
+    );
+  }
+
 
   [HasPermission(Permissions.Profile.Read)]
   [HttpGet("me")]

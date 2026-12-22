@@ -60,6 +60,7 @@ public static class ServiceExtension
 
 
     services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
+    services.AddScoped<ITokenHasher, TokenHasher>();
     services.AddScoped<IUnitOfWork, UnitOfWork>();
     services.AddScoped<IAuthSessionService, AuthSessionService>();
 

@@ -25,33 +25,40 @@ public class UserQueryRepository : IUserQueryRepository
 
     return user.RoleType;
   }
-  public async Task<UserPublicPentesterDto?> GetPentesterByIdAsync(Guid userId, CancellationToken ct)
+  public async Task<PentesterPublicDto?> GetPublicPentesterProfileByIdAsync(Guid userId, CancellationToken ct)
   {
-    return await _context.Users
+    return await _context.PentesterProfiles
       .AsNoTracking()
-      .Where(u => u.Id == userId && u.IsActive && u.PentesterProfile != null)
-      .Select(u => new UserPublicPentesterDto
+      .Where(x => x.UserId == userId && x.User.IsActive)
+      .Select(x => new PentesterPublicDto
       {
-        Id = u.Id,
-        FirstName = u.PentesterProfile!.PrivateData.FirstName,
-        LastName = u.PentesterProfile.PrivateData.LastName,
-        Nickname = u.PentesterProfile.Nickname,
-        Bio = u.PentesterProfile.Bio,
-        GithubUrl = u.PentesterProfile.GithubUrl,
-        LinkedinUrl = u.PentesterProfile.LinkedinUrl,
-        WebsiteUrl = u.PentesterProfile.WebsiteUrl,
-        Experience = u.PentesterProfile.Experience,
-        IsBusiness = u.PentesterProfile.Business != null,
-        Certificates = u.PentesterProfile.Certificates
-          .Select(c => c.Certificate)
-          .ToList(),
-        Specializations = u.PentesterProfile.Specializations
-          .Select(s => s.Specialization)
-          .ToList(),
-        CreatedAt = u.CreatedAt
+        Nickname = x.Nickname,
+        UserId = x.UserId,
+        Bio = x.Bio,
+        GithubUrl = x.GithubUrl,
+        LinkedinUrl = x.LinkedinUrl,
+        WebsiteUrl = x.WebsiteUrl,
+        ExperienceLevel = x.Experience,
+        IsBusiness = x.Business != null
       })
       .FirstOrDefaultAsync(ct);
   }
+  public async Task<CompanyPublicDto?> GetPublicCompanyProfileByIdAsync(Guid userId, CancellationToken ct)
+  {
+    return await _context.CompanyProfiles
+      .AsNoTracking()
+      .Where(x => x.UserId == userId && x.User.IsActive)
+      .Select(x => new CompanyPublicDto
+      {
+        PublicName = x.PublicName,
+        Bio = x.Bio,
+        UserId = x.UserId,
+        WebsiteUrl = x.WebsiteUrl
+      })
+      .FirstOrDefaultAsync(ct);
+  }
+
+  [Obsolete]
   public async Task<PentesterPrivateDto> GetCurrentPentesterAsync(Guid userId, CancellationToken ct)
   {
     return await _context.Users
@@ -69,7 +76,6 @@ public class UserQueryRepository : IUserQueryRepository
         FirstName = u.PentesterProfile!.PrivateData.FirstName,
         LastName = u.PentesterProfile.PrivateData.LastName,
         Nickname = u.PentesterProfile.Nickname,
-        Phone = u.PentesterProfile.Phone,
 
         Bio = u.PentesterProfile.Bio,
         GithubUrl = u.PentesterProfile.GithubUrl,
@@ -96,15 +102,6 @@ public class UserQueryRepository : IUserQueryRepository
         Specializations = u.PentesterProfile.Specializations
           .Select(s => s.Specialization)
           .ToList(),
-
-        Roles = u.UserRoles
-          .Join(_context.Roles, ur => ur.RoleId, r => r.Id, (ur, r) => r.Name)
-          .ToHashSet(),
-        Permissions = u.UserRoles
-          .Select(ur => ur.RoleId)
-          .Join(_context.RolePermissions, roleId => roleId, rp => rp.RoleId, (roleId, rp) => rp.PermissionId)
-          .Join(_context.Permissions, permId => permId, p => p.Id, (permId, p) => p.Code)
-          .ToHashSet()
       })
       .FirstOrDefaultAsync(ct)
       ?? throw new NotFoundAppException();
@@ -124,18 +121,8 @@ public class UserQueryRepository : IUserQueryRepository
 
         Nip = u.CompanyProfile!.BillingData.Nip,
         Name = u.CompanyProfile.BillingData.Name,
-        Phone = u.CompanyProfile.Phone,
         Bio = u.CompanyProfile.Bio,
         WebsiteUrl = u.CompanyProfile.WebsiteUrl,
-
-        Roles = u.UserRoles
-          .Join(_context.Roles, ur => ur.RoleId, r => r.Id, (ur, r) => r.Name)
-          .ToHashSet(),
-        Permissions = u.UserRoles
-          .Select(ur => ur.RoleId)
-          .Join(_context.RolePermissions, roleId => roleId, rp => rp.RoleId, (roleId, rp) => rp.PermissionId)
-          .Join(_context.Permissions, permId => permId, p => p.Id, (permId, p) => p.Code)
-          .ToHashSet()
       })
       .FirstOrDefaultAsync(ct)
       ?? throw new NotFoundAppException();
