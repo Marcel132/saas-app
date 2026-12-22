@@ -9,7 +9,7 @@ public class SessionConfig : IEntityTypeConfiguration<Session>
 {
   public void Configure(EntityTypeBuilder<Session> builder)
   {
-    builder.ToTable("sessions");
+    builder.ToTable("sessions", DbSchemas.Identity);
     builder.HasKey(x => x.Id);
 
     builder.Property(x => x.Id)

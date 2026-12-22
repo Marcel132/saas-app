@@ -14,9 +14,9 @@ public class CompanyProfileConfig : IEntityTypeConfiguration<CompanyProfile>
       t.HasCheckConstraint(
         "ck_profile_companies_billing_all_or_none",
         """
-        (nip IS NULL AND name IS NULL AND country_code IS NULL AND city IS NULL AND postal_code IS NULL AND street IS NULL)
+        (billing_nip IS NULL AND billing_name IS NULL AND country_code IS NULL AND city IS NULL AND postal_code IS NULL AND street IS NULL)
         OR
-        (nip IS NOT NULL AND name IS NOT NULL AND country_code IS NOT NULL AND city IS NOT NULL AND postal_code IS NOT NULL AND street IS NOT NULL)
+        (billing_nip IS NOT NULL AND billing_name IS NOT NULL AND country_code IS NOT NULL AND city IS NOT NULL AND postal_code IS NOT NULL AND street IS NOT NULL)
         """
       );
     });
