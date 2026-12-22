@@ -1,4 +1,5 @@
 using backend.Domain.Entities;
+using backend.Domain.Interfaces;
 using backend.Domain.Interfaces.Repositories;
 using backend.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
@@ -8,9 +9,11 @@ namespace backend.Infrastructure.Persistence.Repositories;
 public class SessionQueryRepository : ISessionQueryRepository
 {
   private readonly AppDbContext _context;
-  public SessionQueryRepository(AppDbContext context)
+  private readonly ITokenHasher _hasher;
+  public SessionQueryRepository(AppDbContext context, ITokenHasher hasher)
   {
     _context = context;
+    _hasher = hasher;
   }
 
   public async Task<Session?> GetActiveSessionAsync(Guid userId, CancellationToken ct)
@@ -39,10 +42,8 @@ public class SessionQueryRepository : ISessionQueryRepository
        )
       .ToListAsync(ct);
   }
-  public async Task<Session?> GetSessionByRefreshTokenAsync(string refreshToken, CancellationToken ct)
+  public async Task<Session?> GetSessionByRefreshTokenAsync(string refreshTokenHash, CancellationToken ct)
   {
-    var refreshTokenHash = TokenHasher.HashToken(refreshToken);
-
     return await _context.Sessions
       .Where(s => s.RefreshTokenHash == refreshTokenHash)
       .FirstOrDefaultAsync(ct);

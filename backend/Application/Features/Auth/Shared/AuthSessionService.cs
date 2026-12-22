@@ -9,16 +9,19 @@ public class AuthSessionService : IAuthSessionService
 {
   private readonly ISessionRepository _sessionRepository;
   private readonly ISessionQueryRepository _sessionQueryRepository;
+  private readonly ITokenHasher _hasher;
   private readonly IUnitOfWork _unitOfWork;
 
   public AuthSessionService(
     ISessionRepository sessionRepository,
     ISessionQueryRepository sessionQueryRepository,
+    ITokenHasher hasher,
     IUnitOfWork unitOfWork
   )
   {
     _sessionRepository = sessionRepository;
     _sessionQueryRepository = sessionQueryRepository;
+    _hasher = hasher;
     _unitOfWork = unitOfWork;
   }
   
@@ -30,9 +33,11 @@ public class AuthSessionService : IAuthSessionService
     CancellationToken ct
   )
   {
+    var refreshTokenHash = ValidateAndHashToken(refreshToken);
+
     var session = Session.Create(
       userId,
-      refreshToken,
+      refreshTokenHash,
       userAgent,
       deviceIp
     );
@@ -62,7 +67,8 @@ public class AuthSessionService : IAuthSessionService
 
   public async Task<Session?> GetSessionByRefreshTokenAsync(string refreshToken, CancellationToken ct)
   {
-    return await _sessionQueryRepository.GetSessionByRefreshTokenAsync(refreshToken, ct);
+    var refreshTokenHash = ValidateAndHashToken(refreshToken);
+    return await _sessionQueryRepository.GetSessionByRefreshTokenAsync(refreshTokenHash, ct);
   }
   public async Task RevokeSessionByIdAsync(Guid userId, long sessionId, long? replacedByTokenId, CancellationToken ct)
   {
@@ -75,7 +81,8 @@ public class AuthSessionService : IAuthSessionService
   }
   public async Task RevokeActiveSessionAsync(string refreshToken, long? replacedByTokenId, CancellationToken ct)
   {
-    var session = await _sessionQueryRepository.GetSessionByRefreshTokenAsync(refreshToken, ct);
+    var refreshTokenHash = ValidateAndHashToken(refreshToken);
+    var session = await _sessionQueryRepository.GetSessionByRefreshTokenAsync(refreshTokenHash, ct);
 
     if (session is null)
       return;
@@ -92,5 +99,13 @@ public class AuthSessionService : IAuthSessionService
   public async Task SetReplacedByAndRevokedAsync(long oldSessionId, long newSessionId, CancellationToken ct)
   {
     await _sessionRepository.SetReplacedByAndRevokedAsync(oldSessionId, newSessionId, ct);
+  }
+
+  private string ValidateAndHashToken(string token)
+  {
+    if (string.IsNullOrWhiteSpace(token))
+      throw new BadRequestAppException("Token is empty");
+    
+    return _hasher.HashToken(token);
   }
 }
