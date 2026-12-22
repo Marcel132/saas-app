@@ -1,3 +1,4 @@
+using backend.Domain.Constants;
 using backend.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -15,10 +16,12 @@ public class SessionConfig : IEntityTypeConfiguration<Session>
       .HasColumnName("id");
 
     builder.Property(x => x.UserId)
-      .HasColumnName("user_id");
+      .HasColumnName("user_id")
+      .IsRequired();
     
     builder.Property(x => x.RefreshTokenHash)
       .HasColumnName("refresh_token_hash")
+      .HasMaxLength(MaxLengths.Session.RefreshTokenHash)
       .IsRequired();
 
     builder.Property(x => x.CreatedAt)
@@ -30,12 +33,10 @@ public class SessionConfig : IEntityTypeConfiguration<Session>
       .IsRequired();
 
     builder.Property(x => x.Revoked)
-      .HasDefaultValue(false)
       .HasColumnName("revoked")
       .IsRequired();
 
     builder.Property(x => x.Used)
-      .HasDefaultValue(false)
       .HasColumnName("used")
       .IsRequired();
 
@@ -44,12 +45,12 @@ public class SessionConfig : IEntityTypeConfiguration<Session>
 
     builder.Property(x => x.IpAddress)
       .HasColumnName("ip_address")
-      .HasMaxLength(45)
+      .HasMaxLength(MaxLengths.Session.IpAddress)
       .IsRequired();
 
     builder.Property(x => x.UserAgent)
       .HasColumnName("user_agent")
-      .HasMaxLength(1024)
+      .HasMaxLength(MaxLengths.Session.UserAgent)
       .IsRequired();
 
     builder.HasIndex(x => x.UserId);

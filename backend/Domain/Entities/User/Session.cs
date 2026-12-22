@@ -1,4 +1,4 @@
-using backend.Infrastructure.Security;
+using backend.Domain.Constants;
 
 namespace backend.Domain.Entities;
 
@@ -20,22 +20,36 @@ public class Session
   public User User { get; private set; } = null!;
 
   public static Session Create(
-      Guid userId,
-      string refreshToken,
-      string userAgent,
-      string ipAddress
-    )
+    Guid userId,
+    string refreshTokenHash,
+    string userAgent,
+    string ipAddress)
   {
+    if (userId == Guid.Empty || string.IsNullOrWhiteSpace(refreshTokenHash))
+      throw new BadRequestAppException();
+
+    if (refreshTokenHash.Length > MaxLengths.Session.RefreshTokenHash)
+      throw new BadRequestAppException();
+
+    var normalizedAgent = string.IsNullOrWhiteSpace(userAgent) ? "unknown" : userAgent.Trim();
+    if (normalizedAgent.Length > MaxLengths.Session.UserAgent)
+      normalizedAgent = normalizedAgent[..MaxLengths.Session.UserAgent];
+
+    var normalizedIp = string.IsNullOrWhiteSpace(ipAddress) ? "unknown" : ipAddress.Trim();
+    
+    if (normalizedIp.Length > MaxLengths.Session.IpAddress)
+      normalizedIp = normalizedIp[..MaxLengths.Session.IpAddress];
+
     return new Session
     {
       UserId = userId,
-      RefreshTokenHash = TokenHasher.HashToken(refreshToken),
+      RefreshTokenHash = refreshTokenHash,
       Revoked = false,
       Used = false,
       CreatedAt = DateTime.UtcNow,
       ExpiresAt = DateTime.UtcNow.AddDays(7),
-      IpAddress = ipAddress,
-      UserAgent = userAgent,
+      IpAddress = normalizedIp,
+      UserAgent = normalizedAgent,
     };
   }
 
@@ -43,10 +57,8 @@ public class Session
   {
     Revoked = true;
     Used = true;
-    if (replacedByTokenId.HasValue)
-    {
-      ReplacedByTokenId = replacedByTokenId.Value;
-    }
+    if (replacedByTokenId.HasValue && ReplacedByTokenId is null)
+      ReplaceByTokenId(replacedByTokenId.Value);
   }
 
   public void ReplaceByTokenId(long sessionId)

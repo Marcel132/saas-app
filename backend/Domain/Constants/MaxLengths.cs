@@ -49,7 +49,6 @@ public static class MaxLengths
     }
   }
 
-  
   public static class Contracts
   {
     public static class Contract
@@ -82,5 +81,12 @@ public static class MaxLengths
   {
     public const int Code = 50;
     public const int Name = 50;
+  }
+
+  public static class Session
+  {
+    public const int RefreshTokenHash = 256;
+    public const int IpAddress = 256;
+    public const int UserAgent = 1024;
   }
 }
