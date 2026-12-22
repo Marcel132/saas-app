@@ -97,7 +97,7 @@ public class User
       throw new InvalidOperationAppException();
 
     CompanyProfile.UpdateProfile(
-      name, phone, country, city, street, postalCode, bio, websiteUrl
+      name, phone, country, city
     );
   }
 

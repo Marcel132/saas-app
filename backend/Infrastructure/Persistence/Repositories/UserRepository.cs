@@ -41,7 +41,7 @@ public class UserRepository : IUserRepository
       .AsNoTracking()
       .AnyAsync(u => 
         u.CompanyProfile != null &&
-        string.Equals(u.CompanyProfile.Nip.Trim().ToLower(), nip),
+        string.Equals(u.CompanyProfile.BillingData.Nip.Trim().ToLower(), nip),
         ct
       );
   }

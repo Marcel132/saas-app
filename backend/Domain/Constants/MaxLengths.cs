@@ -1,4 +1,4 @@
-namespace backend.Domain.Constants;
+  namespace backend.Domain.Constants;
 
 // NOTE: When you change a value of some const you have to do 
 // dotnet ef migrations add / dotnet ef database update
@@ -33,11 +33,22 @@ public static class MaxLengths
   
     public static class Company
     {
-      public const int Name = 512;
-      public const int Country = 100;
-      public const int City = 100;
-      public const int Street = 100;
-      public const int PostalCode = 15;
+      public const int PublicName = 100;
+
+      public static class BillingData
+      {
+        public const int Name = 512;
+        
+        public static class Address
+        {
+          public const int CountryCode = 2;
+          public const int City = 100;
+          public const int PostalCode = 20;
+          public const int Street = 100;
+          
+          
+        }
+      }
     }
 
   }

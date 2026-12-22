@@ -1,13 +1,9 @@
 namespace backend.Domain.Entities.Records;
 
 public record CompanyProfileRecord(
-  string Nip,
-  string Name,
-  string Phone,
-  string Country,
-  string City,
-  string Street,
-  string PostalCode,
+  string PublicName,
+  string? Phone,
   string? Bio,
-  string? WebsiteUrl
+  string? WebsiteUrl,
+  CompanyBillingData? BillingData
 );

@@ -9,7 +9,7 @@ public class ContractRequestConfig : IEntityTypeConfiguration<ContractRequest>
 {
   public void Configure(EntityTypeBuilder<ContractRequest> builder)
   {
-    builder.ToTable("contract_requests");
+    builder.ToTable("contract_requests", DbSchemas.Contracts);
     builder.HasKey(x => x.Id);
 
     builder.Property(x => x.Id)

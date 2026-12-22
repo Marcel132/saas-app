@@ -73,7 +73,7 @@ public class ContractQueryRepository : IContractQueryRepository
         MaxRequests = x.Contract.MaxRequests,
         UpdatedAt = x.Contract.UpdatedAt,
         AuthorName = x.User.CompanyProfile != null
-          ? x.User.CompanyProfile.Name
+          ? x.User.CompanyProfile.PublicName
           : null
       })
       .ToListAsync(ct);

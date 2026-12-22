@@ -122,8 +122,8 @@ public class UserQueryRepository : IUserQueryRepository
         IsActive = u.IsActive,
         CreatedAt = u.CreatedAt,
 
-        Nip = u.CompanyProfile!.Nip,
-        Name = u.CompanyProfile.Name,
+        Nip = u.CompanyProfile!.BillingData.Nip,
+        Name = u.CompanyProfile.BillingData.Name,
         Phone = u.CompanyProfile.Phone,
         Bio = u.CompanyProfile.Bio,
         WebsiteUrl = u.CompanyProfile.WebsiteUrl,

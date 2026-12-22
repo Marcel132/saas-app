@@ -53,15 +53,11 @@ public sealed class RegisterCompanyCommandHandler : ICommandHandler<RegisterComp
       Role: RoleType.Company
     );
     var profileRecord = new CompanyProfileRecord(
-      Nip: normalizedNip,
-      Name: req.Name,
+      PublicName: req.Name,
       Phone: req.Phone,
-      Country: req.Country,
-      City: req.City,
-      Street: req.Street,
-      PostalCode: req.PostalCode,
       Bio: req.Bio ?? string.Empty,
-      WebsiteUrl: req.WebsiteUrl ?? string.Empty
+      WebsiteUrl: req.WebsiteUrl ?? string.Empty,
+      BillingData: null
     );
 
     var user = new User(userRecord);
