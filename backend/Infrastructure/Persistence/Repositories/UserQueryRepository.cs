@@ -188,31 +188,4 @@ public class UserQueryRepository : IUserQueryRepository
 
     return await query.ToListAsync(ct);
   }
-  public async Task<UserSummaryDto> GetSummary(Guid userId, CancellationToken ct)
-  {
-    var activeTask = await _context.ContractAssignments
-      .AsNoTracking()
-      .CountAsync(ca =>
-        ca.PentesterId == userId &&
-        ca.Contract.Status == ContractStatus.InProgress,
-        ct
-      );
-
-    var activeOrders = await _context.Contracts
-      .AsNoTracking()
-      .CountAsync(c =>
-        c.AuthorId == userId &&
-        (
-          c.Status == ContractStatus.Open ||
-          c.Status == ContractStatus.InProgress
-        ),
-        ct
-      );
-
-    return new UserSummaryDto()
-    {
-      ActiveTasks = activeTask,
-      ActiveOrders = activeOrders,
-    };
-  }
 }

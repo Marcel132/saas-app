@@ -53,7 +53,6 @@ public class UsersController(IDispatcher dispatcher) : BaseApiController(dispatc
     );
   }
 
-
   [HasPermission(Permissions.Profile.Read)]
   [HttpGet("me")]
   public async Task<IActionResult> GetCurrentUser(CancellationToken ct)
@@ -70,22 +69,6 @@ public class UsersController(IDispatcher dispatcher) : BaseApiController(dispatc
     );
   }
 
-  [HasPermission(Permissions.Profile.Read)]
-  [HttpGet("me/summary")]
-  public async Task<IActionResult> GetCurrentUserSummary(CancellationToken ct)
-  {
-    var query = new GetUserSummaryQuery(
-      UserId: CurrentUserId
-    );
-    var result = await Dispatcher.QueryAsync<GetUserSummaryQuery, UserSummaryDto>(query, ct);
-
-    return result.ToActionResult(
-      HttpContext,
-      "Pobrano wyciąg",
-      DomainCodes.User.Retrieved
-    );
-
-  }
 
   [HasPermission(Permissions.Profile.Update)]
   [HttpPatch("me/pentester")]

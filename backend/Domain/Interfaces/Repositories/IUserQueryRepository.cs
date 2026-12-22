@@ -17,5 +17,4 @@ public interface IUserQueryRepository
 
   Task<List<UserContractsDto>> GetCurrentUserContractsAsync(Guid userId, ContractStatus? status, CancellationToken ct);
   Task<List<UserApplicationsDto>> GetApplicationsAsync(Guid userId, ContractApplicationStatus? status, CancellationToken ct);
-  Task<UserSummaryDto> GetSummary(Guid userId, CancellationToken ct);
 }
