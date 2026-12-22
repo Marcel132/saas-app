@@ -1,5 +1,4 @@
 using backend.Application.Features.Users.Dto;
-using backend.Domain.Entities;
 using backend.Domain.Entities.Enum;
 using backend.Domain.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -58,71 +57,79 @@ public class UserQueryRepository : IUserQueryRepository
       .FirstOrDefaultAsync(ct);
   }
 
-  [Obsolete]
-  public async Task<PentesterPrivateDto> GetCurrentPentesterAsync(Guid userId, CancellationToken ct)
+  public async Task<PentesterPrivateDto> GetCurrentPentesterPrivateProfileAsync(Guid userId, CancellationToken ct)
   {
-    return await _context.Users
+    return await _context.PentesterProfiles
       .AsNoTracking()
-      .AsSplitQuery()
-      .Where(u => u.Id == userId && u.IsActive && u.PentesterProfile != null)
-      .Select(u => new PentesterPrivateDto
+      .Where(x => x.UserId == userId && x.User.IsActive)
+      .Select(x => new PentesterPrivateDto
       {
-        Id = u.Id,
-        Email = u.Email,
-        Role = u.RoleType,
-        IsActive = u.IsActive,
-        CreatedAt = u.CreatedAt,
+        UserId = x.User.Id,
+        Email = x.User.Email,
+        Role = x.User.RoleType,
+        IsActive = x.User.IsActive,
+        CreatedAt = x.User.CreatedAt,
 
-        FirstName = u.PentesterProfile!.PrivateData.FirstName,
-        LastName = u.PentesterProfile.PrivateData.LastName,
-        Nickname = u.PentesterProfile.Nickname,
+        Phone = x.Phone,
+        Bio = x.Bio,
+        Nickname = x.Nickname,
+        GithubUrl = x.GithubUrl,
+        LinkedinUrl = x.LinkedinUrl,
+        WebsiteUrl = x.WebsiteUrl,
+        ExperienceLevel = x.Experience,
 
-        Bio = u.PentesterProfile.Bio,
-        GithubUrl = u.PentesterProfile.GithubUrl,
-        LinkedinUrl = u.PentesterProfile.LinkedinUrl,
-        WebsiteUrl = u.PentesterProfile.WebsiteUrl,
-        Experience = u.PentesterProfile.Experience,
-
-        Business = u.PentesterProfile.Business != null 
+        Business = x.Business != null
           ? new PentesterBusinessDataDto(
-            u.PentesterProfile.Business.Nip,
-            u.PentesterProfile.Business.Name,
-            u.PentesterProfile.Business.CompanyAddress.City)
-          : null,
-        PrivateData = u.PentesterProfile.PrivateData != null
-          ? new PentesterPrivateDataDto(
-            u.PentesterProfile.PrivateData.ResidentialAddress
+            x.Business.Nip,
+            x.Business.Name,
+            new BillingAddressDto(
+              x.Business.CompanyAddress.CountryCode,
+              x.Business.CompanyAddress.City,
+              x.Business.CompanyAddress.PostalCode,
+              x.Business.CompanyAddress.Street
+            )
           )
           : null,
-
-
-        Certificates = u.PentesterProfile.Certificates
-          .Select(c => c.Certificate)
-          .ToList(),
-        Specializations = u.PentesterProfile.Specializations
-          .Select(s => s.Specialization)
-          .ToList(),
+        PrivateData = x.PrivateData != null
+          ? new PentesterPrivateDataDto(
+            x.PrivateData.FirstName,
+            x.PrivateData.LastName,
+            x.PrivateData.ResidentialAddress
+          )
+          : null,
       })
       .FirstOrDefaultAsync(ct)
       ?? throw new NotFoundAppException();
   }
-  public async Task<CompanyPrivateDto> GetCurrentCompanyAsync(Guid userId, CancellationToken ct)
+  public async Task<CompanyPrivateDto> GetCurrentCompanyPrivateProfileAsync(Guid userId, CancellationToken ct)
   {
-    return await _context.Users
+    return await _context.CompanyProfiles
       .AsNoTracking()
-      .Where(u => u.Id == userId && u.IsActive && u.CompanyProfile != null)
-      .Select(u => new CompanyPrivateDto
+      .Where(x => x.UserId == userId && x.User.IsActive)
+      .Select(x => new CompanyPrivateDto
       {
-        Id = u.Id,
-        Email = u.Email,
-        Role = u.RoleType,
-        IsActive = u.IsActive,
-        CreatedAt = u.CreatedAt,
+        UserId = x.UserId,
+        Email = x.User.Email,
+        Role = x.User.RoleType,
+        IsActive = x.User.IsActive,
+        CreatedAt = x.User.CreatedAt,
 
-        Nip = u.CompanyProfile!.BillingData.Nip,
-        Name = u.CompanyProfile.BillingData.Name,
-        Bio = u.CompanyProfile.Bio,
-        WebsiteUrl = u.CompanyProfile.WebsiteUrl,
+        Phone = x.Phone,
+        Bio = x.Bio,
+        PublicName = x.PublicName,
+        WebsiteUrl = x.WebsiteUrl,
+        BillingData = x.BillingData != null
+          ? new CompanyBillingDataDto(
+            x.BillingData.Nip,
+            x.BillingData.Name,
+            new BillingAddressDto(
+              x.BillingData.Address.CountryCode,
+              x.BillingData.Address.City,
+              x.BillingData.Address.PostalCode,
+              x.BillingData.Address.Street
+            )
+          )
+          : null
       })
       .FirstOrDefaultAsync(ct)
       ?? throw new NotFoundAppException();

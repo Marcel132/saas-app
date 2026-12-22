@@ -23,10 +23,10 @@ public sealed class GetCurrentUserQueryHandler : IQueryHandler<GetCurrentUserQue
     return roleType switch
     {
       RoleType.Company 
-        => (object)await _repo.GetCurrentCompanyAsync(query.UserId, ct),
+        => (object)await _repo.GetCurrentCompanyPrivateProfileAsync(query.UserId, ct),
       
       RoleType.Pentester 
-        => (object)await _repo.GetCurrentPentesterAsync(query.UserId, ct),
+        => (object)await _repo.GetCurrentPentesterPrivateProfileAsync(query.UserId, ct),
       
       _ => Result<object>.Failure(new Error(
         DomainCodes.General.BadRequest,
