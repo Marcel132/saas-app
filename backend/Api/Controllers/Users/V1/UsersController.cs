@@ -72,20 +72,58 @@ public class UsersController(IDispatcher dispatcher) : BaseApiController(dispatc
 
   [HasPermission(Permissions.Profile.Update)]
   [HttpPatch("me/pentester")]
-  public async Task<IActionResult> UpdateCurrentPentester([FromBody] UpdatePentesterDto request, CancellationToken ct)
+  public async Task<IActionResult> UpdateCurrentPentesterProfile([FromBody] UpdatePentesterProfileDto request, CancellationToken ct)
   {
-    var command = new UpdatePentesterCommand(
-      UserId: CurrentUserId,
+    var command = new UpdatePentesterProfileCommand(
+      CurrentUserId,
       Dto: request
     );
+
     var result = await Dispatcher.SendAsync(command, ct);
 
     return result.ToActionResult(
       HttpContext,
-      "Zaktualizowano",
+      "Pomyślnie zaktualizowano profil",
       DomainCodes.User.Updated
     );
   }
+
+  [HasPermission(Permissions.Profile.Update)]
+  [HttpPut("me/pentester/business")]
+  public async Task<IActionResult> UpsertCurrentPentesterBusinessData([FromBody] UpsertPentesterBusinessDataDto request, CancellationToken ct)
+  {
+    var command = new UpsertPentesterBusinessDataCommand(
+      CurrentUserId,
+      Dto: request
+    );
+
+    var result = await Dispatcher.SendAsync(command, ct);
+
+    return result.ToActionResult(
+      HttpContext,
+      "Pomyślnie zaktualizowano profil",
+      DomainCodes.User.Updated
+    );
+  }
+
+  [HasPermission(Permissions.Profile.Update)]
+  [HttpPut("me/pentester/private-data")]
+  public async Task<IActionResult> UpsertCurrentPentesterPrivateData([FromBody] UpsertPentesterPrivateDataDto request, CancellationToken ct)
+  {
+    var command = new UpsertPentesterPrivateDataCommand(
+      CurrentUserId,
+      Dto: request
+    );
+
+    var result = await Dispatcher.SendAsync(command, ct);
+
+    return result.ToActionResult(
+      HttpContext,
+      "Pomyślnie zaktualizowano profil",
+      DomainCodes.User.Updated
+    );
+  }
+
 
   [HasPermission(Permissions.Profile.Update)]
   [HttpPatch("me/company")]

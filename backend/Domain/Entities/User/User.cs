@@ -65,65 +65,6 @@ public class User
     PentesterProfile = new PentesterProfile(Id, data);
   }
 
-  public void UpdatePentesterProfile(
-    string? firstName,
-    string? lastName,
-    string? nickname,
-    string? phone,
-    string? bio,
-    string? githubUrl,
-    string? linkedinUrl,
-    string? websiteUrl)
-  {
-    if (PentesterProfile is null)
-      throw new InvalidOperationAppException();
-
-    PentesterProfile.UpdateProfile(
-      nickname, phone, bio, githubUrl, linkedinUrl, websiteUrl
-    );
-  }
-
-  public void UpdateCompanyProfile(
-    string? name,
-    string? phone,
-    string? country,
-    string? city,
-    string? street,
-    string? postalCode,
-    string? bio,
-    string? websiteUrl)
-  {
-    if (CompanyProfile is null)
-      throw new InvalidOperationAppException();
-
-    CompanyProfile.UpdateProfile(
-      name, phone, country, city
-    );
-  }
-
-  public void AddPentesterSpecializations(params IEnumerable<Specialization> specs)
-  {
-    if (PentesterProfile is null)
-      throw new InvalidOperationAppException();
-
-    foreach (var spec in specs)
-      PentesterProfile.AddSpecialization(spec);
-  }
-  public void ClearPentesterSpecialization(Specialization spec)
-  {
-    if (PentesterProfile is null)
-      throw new InvalidOperationAppException();
-
-    PentesterProfile.ClearSpecialization(spec);
-  }
-  public void ClearAllPentesterSpecializations()
-  {
-    if (PentesterProfile is null)
-      throw new InvalidOperationAppException();
-
-    PentesterProfile.ClearAllSpecializations();
-  }
-
   public bool CanLogin()
   {
     if(!IsActive) return false;
