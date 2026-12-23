@@ -89,17 +89,35 @@ public class UsersController(IDispatcher dispatcher) : BaseApiController(dispatc
 
   [HasPermission(Permissions.Profile.Update)]
   [HttpPatch("me/company")]
-  public async Task<IActionResult> UpdateCurrentCompany([FromBody] UpdateCompanyDto request, CancellationToken ct)
+  public async Task<IActionResult> UpdateCurrentCompanyProfile([FromBody] UpdateCompanyProfileDto request, CancellationToken ct)
   {
-    var command = new UpdateCompanyCommand(
-      UserId: CurrentUserId,
+    var command = new UpdateCompanyProfileCommand(
+      CurrentUserId,
       Dto: request
     );
     var result = await Dispatcher.SendAsync(command, ct);
 
     return result.ToActionResult(
       HttpContext,
-      "Zaktualizowano",
+      "Dane zostały zmienione pomyślnie",
+      DomainCodes.User.Updated
+    );
+  }
+
+  [HasPermission(Permissions.Profile.Update)]
+  [HttpPut("me/company/billing")]
+  public async Task<IActionResult> UpsertCompanyBillingData([FromBody] UpsertCompanyBillingDataDto request, CancellationToken ct)
+  {
+    var command = new UpsertCompanyBillingDataCommand(
+      CurrentUserId,
+      Dto: request
+    );
+
+    var result = await Dispatcher.SendAsync(command, ct);
+
+    return result.ToActionResult(
+      HttpContext,
+      "Dane zostały zmienione pomyślnie",
       DomainCodes.User.Updated
     );
   }

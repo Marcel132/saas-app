@@ -28,18 +28,25 @@ public sealed class UpdateCompanyProfileCommandHandler : ICommandHandler<UpdateC
         ErrorType.Unauthorized
       ));
 
+    if (user.Id != command.CurrentUserId)
+      return Result.Failure(new Error(
+        DomainCodes.Auth.Forbidden,
+        "You're not allowed to modify this profile",
+        ErrorType.Forbidden
+      ));
+
     if(user.CompanyProfile is null)
       return Result.Failure(new Error(
         DomainCodes.Auth.Forbidden,
-        "Your're not allowed to use this method",
+        "You're not allowed to modify this profile",
         ErrorType.Forbidden
       ));
 
     user.CompanyProfile.UpdateProfile(
-      publicName: command.Command.PublicName,
-      bio: command.Command.Bio,
-      phone: command.Command.Phone,
-      websiteUrl: command.Command.WebsiteUrl
+      publicName: command.Dto.PublicName,
+      bio: command.Dto.Bio,
+      phone: command.Dto.Phone,
+      websiteUrl: command.Dto.WebsiteUrl
     );
 
     await _unitOfWork.SaveChangesAsync(ct);

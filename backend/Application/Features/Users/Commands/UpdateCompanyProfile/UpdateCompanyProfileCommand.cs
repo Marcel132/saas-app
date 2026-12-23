@@ -5,5 +5,5 @@ namespace backend.Application.Features.Users.Commands;
 
 public sealed record UpdateCompanyProfileCommand(
   Guid CurrentUserId,
-  UpdateCompanyProfileDto Command
+  UpdateCompanyProfileDto Dto
 ) : ICommand;
