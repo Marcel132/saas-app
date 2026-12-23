@@ -51,6 +51,7 @@ public class UserRepository : IUserRepository
       .AsNoTracking()
       .AnyAsync(u => 
         u.CompanyProfile != null &&
+        u.CompanyProfile.BillingData != null &&
         string.Equals(u.CompanyProfile.BillingData.Nip.Trim().ToLower(), nip),
         ct
       );
@@ -69,6 +70,8 @@ public class UserRepository : IUserRepository
   public async Task<User?> GetByIdAsync(Guid id, CancellationToken ct)
   {
     return await _context.Users
+      .Include(x => x.CompanyProfile)
+      .Include(x => x.PentesterProfile)
       .FirstOrDefaultAsync(u => 
         u.Id == id,
         ct  
