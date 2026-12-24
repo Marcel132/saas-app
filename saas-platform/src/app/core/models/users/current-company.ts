@@ -1,4 +1,4 @@
-import { RoleTypeValues } from "../constants/role-type.const";
+import { RoleTypeValues } from "@features/auth/models/constants/role-type.const";
 import { CurrentUserBase } from "./current-user-base";
 
 export interface CurrentCompany extends CurrentUserBase{

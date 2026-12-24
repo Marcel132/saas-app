@@ -3,9 +3,8 @@ import { inject, Injectable } from '@angular/core';
 
 import { ApiEndpoints } from '@core/constants/api-endpoints';
 import { ApiResponseModel } from '@core/models/api-response-model';
+import { CurrentUser } from '@core/models/users/current-user-base';
 
-import { UserSummaryDto } from '@features/main/pages/pentester-layout/models/user-summary-dto';
-import { CurrentUser } from '@features/auth/models/current-user/current-user-base';
 
 @Injectable({
   providedIn: 'root',
@@ -14,15 +13,15 @@ export class UserApi {
 
   private readonly http = inject(HttpClient);
 
+  // getPentesterProfileById() {
+  //   return this.http.get<ApiResponseModel<PublicPentesterDto>>(
+  //     ApiEndpoints.users.
+  //   )
+  // }
+
   getCurrentUser() {
     return this.http.get<ApiResponseModel<CurrentUser>>(
       ApiEndpoints.users.currentUser,
-    )
-  }
-
-  getCurrentUserSummary() {
-    return this.http.get<ApiResponseModel<UserSummaryDto>>(
-      ApiEndpoints.users.summary,
     )
   }
 }

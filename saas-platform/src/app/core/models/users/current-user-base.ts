@@ -1,4 +1,4 @@
-import { RoleType } from "../constants/role-type.const";
+import { RoleType } from "@features/auth/models/constants/role-type.const";
 import { CurrentCompany } from "./current-company";
 import { CurrentPentester } from "./current-pentester";
 
