@@ -8,7 +8,7 @@ import { createRequestState } from "@core/utils/request-state";
 import { LoginRequest } from "../models/login-request";
 import { RegisterPentesterRequest } from "../models/register-pentester-request";
 import { RegisterCompanyRequest } from "../models/register-company-request";
-import { CurrentUser } from "@core/models/users/current-user-base";
+import { CurrentUser } from "@core/models";
 
 @Injectable({
   providedIn: 'root'

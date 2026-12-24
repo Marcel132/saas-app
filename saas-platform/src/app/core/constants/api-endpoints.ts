@@ -17,14 +17,28 @@ export const ApiEndpoints = {
     logout: `${authBase}/logout`
   },
   users: {
-    byId: (userId: string) => `${usersBase}/${userId}`,
-    currentUser: `${usersBase}/me`,
-    summary: `${usersBase}/me/summary`,
-    delete: `${usersBase}/me`,
-    updateCurrentUserPentester: `${usersBase}/me/pentester`,
-    updateCurrentUserCompany: `${usersBase}/me/company`,
-    currentUserContracts: `${usersBase}/me/contracts`,
-    currentUserApplications: `${usersBase}/me/applications`
+    // ---- PUBLIC PROFILES
+    getPentesterProfileById: (userId: string) => `${usersBase}/pentesters/${userId}`,
+    getCompanyProfileById: (userId: string) => `${usersBase}/companies/${userId}`,
+
+    // ---- PRIVATE PROFILE
+    getCurrentUserProfile: `${usersBase}/me`,
+    deleteCurrentUser: `${usersBase}/me`,
+    // ---- CURRENT USER
+    getCurrentUserContracts: `${usersBase}/me/contracts`,
+    getCurrentUserApplications: `${usersBase}/me/applications`,
+
+
+    // ---- PENTESTERS UPDATE / UPSERT
+    updateCurrentPentesterProfile: `${usersBase}/me/pentester`,
+    upsertCurrentPentesterBusinessData: `${usersBase}/me/pentester/business`,
+    upsertCurrentPentesterPrivateData: `${usersBase}/me/pentester/private-data`,
+
+    // ---- COMPANIES UPDATE / UPSERT
+    updateCurrentCompanyProfile: `${usersBase}/me/company`,
+    upsertCurrentCompanyBillingData: `${usersBase}/me/company/billing`,
+
+
   },
   contracts: {
     public: `${contractsBase}/public`,

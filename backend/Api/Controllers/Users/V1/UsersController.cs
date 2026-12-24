@@ -144,7 +144,7 @@ public class UsersController(IDispatcher dispatcher) : BaseApiController(dispatc
 
   [HasPermission(Permissions.Profile.Update)]
   [HttpPut("me/company/billing")]
-  public async Task<IActionResult> UpsertCompanyBillingData([FromBody] UpsertCompanyBillingDataDto request, CancellationToken ct)
+  public async Task<IActionResult> UpsertCurrentCompanyBillingData([FromBody] UpsertCompanyBillingDataDto request, CancellationToken ct)
   {
     var command = new UpsertCompanyBillingDataCommand(
       CurrentUserId,
