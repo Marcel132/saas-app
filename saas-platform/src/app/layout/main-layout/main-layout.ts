@@ -26,27 +26,17 @@ export class MainLayout {
   private readonly breakpointObserver = inject(BreakpointObserver);
   private readonly router = inject(Router);
 
-  readonly currentUser = this.authStore.currentUser;
+  protected readonly currentUser = this.authStore.currentUser;
 
-  readonly isSidebarCollapsed = this.layoutStore.isSidebarCollapsed.asReadonly();
+  protected readonly isSidebarCollapsed = this.layoutStore.isSidebarCollapsed.asReadonly();
 
-  readonly roleType = RoleTypeValues;
-  readonly isMobile = toSignal(
+  protected readonly roleType = RoleTypeValues;
+  protected readonly isMobile = toSignal(
     this.breakpointObserver
       .observe('(max-width: 740px)')
       .pipe(map(res => res.matches)),
       {initialValue: window.innerWidth <= 740}
   );
-
-  readonly displayName = computed(() => {
-    const user = this.currentUser();
-    if(!user)
-      return "Użytkownik";
-
-    return user.role === this.roleType.Company
-      ? user.publicName
-      : user.nickname
-  })
 
   protected readonly baseRoute = computed(() => {
     return this.authStore.currentUser()?.role === this.roleType.Company
