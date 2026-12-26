@@ -37,8 +37,6 @@ export const ApiEndpoints = {
     // ---- COMPANIES UPDATE / UPSERT
     updateCurrentCompanyProfile: `${usersBase}/me/company`,
     upsertCurrentCompanyBillingData: `${usersBase}/me/company/billing`,
-
-
   },
   contracts: {
     public: `${contractsBase}/public`,

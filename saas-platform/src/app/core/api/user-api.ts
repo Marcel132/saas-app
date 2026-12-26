@@ -13,15 +13,22 @@ export class UserApi {
 
   private readonly http = inject(HttpClient);
 
-  // getPentesterProfileById() {
-  //   return this.http.get<ApiResponseModel<PublicPentesterDto>>(
-  //     ApiEndpoints.users.
-  //   )
-  // }
-
-  getCurrentUser() {
+  getCurrentUserProfile() {
     return this.http.get<ApiResponseModel<CurrentUser>>(
       ApiEndpoints.users.getCurrentUserProfile,
     )
   }
+
+  getPentesterProfileById(userId: string){
+    return this.http.get<ApiResponseModel<null>>(
+      ApiEndpoints.users.getPentesterProfileById(userId)
+    )
+  }
+
+  getCompanyProfileById(userId: string){
+    return this.http.get<ApiResponseModel<null>>(
+      ApiEndpoints.users.getCompanyProfileById(userId)
+    )
+  }
+
 }

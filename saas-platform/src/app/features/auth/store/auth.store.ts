@@ -80,7 +80,7 @@ export class AuthStore {
   }
 
   loadCurrentUser() {
-    return this.userApiService.getCurrentUser().pipe(
+    return this.userApiService.getCurrentUserProfile().pipe(
       tap(response => this._currentUser.set(response.data))
     );
   }
