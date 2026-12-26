@@ -43,7 +43,7 @@ export class MainLayout {
       return "Użytkownik";
 
     return user.role === this.roleType.Company
-      ? user.name
+      ? user.publicName
       : user.nickname
   })
 

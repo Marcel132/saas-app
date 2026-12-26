@@ -27,7 +27,7 @@ export class ApplicationApi {
 
   getApplications() {
     return this.http.get<ApiResponseModel<UserApplicationDto[]>>(
-      ApiEndpoints.users.currentUserApplications
+      ApiEndpoints.users.getCurrentUserApplications
     )
   }
 }
