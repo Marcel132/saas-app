@@ -26,7 +26,7 @@ export class RegisterPage {
   private readonly router = inject(Router);
 
   protected readonly request = this.authStore.requestState;
-  readonly accountType = signal<RoleType>('Pentester')
+  readonly accountType = signal<RoleType>('Company')
 
   constructor() {
     effect(() => {
