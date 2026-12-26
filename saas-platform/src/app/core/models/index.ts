@@ -4,3 +4,4 @@ export * from './paged-response-model';
 export * from './users/current-company';
 export * from './users/current-pentester';
 export * from './users/current-user-base';
+export * from './users/billing-address-dto';
