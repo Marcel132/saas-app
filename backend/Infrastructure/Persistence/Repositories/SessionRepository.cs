@@ -29,7 +29,7 @@ public class SessionRepository : ISessionRepository
   {
     var result = await _context.Database
       .ExecuteSqlInterpolatedAsync($@"
-        UPDATE sessions
+        UPDATE identity.sessions
         SET used = true
         WHERE id = {sessionId}
           AND used = false
@@ -42,7 +42,7 @@ public class SessionRepository : ISessionRepository
   {
     await _context.Database
       .ExecuteSqlInterpolatedAsync($@"
-        UPDATE sessions
+        UPDATE identity.sessions
         SET 
           replaced_by_token_id = {newSessionId},
           revoked = true

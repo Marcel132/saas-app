@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
@@ -24,6 +24,7 @@ export class MainLayout {
   private readonly authStore = inject(AuthStore);
   private readonly layoutStore = inject(LayoutStore);
   private readonly breakpointObserver = inject(BreakpointObserver);
+  private readonly router = inject(Router);
 
   readonly currentUser = this.authStore.currentUser;
 
@@ -88,6 +89,8 @@ export class MainLayout {
     }
   }
   logout() {
-    this.authStore.logout().subscribe();
+    this.authStore.logout().subscribe(() => {
+      this.router.navigate(['/'])
+    });
   }
 }
