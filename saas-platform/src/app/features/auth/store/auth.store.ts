@@ -5,10 +5,7 @@ import { AuthApi } from "@core/api/auth-api";
 import { UserApi } from "@core/api/user-api";
 import { createRequestState } from "@core/utils/request-state";
 
-import { LoginRequest } from "../models/login-request";
-import { RegisterPentesterRequest } from "../models/register-pentester-request";
-import { RegisterCompanyRequest } from "../models/register-company-request";
-import { CurrentUser } from "@core/models";
+import { CurrentUser, LoginRequest, RegisterCompanyRequest, RegisterPentesterRequest } from "@core/models";
 
 @Injectable({
   providedIn: 'root'

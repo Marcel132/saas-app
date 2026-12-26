@@ -5,7 +5,7 @@ import { AsYouType } from 'libphonenumber-js';
 import { MatIcon } from "@angular/material/icon";
 
 
-import { RegisterCompanyRequest } from '@features/auth/models/register-company-request';
+import { RegisterCompanyRequest } from '@core/models/auth/register-company-request';
 import { UiFormContainer } from '@shared/ui';
 import { RequestState } from '@core/utils/request-state';
 
@@ -47,54 +47,16 @@ export class CompanyForm {
       ],
       nonNullable: true
     }),
-    name: new FormControl('', {
+    publicName: new FormControl('', {
       validators: [
         Validators.required,
         Validators.maxLength(256)
       ],
       nonNullable: true
     }),
-    nip: new FormControl('', {
+    phone: new FormControl<string | null>(null, {
       validators: [
-        Validators.required,
-        Validators.pattern(/^\d{10}$/),
-        Validators.maxLength(10),
-        Validators.minLength(10)
-      ],
-      nonNullable: true
-    }),
-    phone: new FormControl('', {
-      validators: [
-        Validators.required,
         Validators.maxLength(30)
-      ],
-      nonNullable: true
-    }),
-    city: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(100)
-      ],
-      nonNullable: true
-    }),
-    country: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(100)
-      ],
-      nonNullable: true
-    }),
-    postalCode: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(15)
-      ],
-      nonNullable: true
-    }),
-    street: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(100)
       ],
       nonNullable: true
     }),

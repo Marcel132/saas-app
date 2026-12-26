@@ -1,6 +1,6 @@
 <form [formGroup]="form()" (ngSubmit)="onSubmit()" class="card-column form-wrapper">
   <header class="form-header">
-    <h2>{{ title() }}</h2>
+    <h2>{{ formTitle() }}</h2>
     @if (subtitle()) {
       <p class="subtitle">{{ subtitle() }}</p>
     }

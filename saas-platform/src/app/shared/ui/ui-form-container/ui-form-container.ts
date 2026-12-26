@@ -14,7 +14,7 @@ import { UiMessage } from '@shared/ui';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UiFormContainer {
-  readonly title = input.required<string>();
+  readonly formTitle = input.required<string>();
   readonly subtitle = input<string>();
   readonly form = input.required<FormGroup>();
   readonly requestState = input<RequestState>({ state: 'idle', message: '' });

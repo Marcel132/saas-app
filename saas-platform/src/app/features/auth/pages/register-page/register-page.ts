@@ -3,8 +3,7 @@ import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthStore } from '@features/auth/store/auth.store';
-import { RegisterCompanyRequest } from '@features/auth/models/register-company-request';
-import { RegisterPentesterRequest } from '@features/auth/models/register-pentester-request';
+import { RegisterCompanyRequest, RegisterPentesterRequest } from '@core/models';
 import { RoleType } from '@features/auth/models/constants/role-type.const';
 
 import { CompanyForm } from './company-form/company-form';
@@ -25,7 +24,6 @@ export class RegisterPage {
 
   private readonly authStore = inject(AuthStore);
   private readonly router = inject(Router);
-  private readonly fb = inject(FormBuilder);
 
   protected readonly request = this.authStore.requestState;
   readonly accountType = signal<RoleType>('Pentester')

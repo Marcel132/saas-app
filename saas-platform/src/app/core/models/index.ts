@@ -5,3 +5,6 @@ export * from './users/privateProfile/current-company';
 export * from './users/privateProfile/current-pentester';
 export * from './users/privateProfile/current-user-base';
 export * from './users/privateProfile/billing-address-dto';
+export * from './auth/login-request';
+export * from './auth/register-company-request';
+export * from './auth/register-pentester-request';

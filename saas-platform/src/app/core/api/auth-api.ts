@@ -5,10 +5,7 @@ import { inject, Injectable } from '@angular/core';
 import { ApiEndpoints } from '@core/constants/api-endpoints';
 import { ApiResponseModel } from '@core/models/api-response-model';
 
-import { LoginRequest } from '@features/auth/models/login-request';
-import { RegisterPentesterRequest } from '@features/auth/models/register-pentester-request';
-import { RegisterCompanyRequest } from '@features/auth/models/register-company-request';
-
+import { LoginRequest, RegisterCompanyRequest, RegisterPentesterRequest,  } from '@core/models'
 @Injectable({
   providedIn: 'root',
 })

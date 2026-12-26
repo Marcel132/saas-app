@@ -1,5 +1,5 @@
 <ui-form-container
-  title='Rejestracja Firmy'
+  formTitle='Rejestracja Firmy'
   subtitle="Załóż konto i twórz zlecenia, aby dbać o bezpieczeństwo Twojej firmy"
   [form]="form"
   [requestState]="requestState()"
@@ -65,7 +65,7 @@
   <div class="form-grid">
 
     <div class="field">
-      @let name = form.controls.name;
+      @let name = form.controls.publicName;
       <label for="name">Nazwa firmy</label>
       <input
         class='input'
@@ -82,24 +82,6 @@
       }
     </div>
 
-    <div class="field">
-      @let nip = form.controls.nip;
-      <label for="nip">Nip</label>
-      <input
-        class='input'
-        id='nip'
-        type="text"
-        [formControl]='nip'
-        placeholder='"0000000000"'
-      >
-      @if(nip.touched && nip.invalid){
-        <div class="error-message">
-          @if(nip.errors?.['required']) { Nip jest wymagany }
-          @if(nip.errors?.['minlength'] || nip.errors?.['maxlength']) { NIP musi składać się z 10 cyfr }
-          @if(nip.errors?.['pattern']) { Nip musi składać się z 10 cyfr }
-        </div>
-      }
-    </div>
 
     <div class="field">
       @let phone = form.controls.phone;
@@ -116,79 +98,6 @@
         <div class="error-message">
           @if(phone.errors?.['required']) { Numer Telefonu jest wymagany }
           @if(phone.errors?.['maxlength']) { Numer nie może przekroczyć 30 znaków }
-        </div>
-      }
-    </div>
-
-
-    <div class="field">
-      @let city = form.controls.city;
-      <label for="city">Miasto</label>
-      <input
-        class='input'
-        id='city'
-        type="text"
-        [formControl]='city'
-        placeholder='Warszawa'
-      >
-      @if(city.touched && city.invalid){
-        <div class="error-message">
-          @if(city.errors?.['required']) { Miasto jest wymagane }
-          @if(city.errors?.['maxlength']) { Miasto nie może przekraczac 100 znaków }
-        </div>
-      }
-    </div>
-
-    <div class="field">
-      @let country = form.controls.country;
-      <label for="country">Państwo</label>
-      <input
-        class='input'
-        id='country'
-        type="text"
-        [formControl]='country'
-        placeholder='Polska'
-      >
-      @if(country.touched && country.invalid) {
-        <div class="error-message">
-          @if(country.errors?.['required']) { Państwo jest wymagane }
-          @if(country.errors?.['maxlength']) { Państwo nie może przekraczać 100 słów }
-        </div>
-      }
-    </div>
-
-    <div class="field">
-      @let postalCode = form.controls.postalCode;
-      <label for="postalCode">Kod pocztowy</label>
-      <input
-        class='input'
-        id='postalCode'
-        type="text"
-        [formControl]='postalCode'
-        placeholder='01-000'
-      >
-      @if(postalCode.touched && postalCode.invalid) {
-        <div class="error-message">
-          @if(postalCode.errors?.['required']) { Kod pocztowy jest wymagany }
-          @if(postalCode.errors?.['maxlength']) { Kod pocztowy nie może przekroczyć 15 znaków }
-        </div>
-      }
-    </div>
-
-    <div class="field">
-      @let street = form.controls.street;
-      <label for="street">Ulica</label>
-      <input
-        class='input'
-        id='street'
-        type="text"
-        [formControl]='street'
-        placeholder='ul. Przykładowa 10/2'
-      >
-      @if(street.touched && street.invalid) {
-        <div class="error-message">
-          @if(street.errors?.['required']) { Ulica jest wymagana }
-          @if(street.errors?.['maxlength']) { Ulica nie może przekroczyć 100 znaków }
         </div>
       }
     </div>

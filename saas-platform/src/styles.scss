@@ -1,31 +1,6 @@
 @use '@angular/material' as mat;
+@import '@angular/cdk/overlay-prebuilt.css';
 
-// html {
-//   height: 100%;
-//   @include mat.theme(
-//     (
-//       color: (
-//         primary: mat.$magenta-palette,
-//         tertiary: mat.$violet-palette,
-//       ),
-//       typography: Roboto,
-//       density: 0,
-//     )
-//   );
-// }
-
-// body {
-//   color-scheme: light;
-//   background-color: var(
-//     --mat-sys-surface
-//   );
-//   color: var(--mat-sys-on-surface);
-//   font: var(--mat-sys-body-medium);
-
-//   // Reset the user agent margin.
-//   margin: 0;
-//   height: 100%;
-// }
 :root {
   // font-size
   /// 0.5rem
@@ -389,28 +364,6 @@ a {
   }
 }
 
-// .sort {
-//   margin-left: auto;
-//   display: flex;
-//   align-items: center;
-//   gap: var(--space-xs);
-
-//     select {
-//     height: 36px;
-//     padding: 0 var(--space-sm);
-//     border: 1px solid var(--color-surface-tertiary);
-//     border-radius: var(--border-radius-m);
-//     background-color: var(--color-surface);
-//     font-size: 0.9rem;
-//     cursor: pointer;
-//     outline: none;
-
-//     &:focus {
-//       border-color: var(--color-primary);
-//     }
-//   }
-// }
-
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
   font-weight: 600;
@@ -428,10 +381,15 @@ h4 { font-size: var(--font-size-md); }  // 0.875rem (14px)
 h5 { font-size: var(--font-size-sm); }  // 0.75rem (12px)
 h6 { font-size: var(--font-size-sm); }  // 0.75rem (12px)
 
-.my-tooltip {
-  max-width: 260px;
-  text-align: left;
+.my-tooltip .mdc-tooltip__surface {
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-size: 0.75rem;
   line-height: 1.4;
+  padding: 6px 10px;
+  border-radius: 6px;
+  max-width: 240px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .mono,
@@ -439,6 +397,11 @@ code,
 pre {
   font-family: var(--font-mono);
   font-variant-ligatures: none;
+}
+
+.info-text {
+  font-size: calc(1rem * 0.75);
+  color: var(--color-text-sec);
 }
 
 

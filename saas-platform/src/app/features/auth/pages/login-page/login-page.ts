@@ -4,7 +4,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MatIcon } from "@angular/material/icon";
 
 import { AuthStore } from '@features/auth/store/auth.store';
-import { LoginRequest } from '@features/auth/models/login-request';
+import { LoginRequest } from '@core/models/auth/login-request';
 import { UiFormContainer } from '@shared/ui';
 
 @Component({
